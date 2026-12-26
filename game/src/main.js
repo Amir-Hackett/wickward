@@ -11,7 +11,11 @@ import { FORGEABLE_COUNT } from './gear/forge-gear.js';
 import { MONSTER_KINDS } from './monsters/bestiary.js';
 import { floorDanger } from './floor/floor-danger.js';
 import { startGame } from './app/game-loop.js';
+import { updateMusic } from './music/music-mood.js';
 
 export const WICKWARD = { FLAME_RULES, FLARE, SCONCE_COST, draughtCost, sealCost, ROOM_KINDS, FORGEABLE_COUNT, MONSTER_KINDS, floorDanger };
 
-startGame(document.getElementById('game'), new URLSearchParams(location.search));
+const app = startGame(document.getElementById('game'), new URLSearchParams(location.search));
+// The music comes last: it only follows the game, and the game runs the same without it.
+if (!app.frameHooks) app.frameHooks = [];
+app.frameHooks.push(updateMusic);

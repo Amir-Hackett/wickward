@@ -9,17 +9,18 @@ import { makeKeyboard } from '../input/keyboard.js';
 import { makeMouse } from '../input/mouse.js';
 import { playInput } from '../input/controls.js';
 import { handleScreenKeys } from './screens.js';
+import { makeHitStop } from './hit-stop.js';
 import { wakeAudio } from '../sound/audio-bus.js';
 import { playEvents } from '../sound/sound-events.js';
 import { playShotScene } from '../shots/shot-scenes.js';
-import { updateMusic } from '../music/music-mood.js';
 
 export function startGame(canvas, params) {
   const ctx = canvas.getContext('2d');
   canvas.width = VIEW_W;
   canvas.height = VIEW_H;
   const seed = Number(params.get('seed')) || (Date.now() % 100000) + 1;
-  const app = { state: newRun(seed), screen: 'title', paused: false, muted: false, clock: 0 };
+  // frameHooks: things that follow the game each frame without being part of it (the music, loaded last).
+  const app = { state: newRun(seed), screen: 'title', paused: false, muted: false, clock: 0, frameHooks: [] };
   globalThis.wickward = app;
   const shot = params.get('shot');
   if (shot) {
@@ -41,6 +42,7 @@ export function startGame(canvas, params) {
   let acc = 0;
   /** Presses and clicks held over to the next step when a frame runs no step, so none is lost. */
   const waiting = { pressed: [], clicks: [] };
+  const stop = makeHitStop();
   const frame = (now) => {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
@@ -50,12 +52,13 @@ export function startGame(canvas, params) {
     const held = handleScreenKeys(app, pressed, clicks);
     const s = app.state;
     if (app.screen === 'play' && !app.paused && !s.packOpen && s.screen === 'play') {
-      acc += dt;
+      acc += stop.take(dt);
       let first = true;
       if (!held) { waiting.pressed.push(...pressed); waiting.clicks.push(...clicks); }
       while (acc >= STEP) {
         const input = held ? { ...NO_INPUT } : playInput(kb, mouse, cameraFor(s), first ? waiting.pressed.splice(0) : [], first ? waiting.clicks.splice(0) : []);
         stepGame(s, input, STEP);
+        stop.note(s.events);
         playEvents(s.events);
         s.events.length = 0;
         acc -= STEP;
@@ -66,7 +69,7 @@ export function startGame(canvas, params) {
       playEvents(s.events);
       s.events.length = 0;
     }
-    updateMusic(app);
+    for (const hook of app.frameHooks) hook(app);
     drawFrame(ctx, app.state, app);
     requestAnimationFrame(frame);
   };
