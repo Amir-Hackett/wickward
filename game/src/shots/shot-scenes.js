@@ -63,7 +63,7 @@ export const SCENES = {
   bell: { floor: 6, plan: { flareAt: 2, flareFloor: 30, eat: true, descend: true, spark: true }, until: (s) => s.monsters.some((m) => m.kind === 'hollowbell' && !m.dead && dist(m.x, m.y, s.hero.x, s.hero.y) < 260) && near(s, 260) >= 4 && hitShowing(s) },
   queen: { floor: 1, plan: { flareAt: 2, flareFloor: 30, eat: true, descend: true, spark: true }, until: (s) => deepIn(s, 1) && guardianNear(s, 'mothqueen', 190) && near(s, 200) >= 5 && hitShowing(s) },
   // The cover: the Moth Queen's fight with what her brood dropped still lying in the light round Wick.
-  swarm: { floor: 1, plan: { flareAt: 2, flareFloor: 30, eat: true, descend: true, spark: true, keepLootOn: 1 }, until: (s) => deepIn(s, 1) && guardianNear(s, 'mothqueen', 240) && ringed(s, 4) && hitShowing(s), score: coverScore },
+  swarm: { floor: 1, plan: { flareAt: 2, flareFloor: 30, eat: true, descend: true, spark: true, keepLootOn: 1 }, until: (s) => deepIn(s, 1) && guardianNear(s, 'mothqueen', 240) && ringed(s, 5) && hitShowing(s), score: coverScore },
   gallery: { floor: 3, plan: { flareAt: 2, flareFloor: 25, eat: true, descend: true, spark: true }, until: (s) => deepIn(s, 1) && s.hero.flaring && near(s, 210) >= 4 && hitShowing(s) },
   crowd: { floor: 4, plan: { flareAt: 3, flareFloor: 30, eat: true, descend: true, spark: false, light: true }, until: (s) => s.roomId >= 0 && s.floor.rooms[s.roomId].kind !== 'start' && deepIn(s, 1) && s.hero.pack.some((i) => i.slot !== 'use') && heldOff(s, 2, 150, 380), score: crowdScore, open: true },
   end: { floor: 1, plan: { flareAt: 1, flareFloor: 0, eat: false, descend: true, spark: true }, until: (s) => s.screen === 'results' },

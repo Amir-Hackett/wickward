@@ -44,9 +44,14 @@ export function drawTelegraphs(ctx, state, cam) {
         ctx.stroke();
       }
     } else if (m.struckT > 0 && m.struck) {
+      // Where it landed flashes: a thin wash and a bright edge, so what stands inside still reads.
       shapePath(ctx, m.struck, cam);
-      ctx.fillStyle = m.struck.draught ? `rgba(200,245,255,${m.struckT * 2})` : `rgba(255,150,100,${m.struckT * 2})`;
+      const c = m.struck.draught ? '200,245,255' : '255,150,100';
+      ctx.fillStyle = `rgba(${c},${Math.min(0.22, m.struckT * 0.7)})`;
       ctx.fill();
+      ctx.strokeStyle = `rgba(${c},${Math.min(0.9, m.struckT * 3)})`;
+      ctx.lineWidth = 3;
+      ctx.stroke();
     }
   }
   ctx.restore();

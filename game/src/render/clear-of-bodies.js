@@ -17,14 +17,16 @@ function bodies(state) {
   return list;
 }
 
-/** The world y at which a word `w` px wide and `hgt` px tall, centred on x, clears every body. */
-export function clearY(state, x, y, w, hgt) {
-  const list = bodies(state);
+/** The world y at which a word `w` px wide and `hgt` px tall, centred on x, clears every body, and
+ *  every box in `placed` (words already set this frame). The word's own box is added to `placed`. */
+export function clearY(state, x, y, w, hgt, placed = []) {
+  const list = bodies(state).concat(placed);
   let ty = y;
   for (let i = 0; i < MOST_STEPS; i++) {
     const hit = list.find((b) => x + w / 2 > b.x0 && x - w / 2 < b.x1 && ty > b.y0 && ty - hgt < b.y1);
     if (!hit) break;
     ty = Math.min(ty - STEP_UP, hit.y0 - 2);
   }
+  placed.push({ x0: x - w / 2, x1: x + w / 2, y0: ty - hgt, y1: ty + 2 });
   return ty;
 }
