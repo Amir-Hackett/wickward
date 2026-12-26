@@ -29,6 +29,7 @@ export function drawKilnHeart(ctx, m, x, y, t, wind) {
     ctx.lineTo(x + 24, y - 12 + row * 8);
     ctx.stroke();
   }
+  // The fire-mouth flickers, and runs white-hot as a blast comes.
   const glow = 0.6 + wind * 0.4 + Math.sin(t * 9) * 0.08;
   ctx.fillStyle = `rgb(255,${Math.round(150 + glow * 100)},${Math.round(60 + wind * 150)})`;
   ctx.beginPath();

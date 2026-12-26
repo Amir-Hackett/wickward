@@ -19,6 +19,7 @@ export function smokeWraithTurn(state, m, dt) {
   chaseHero(state, m, m.speed, dt);
 }
 
+/** The rush carries the wraith the length of its lane, or until a wall stops it. */
 export function smokeWraithStrike(state, m) {
   const g = m.attack;
   moveBody(state.floor, m, Math.cos(g.angle) * g.length, Math.sin(g.angle) * g.length);

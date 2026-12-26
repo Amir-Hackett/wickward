@@ -7,6 +7,7 @@ export function drawTallowBrute(ctx, m, x, y, lift) {
   ctx.lineWidth = 2;
   ctx.save();
   ctx.translate(x + 14, y - 2);
+  // The club swings back over the shoulder as the sweep winds up.
   ctx.rotate(-0.6 - lift * 1.6);
   ctx.fillStyle = '#6a5038';
   ctx.fillRect(-2, -26, 5, 26);

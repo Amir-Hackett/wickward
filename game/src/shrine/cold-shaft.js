@@ -3,6 +3,7 @@
 // it lands on has every sconce cold and more monsters awake to the draught.
 import { descend } from './descend.js';
 
+/** The shaft pays 20 drippings plus 5 a floor, and adds 6 monster points to the floor below. */
 export const COLD_SHAFT = { drippingsBase: 20, drippingsPerFloor: 5, budget: 6 };
 
 export const shaftDrippings = (floorNo) => COLD_SHAFT.drippingsBase + COLD_SHAFT.drippingsPerFloor * floorNo;

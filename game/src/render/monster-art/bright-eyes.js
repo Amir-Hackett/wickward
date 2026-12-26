@@ -1,4 +1,5 @@
 // A pair of bright eyes with a dark pupil and a hot glint, so any monster reads as alive at a glance.
+/** Draws two eyes centred on (x, y), `gap` px either side, each `size` px across the iris. */
 export function brightEyes(ctx, x, y, gap, size, colour) {
   for (const side of [-1, 1]) {
     ctx.fillStyle = colour;

@@ -5,6 +5,7 @@ import { beginWindup } from './telegraph.js';
 import { chaseHero } from './steer.js';
 import { callBrood } from './call-brood.js';
 
+/** The blast starts as an 80px ring and grows 16px with each blast, to 150px at most. */
 export const KILN = { from: 150, r: 80, grow: 16, most: 150, windup: 1.1, cool: 2.0, impsEvery: 3, impCap: 4 };
 
 export function kilnHeartTurn(state, m, dt) {

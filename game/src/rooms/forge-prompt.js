@@ -2,6 +2,7 @@
 import { dist } from '../core/geometry.js';
 import { FORGE, forgePrice } from './wick-forge.js';
 
+/** The price shows from a little further than E can reach, so Wick sees it while walking up. */
 const PROMPT_REACH = 70;
 
 export function forgePrompt(state) {

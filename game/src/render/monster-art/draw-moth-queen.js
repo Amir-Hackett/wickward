@@ -3,6 +3,7 @@
 import { brightEyes } from './bright-eyes.js';
 
 export function drawMothQueen(ctx, m, x, y, t, wind) {
+  // Her wings beat slower than her brood's, and open wide as a beat winds up.
   const flap = 0.55 + Math.abs(Math.sin(t * 6 + m.id)) * 0.35 + wind * 0.4;
   ctx.strokeStyle = '#4a3020';
   ctx.lineWidth = 2;

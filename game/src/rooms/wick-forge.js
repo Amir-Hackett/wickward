@@ -3,6 +3,7 @@
 // drippings would buy a shrine boon, so the forge is a choice, not a gift.
 import { addFx } from '../render/fx-queue.js';
 
+/** A pour costs 10 drippings plus 4 a floor (14 on floor 1, 34 on floor 6) and adds 8 max flame. */
 export const FORGE = { pricePerFloor: 4, priceBase: 10, maxFlame: 8 };
 
 export const forgePrice = (floorNo) => FORGE.priceBase + FORGE.pricePerFloor * floorNo;

@@ -3,6 +3,7 @@
 import { brightEyes } from './bright-eyes.js';
 
 export function drawGaleWarden(ctx, m, x, y, t, wind) {
+  // The whole cloud swells by a quarter as it draws its breath.
   const puff = 1 + wind * 0.25;
   ctx.strokeStyle = 'rgba(200,236,255,0.7)';
   ctx.lineWidth = 2;

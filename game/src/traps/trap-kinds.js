@@ -6,4 +6,5 @@ export const TRAP_KINDS = {
   drip: { name: 'a hot drip', r: 24, period: 2.6, windup: 0.7, base: 3, perFloor: 1, draught: false, push: 120 },
 };
 
+/** Counted from the table, for the totals strip. */
 export const TRAP_KIND_COUNT = Object.keys(TRAP_KINDS).length;

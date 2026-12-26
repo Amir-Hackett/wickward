@@ -5,6 +5,7 @@ import { lineOfSight } from '../core/line-of-sight.js';
 import { beginWindup } from './telegraph.js';
 import { chaseHero, stepToward } from './steer.js';
 
+/** Spits from up to 240px: a 30px glob after 0.8s that holds Wick to half pace for 2.5s. */
 export const WEB = { from: 240, r: 30, windup: 0.8, cool: 2.4, seconds: 2.5, tooClose: 110 };
 
 export function wickSpiderTurn(state, m, dt) {

@@ -19,6 +19,7 @@ export function drawCisternMaw(ctx, m, x, y, t, wind) {
   ctx.fill();
   ctx.fillStyle = '#2f7a68';
   for (const dx of [-24, -8, 14, 26]) ctx.fillRect(x + dx, y + 4 + Math.sin(t * 2 + dx) * 2, 4, 12);
+  // The mouth opens wider the nearer the jet is to coming.
   const gape = 5 + wind * 10;
   ctx.fillStyle = '#1a0a10';
   ctx.beginPath();

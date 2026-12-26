@@ -12,8 +12,8 @@ export function drawHero(ctx, state, cam) {
   ctx.restore();
 }
 
-/** Wick is drawn a fifth larger than its body, so it reads first in any crowd. */
-const HERO_ART_SCALE = 1.25;
+/** Wick is drawn almost half again larger than its body, so it reads first in any crowd. */
+const HERO_ART_SCALE = 1.45;
 
 function drawWick(ctx, state, h) {
   const x = 0;

@@ -21,6 +21,7 @@ export function drawBedrock(ctx, state, cam) {
     ctx.beginPath();
     ctx.moveTo(0, y);
     ctx.lineTo(w, y);
+    // Every other course is laid half a block over, like real masonry.
     const shift = (row & 1) * (BLOCK_W / 2);
     for (let x = Math.floor((cam.x - shift) / BLOCK_W) * BLOCK_W + shift; x < cam.x + w; x += BLOCK_W) {
       ctx.moveTo(x - cam.x, y);

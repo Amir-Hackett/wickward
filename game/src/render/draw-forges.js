@@ -10,6 +10,7 @@ export function drawForges(ctx, state, cam) {
     ctx.beginPath();
     ctx.ellipse(x, y + 12, 20, 7, 0, 0, Math.PI * 2);
     ctx.fill();
+    // The coals under the crucible, still hot until it has been poured.
     ctx.fillStyle = g.used ? '#3a2a24' : '#ff7a2a';
     ctx.fillRect(x - 14, y + 4, 28, 6);
     ctx.fillStyle = '#2c2a30';

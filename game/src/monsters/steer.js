@@ -25,6 +25,9 @@ export function chaseHero(state, m, speed, dt, refuse) {
   return Math.hypot(h.x - m.x, h.y - m.y);
 }
 
+/** Monsters keep half a body's room between them, so a crowd reads as many shapes, not one heap. */
+const ROOM_BETWEEN = 1.5;
+
 export function keepApart(state) {
   const list = state.monsters;
   for (let i = 0; i < list.length; i++) {
@@ -35,7 +38,7 @@ export function keepApart(state) {
       const dx = b.x - a.x;
       const dy = b.y - a.y;
       const d = Math.hypot(dx, dy) || 1;
-      const gap = a.half + b.half - d;
+      const gap = (a.half + b.half) * ROOM_BETWEEN - d;
       if (gap > 0) {
         moveBody(state.floor, a, (-dx / d) * gap * 0.5, (-dy / d) * gap * 0.5);
         moveBody(state.floor, b, (dx / d) * gap * 0.5, (dy / d) * gap * 0.5);

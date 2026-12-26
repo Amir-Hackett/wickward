@@ -6,6 +6,7 @@ import { beginWindup } from './telegraph.js';
 import { chaseHero } from './steer.js';
 import { wispStrike } from './draught-wisp.js';
 
+/** A 340px cone, 80° wide, after a 1.2s breath; a 70px buffet when Wick is closer than 70px. */
 export const GALE = { from: 340, range: 340, spread: 0.7, push: 420, windup: 1.2, cool: 2.4, buffetFrom: 70, buffetR: 70 };
 
 export function galeWardenTurn(state, m, dt) {

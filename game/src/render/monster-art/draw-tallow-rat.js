@@ -2,6 +2,7 @@
 import { brightEyes } from './bright-eyes.js';
 
 export function drawTallowRat(ctx, m, x, y, crouch) {
+  // Crouching for the leap, the rat flattens and stretches.
   const s = 1 - crouch * 0.25;
   ctx.strokeStyle = '#3a2418';
   ctx.lineWidth = 2;

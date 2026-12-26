@@ -11,6 +11,7 @@ export function drawWickSpider(ctx, m, x, y, t, draw) {
   ctx.stroke();
   ctx.strokeStyle = '#1d2a14';
   ctx.lineWidth = 2.2;
+  // Four legs a side, each bent at the knee and twitching a little.
   for (const side of [-1, 1]) {
     for (let i = 0; i < 4; i++) {
       const a = -0.9 + i * 0.6 + Math.sin(t * 12 + i) * 0.08;

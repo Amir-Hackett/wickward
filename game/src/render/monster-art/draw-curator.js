@@ -22,6 +22,7 @@ export function drawCurator(ctx, m, x, y, t, wind) {
   ctx.fill();
   ctx.stroke();
   brightEyes(ctx, x, y - 21, 3.5, 2.4, '#c89aff');
+  // The frame is drawn back across the body as the cut winds up.
   const fx = x + 22 - wind * 10;
   const fy = y - 10 - wind * 8;
   ctx.strokeStyle = '#f2c65a';

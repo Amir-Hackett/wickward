@@ -23,6 +23,7 @@ export function trapTurn(state, dt) {
   for (const t of state.floor.traps) t.fired = Math.max(0, (t.fired ?? 0) - dt);
 }
 
+/** A vent's breath blows out any burning sconce within 20px of its ring. */
 function blowOutNear(state, t, r) {
   for (const s of state.floor.sconces) {
     if (s.lit && dist(s.x, s.y, t.x, t.y) < r + 20) {

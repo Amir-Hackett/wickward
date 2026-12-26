@@ -5,6 +5,7 @@ import { lineOfSight } from '../core/line-of-sight.js';
 import { beginWindup } from './telegraph.js';
 import { chaseHero } from './steer.js';
 
+/** A 300px jet, 46px wide, after a 1s draw; a 60px roll when Wick is closer than 60px. */
 export const MAW = { jetFrom: 300, jetLength: 300, jetWidth: 46, jetWindup: 1.0, rollFrom: 60, rollR: 60, rollWindup: 0.6, cool: 1.8 };
 
 export function cisternMawTurn(state, m, dt) {

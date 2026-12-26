@@ -18,7 +18,7 @@ import { drawGaleWarden } from './monster-art/draw-gale-warden.js';
 import { drawKilnHeart } from './monster-art/draw-kiln-heart.js';
 
 /** Monster art is drawn a little larger than its body, so a silhouette reads at a glance. */
-const ART_SCALE = 1.4;
+const ART_SCALE = 1.6;
 
 /** Each kind's art, given the monster, the time and how far its wind-up has come (0 to 1). */
 const ART = {

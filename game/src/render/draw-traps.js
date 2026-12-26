@@ -29,6 +29,7 @@ export function drawTrapBeds(ctx, state, cam) {
       ctx.beginPath();
       ctx.ellipse(x, y + 2, 11, 6, 0, 0, Math.PI * 2);
       ctx.fill();
+      // The bead hangs above its stain and sags as the drip winds up.
       ctx.fillStyle = '#ffd890';
       ctx.beginPath();
       ctx.arc(x, y - 22 + (t.arming ? 6 : 0), 3, 0, Math.PI * 2);

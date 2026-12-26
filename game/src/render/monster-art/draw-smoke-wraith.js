@@ -1,6 +1,7 @@
 // A smoke wraith: a pale hooded plume that trails off into wisps, its eyes two cold white slits; it
 // stretches thin as it gathers for the rush.
 export function drawSmokeWraith(ctx, m, x, y, t, gather) {
+  // The trailing plume: four puffs, fainter and smaller the further they trail.
   for (let i = 3; i >= 0; i--) {
     const k = i / 3;
     ctx.fillStyle = `rgba(${200 + i * 10},${206 + i * 10},${230 + i * 5},${0.35 + (1 - k) * 0.55})`;

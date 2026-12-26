@@ -16,6 +16,7 @@ export function tallowRatTurn(state, m, dt) {
   chaseHero(state, m, m.speed, dt);
 }
 
+/** The rat lands at the end of its leap, hit or miss, and must turn round to try again. */
 export function tallowRatStrike(state, m) {
   const g = m.attack;
   moveBody(state.floor, m, Math.cos(g.angle) * g.length, Math.sin(g.angle) * g.length);

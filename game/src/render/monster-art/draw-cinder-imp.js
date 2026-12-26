@@ -3,6 +3,7 @@
 import { brightEyes } from './bright-eyes.js';
 
 export function drawCinderImp(ctx, m, x, y, t, wind) {
+  // Each imp hops on its own beat, so a pair never bobs in step.
   const hop = Math.abs(Math.sin(t * 8 + m.id)) * 4;
   y -= hop;
   ctx.fillStyle = '#2a1410';

@@ -5,6 +5,7 @@ import { lineOfSight } from '../core/line-of-sight.js';
 import { beginWindup } from './telegraph.js';
 import { chaseHero, stepToward } from './steer.js';
 
+/** Throws from up to 300px; the ember lands as a 36px ring after a 1s arc; backs off inside 140px. */
 export const EMBER = { from: 300, r: 36, windup: 1.0, cool: 2.0, tooClose: 140, lightsWithin: 40 };
 
 export function cinderImpTurn(state, m, dt) {
