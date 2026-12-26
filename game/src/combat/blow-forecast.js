@@ -53,8 +53,9 @@ export function forecastBlows(state) {
   const swingTime = Math.max(SWING_WINDUP + SWING_CUT + 0.03, st.swing);
   // A plain cut burns nothing; a kindling wick even feeds the flame for each foe it cuts.
   const cutDmg = Math.max(1, Math.round(st.dmg * edge));
-  const cut = { name: 'cut', dmg: cutDmg, ...cutOutcome(state, cutDmg, false), cost: 0 };
+  const cut = { name: 'cut', dmg: cutDmg, ...cutOutcome(state, cutDmg, false), cost: 0, usable: true };
   cut.gain = st.kindle * cut.reach;
+  cut.light = lightFor(cut.gain);
   // A flared cut: the flare's drain over one swing.
   const flareDmg = Math.max(1, Math.round(st.dmg * edge * FLARE.damageMul));
   const flareCost = FLARE.drainPerSecond * st.flareDrainMul * swingTime;
@@ -67,7 +68,5 @@ export function forecastBlows(state) {
   const sparkDmg = Math.max(1, Math.round((SPARK.dmg + st.sparkDmg) * edge));
   const target = sparkTarget(state);
   const spark = { name: 'spark', dmg: sparkDmg, reach: target ? 1 : 0, fells: target && target.hp <= sparkDmg ? 1 : 0, cost: sparkCost, gain: 0, light: -lightFor(sparkCost), usable: h.sparkCool <= 0 && h.flame > sparkCost + 1 };
-  cut.light = lightFor(cut.gain);
-  cut.usable = true;
   return [cut, flare, spark];
 }

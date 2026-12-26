@@ -14,6 +14,7 @@ import { TRAP_KINDS } from '../traps/trap-kinds.js';
 import { FORGEABLE_COUNT } from '../gear/forge-gear.js';
 import { LAST_FLOOR, TILE } from '../core/tuning.js';
 import { dist } from '../core/geometry.js';
+import { lineOfSight } from '../core/line-of-sight.js';
 
 const keys = (list) => list.map((b) => b.key);
 
@@ -59,7 +60,7 @@ export function noteRegister(state) {
   }
   for (const item of Object.values(h.worn)) if (item) notePiece(b, item);
   for (const item of h.pack) notePiece(b, item);
-  for (const t of f.traps) if (dist(t.x, t.y, h.x, h.y) < TRAP_MET) b.traps[t.kind] = 1;
+  for (const t of f.traps) if (dist(t.x, t.y, h.x, h.y) < TRAP_MET && lineOfSight(f, h.x, h.y, t.x, t.y)) b.traps[t.kind] = 1;
   for (const name of state.log.boonsTaken) {
     const boon = SHRINE_BOONS.find((x) => x.name === name);
     if (boon) b.boons[boon.key] = 1;

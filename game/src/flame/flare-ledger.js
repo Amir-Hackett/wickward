@@ -36,7 +36,9 @@ function account(state, open) {
  *  flare's own drain to it while it burns, and closes it when the flare goes out. */
 export function keepFlareLedger(state, dt) {
   const h = state.hero;
-  const L = (state.flareLedger ??= { open: null, last: null, age: 0 });
+  const L = (state.flareLedger ??= { open: null, last: null, age: 0, floor: state.floor.number });
+  // A new floor starts a clean account: last floor's flare is not this room's story.
+  if (L.floor !== state.floor.number) { L.open = null; L.last = null; L.floor = state.floor.number; }
   L.age += dt;
   if (h.flaring && !L.open) {
     const drain = FLARE.drainPerSecond * state.stats.flareDrainMul * dt;

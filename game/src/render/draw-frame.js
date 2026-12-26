@@ -66,7 +66,7 @@ export function drawFrame(ctx, state, view) {
   drawSparks(ctx, state, cam);
   const playing = view.screen !== 'title';
   if (playing && state.screen === 'play' && !state.packOpen && !view.paused) drawAimPreview(ctx, state, cam);
-  if (playing) drawLightRings(ctx, state, cam);
+  if (playing && state.screen === 'play') drawLightRings(ctx, state, cam);
   if (playing && state.screen === 'play') drawDoorLabels(ctx, state, cam);
   if (playing) drawLootLabels(ctx, state, cam);
   if (playing) drawFx(ctx, state, cam);

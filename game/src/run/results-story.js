@@ -16,7 +16,8 @@ export function resultsStory(state) {
   const floors = Object.entries(log.floors).map(([n, f]) => ({ n: Number(n), name: f.name, entered: f.entered, rooms: f.rooms }));
   const entered = floors.reduce((s, f) => s + f.entered, 0);
   const rooms = floors.reduce((s, f) => s + f.rooms, 0);
-  const kills = Object.entries(log.kills).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${k}${n > 1 ? 's' : ''}`);
+  // A guardian is named as one ("the Moth Queen"), the rest are counted ("5 Mothlings").
+  const kills = Object.entries(log.kills).sort((a, b) => b[1] - a[1]).map(([k, n]) => (k.startsWith('The ') ? `t${k.slice(1)}` : `${n} ${k}${n > 1 ? 's' : ''}`));
   return {
     headline,
     floors,

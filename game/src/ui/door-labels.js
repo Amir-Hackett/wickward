@@ -1,6 +1,7 @@
 // Every closed door in view says what it promises: the room behind, its foes and loot, and the flame
 // the draught or the seal will take. Drawn over the door in the world, nearest doors first.
-import { TILE } from '../core/tuning.js';
+import { TILE, ZOOM } from '../core/tuning.js';
+import { hudBoxes, underPanel } from './hud-boxes.js';
 import { doorPromise, promiseWords } from '../doors/door-promise.js';
 import { SANS } from '../render/palette.js';
 
@@ -18,6 +19,7 @@ export function drawDoorLabels(ctx, state, cam) {
     .filter((o) => o.x > 40 && o.x < VIEW_W - 40 && o.y > 40 && o.y < VIEW_H - 30)
     .sort((a, b) => Math.hypot(a.x + cam.x - h.x, a.y + cam.y - h.y) - Math.hypot(b.x + cam.x - h.x, b.y + cam.y - h.y))
     .slice(0, MOST_LABELS);
+  const boxes = hudBoxes(state);
   for (const o of doors) {
     const p = doorPromise(state, o.d);
     if (!p) continue;
@@ -25,6 +27,8 @@ export function drawDoorLabels(ctx, state, cam) {
     ctx.save();
     ctx.font = `700 7px ${SANS}`;
     const w = Math.max(ctx.measureText(line).width, ctx.measureText(title).width * 1.2) + 10;
+    // A door whose words would sit under a panel keeps quiet rather than print across it.
+    if (underPanel(boxes, o.x * ZOOM, (o.y - 26) * ZOOM, w * ZOOM, 26 * ZOOM)) { ctx.restore(); continue; }
     const bx = o.x - w / 2;
     const by = o.y - 26;
     ctx.fillStyle = 'rgba(16,8,18,0.82)';

@@ -64,7 +64,8 @@ export function drawLightRings(ctx, state, cam) {
   ctx.beginPath();
   ctx.arc(x, y, a.lightTo, 0, Math.PI * 2);
   ctx.stroke();
-  const ang = -Math.PI * 0.28;
+  // Low on the right of the ring, clear of the caption above and the forecast on the left.
+  const ang = Math.PI * 0.22;
   label(ctx, `light ${Math.round(a.lightTo)}px`, x + Math.cos(ang) * a.lightTo + 6, y + Math.sin(ang) * a.lightTo, 10, '#ffc77a', 'left', '800');
   ctx.restore();
 }

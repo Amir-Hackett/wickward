@@ -11,7 +11,7 @@ const NAMES = { cut: 'Cut', flare: 'Flared cut', spark: 'Spark' };
 /** One option's cost in words: free, or flame burned and the light it is worth. */
 export function costWords(o) {
   if (o.cost <= 0) return o.gain > 0 ? `+${Math.round(o.gain)} flame` : 'free';
-  return `−${o.cost.toFixed(1)} flame · ${Math.round(o.light)}px light`;
+  return `−${o.cost.toFixed(1)} flame · −${Math.abs(Math.round(o.light))}px light`;
 }
 
 /** The panel shows while something awake is near enough to fight. */
