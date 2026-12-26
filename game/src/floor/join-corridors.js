@@ -2,6 +2,9 @@
 // a few extra loops, so a floor is never one long path.
 import { FLOOR, WALL } from './tile-kinds.js';
 
+/** Corridors tried beyond the spanning tree, so there is more than one way round. */
+const EXTRA_LOOPS = 3;
+
 export function joinRooms(rng, rooms, tiles, w) {
   const edges = [];
   const inTree = new Set([0]);
@@ -17,7 +20,7 @@ export function joinRooms(rng, rooms, tiles, w) {
     edges.push(best);
     inTree.add(best.b);
   }
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < EXTRA_LOOPS; i++) {
     const a = rng.int(0, rooms.length - 1);
     const b = rng.int(0, rooms.length - 1);
     if (a !== b && !edges.some((e) => (e.a === a && e.b === b) || (e.a === b && e.b === a))) edges.push({ a, b, d: 0 });

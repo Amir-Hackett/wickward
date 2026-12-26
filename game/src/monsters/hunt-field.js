@@ -3,6 +3,9 @@
 import { TILE } from '../core/tuning.js';
 import { isSolidTile } from '../floor/tile-kinds.js';
 
+/** How many tiles out the field spreads: monsters further than this wait for Wick to come nearer. */
+export const HUNT_DEPTH = 40;
+
 export function refreshHuntField(state) {
   const f = state.floor;
   const hx = Math.floor(state.hero.x / TILE);
@@ -15,7 +18,7 @@ export function refreshHuntField(state) {
   field[queue[0]] = 0;
   for (let head = 0; head < queue.length; head++) {
     const i = queue[head];
-    if (field[i] > 40) continue;
+    if (field[i] > HUNT_DEPTH) continue;
     const x = i % f.w;
     const y = (i / f.w) | 0;
     for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {

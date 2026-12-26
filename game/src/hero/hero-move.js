@@ -10,7 +10,7 @@ import { sealCost } from '../doors/wax-seal.js';
 function bumpDoor(state, bump) {
   if (!bump || tileAt(state.floor, bump.tx, bump.ty) !== DOOR) return;
   const door = state.floor.doors[state.floor.doorAt[bump.ty * state.floor.w + bump.tx]];
-  if (door.sealed) state.prompt = { text: `Wax seal: E to melt it (−${sealCost(state)} flame)`, x: (door.tx + 0.5) * TILE, y: door.ty * TILE };
+  if (door.sealed) state.prompt = { text: `Sealed vault: E to melt the seal (−${sealCost(state)} flame)`, x: (door.tx + 0.5) * TILE, y: door.ty * TILE };
   else openDoor(state, door);
 }
 

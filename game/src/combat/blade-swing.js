@@ -7,6 +7,8 @@ import { flareDamageMul } from '../flame/flare.js';
 
 export const SWING_WINDUP = 0.07;
 export const SWING_CUT = 0.1;
+/** How hard a cut shoves what it hits, before the wick's knock multiplier. */
+export const BLADE_PUSH = 170;
 
 export const bladeDamage = (state) => state.stats.dmg * bladeEdge(state.hero) * flareDamageMul(state.hero);
 
@@ -28,7 +30,7 @@ export function advanceSwing(state, dt) {
     for (const m of state.monsters) {
       if (m.dead || sw.hit.includes(m.id) || !swingHits(shape, m.x, m.y, m.half)) continue;
       sw.hit.push(m.id);
-      strikeMonster(state, m, bladeDamage(state), h.x, h.y, 170 * state.stats.knockMul);
+      strikeMonster(state, m, bladeDamage(state), h.x, h.y, BLADE_PUSH * state.stats.knockMul);
     }
   }
   if (sw.t >= sw.total) h.swing = null;

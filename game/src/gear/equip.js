@@ -1,4 +1,5 @@
-// Using a pack slot: gear is put on and the worn piece goes into the pack in its place; a
+// Using a pack slot (keys 1-8, or E in the open pack): gear is put on and the worn piece goes into
+// the pack in its place; a
 // consumable is used up.
 import { useConsumable } from './consumables.js';
 import { takeFromPack } from './pack.js';

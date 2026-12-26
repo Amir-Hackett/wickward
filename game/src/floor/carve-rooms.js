@@ -2,6 +2,9 @@
 // that only corridors and doors break through.
 import { FLOOR } from './tile-kinds.js';
 
+/** Tiles of solid wall kept between any two rooms. */
+const ROOM_GAP = 3;
+
 export function carveRooms(rng, w, h, count) {
   const rooms = [];
   for (let tries = 0; rooms.length < count && tries < 800; tries++) {
@@ -9,7 +12,8 @@ export function carveRooms(rng, w, h, count) {
     const rh = rng.int(5, 9);
     const x = rng.int(2, w - rw - 3);
     const y = rng.int(2, h - rh - 3);
-    const overlaps = rooms.some((r) => x < r.x + r.w + 3 && x + rw + 3 > r.x && y < r.y + r.h + 3 && y + rh + 3 > r.y);
+    const g = ROOM_GAP;
+    const overlaps = rooms.some((r) => x < r.x + r.w + g && x + rw + g > r.x && y < r.y + r.h + g && y + rh + g > r.y);
     if (overlaps) continue;
     rooms.push({ id: rooms.length, x, y, w: rw, h: rh, cx: x + (rw >> 1), cy: y + (rh >> 1), kind: 'hall', doors: [], openings: 0, entered: false });
   }

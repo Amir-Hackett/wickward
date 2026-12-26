@@ -5,16 +5,19 @@ import { lineOfSight } from '../core/line-of-sight.js';
 import { beginWindup, shapeHits } from './telegraph.js';
 import { chaseHero, stepToward } from './steer.js';
 
+/** Gusts from up to 290px; backs away inside 150px; closes in beyond 200px. */
+export const WISP = { gustFrom: 290, gustRange: 270, spread: 0.4, push: 280, windup: 0.9, cool: 2.6, tooClose: 150, tooFar: 200 };
+
 export function wispTurn(state, m, dt) {
   const h = state.hero;
   const d = dist(m.x, m.y, h.x, h.y);
   const sees = lineOfSight(state.floor, m.x, m.y, h.x, h.y);
-  if (sees && d < 290 && m.cool <= 0) {
-    beginWindup(state, m, { type: 'cone', x: m.x, y: m.y, angle: angleTo(m.x, m.y, h.x, h.y), spread: 0.4, range: 270, draught: true, push: 280 }, 0.9, 2.6);
+  if (sees && d < WISP.gustFrom && m.cool <= 0) {
+    beginWindup(state, m, { type: 'cone', x: m.x, y: m.y, angle: angleTo(m.x, m.y, h.x, h.y), spread: WISP.spread, range: WISP.gustRange, draught: true, push: WISP.push }, WISP.windup, WISP.cool);
     return;
   }
-  if (sees && d < 150) stepToward(state, m, m.x - (h.x - m.x), m.y - (h.y - m.y), m.speed, dt);
-  else if (d > 200 || !sees) chaseHero(state, m, m.speed, dt);
+  if (sees && d < WISP.tooClose) stepToward(state, m, m.x - (h.x - m.x), m.y - (h.y - m.y), m.speed, dt);
+  else if (d > WISP.tooFar || !sees) chaseHero(state, m, m.speed, dt);
 }
 
 export function wispStrike(state, m) {

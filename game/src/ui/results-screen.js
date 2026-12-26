@@ -28,5 +28,5 @@ export function drawResultsScreen(ctx, state) {
     label(ctx, f ? `${f.entered}/${f.rooms} rooms` : 'never seen', bx + 52, by + 46, 14, f ? PALETTE.text : PALETTE.textDim, 'center', '700');
   }
   story.lines.forEach((line, i) => label(ctx, line, x + 40, y + 206 + i * 30, 16, i === 3 ? PALETTE.gold : PALETTE.text, 'left', '600'));
-  label(ctx, 'Enter: a new descent from a new seed  ·  R: this seed again', 640, y + 400, 15, PALETTE.textDim, 'center');
+  label(ctx, `Enter or click: a new descent from a new seed  ·  R: seed ${state.seed} again`, 640, y + 400, 15, PALETTE.textDim, 'center');
 }

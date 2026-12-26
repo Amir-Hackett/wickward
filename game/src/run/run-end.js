@@ -1,6 +1,7 @@
 // How a descent ends: snuffed out on some floor by something, or the Last Wick lit at the bottom.
 import { addFx } from '../render/fx-queue.js';
 
+/** Seconds the last moment holds on screen (the flame going out, or the Last Wick catching) before results. */
 export const END_DELAY = 1.6;
 
 export function snuffOut(state, cause) {

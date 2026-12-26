@@ -1,4 +1,5 @@
-// The pointer in the game's own 1280 x 720 coordinates, buttons held and clicks just made.
+// The pointer in the game's own 1280 x 720 coordinates, however the canvas is scaled to the window,
+// with buttons held and clicks just made.
 import { VIEW_W, VIEW_H } from '../core/tuning.js';
 
 export function makeMouse(canvas) {

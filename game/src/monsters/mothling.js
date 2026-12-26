@@ -6,6 +6,9 @@ import { FLARE } from '../flame/flare.js';
 import { beginWindup } from './telegraph.js';
 import { chaseHero, stepToward } from './steer.js';
 
+/** How far a sleeping mothling will drift towards a burning sconce. */
+export const SCONCE_PULL = 280;
+
 function nearestLitSconce(state, m, range) {
   let best = null;
   for (const s of state.floor.sconces) if (s.lit && dist(s.x, s.y, m.x, m.y) < range && (!best || dist(s.x, s.y, m.x, m.y) < dist(best.x, best.y, m.x, m.y))) best = s;
@@ -19,7 +22,7 @@ export function mothlingTurn(state, m, dt) {
   const called = h.flaring && d < FLARE.mothCall;
   if (called) m.awake = true;
   if (!m.awake) {
-    const s = nearestLitSconce(state, m, 280);
+    const s = nearestLitSconce(state, m, SCONCE_PULL);
     if (s) stepToward(state, m, s.x + Math.cos(m.phase * 0.3) * 34, s.y + 30 + Math.sin(m.phase * 0.3) * 22, 70, dt);
     return;
   }

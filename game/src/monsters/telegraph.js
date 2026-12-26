@@ -4,6 +4,7 @@ import { angleGap, angleTo, dist } from '../core/geometry.js';
 import { hurtHero } from '../combat/deal-damage.js';
 import { MONSTER_KINDS } from './bestiary.js';
 
+/** Whether a body of the given half-size at (x, y) overlaps a mark: circle, cone or line. */
 export function shapeHits(g, x, y, half) {
   if (g.type === 'circle') return dist(g.x, g.y, x, y) <= g.r + half;
   if (g.type === 'cone') {

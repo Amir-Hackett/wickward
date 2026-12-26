@@ -1,4 +1,5 @@
-// The title over the first room of a fresh descent: the name, the one idea, and every control.
+// The title over the first room of a fresh descent: the name, the one idea, and every control. The
+// name breathes with the same warm glow as Wick's flame.
 import { PALETTE, SERIF } from '../render/palette.js';
 import { HOOK_LINE } from './hook-line.js';
 import { SCOPE_LINE } from './scope-strip.js';

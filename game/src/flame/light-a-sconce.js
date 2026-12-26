@@ -1,5 +1,5 @@
 // Lighting a sconce: it costs flame now, and it buys a refuge. Its light holds shades off, Wick relights
-// beside it, and the room shows on the map, but moths gather to it.
+// beside it, and the room shows on the map, but moths gather to it and wisps can blow it out.
 import { scorchFlame } from './flame-is-life.js';
 import { addFx } from '../render/fx-queue.js';
 

@@ -19,6 +19,8 @@ export function wornStats(hero, worn = hero.worn) {
   const stats = { ...BASE, swing: 0 };
   for (const slot in worn) if (worn[slot]) foldParts(stats, worn[slot].parts);
   foldParts(stats, hero.boons);
+  // Caps, so no stack of gear makes Wick untouchable: a swing no faster than 0.2s, at most 70% of a
+  // blow and 90% of a draught kept off.
   stats.swing = Math.max(0.2, stats.swing * stats.swingMul);
   stats.guard = Math.min(0.7, stats.guard);
   stats.draughtGuard = Math.min(0.9, stats.draughtGuard);

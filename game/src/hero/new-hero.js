@@ -1,4 +1,5 @@
-// Wick, a living candle, at the top of the stair: a full flame, a plain braided wick and an empty pack.
+// Wick, a living candle, at the top of the stair: a full flame, a plain braided wick and one tallow
+// lump in the pack.
 import { HERO_HALF } from '../core/tuning.js';
 import { FLAME_RULES } from '../flame/flame-is-life.js';
 import { makeGear } from '../gear/forge-gear.js';

@@ -1,5 +1,6 @@
 // What stands in each kind of room: wax pillars in a chapel, tallow barrels in a larder, melted wax
 // statues in a dark gallery, cocoons in a moth nest. Props block the way and throw round shadows.
+// r is the footprint radius and h the standing height, both in px.
 import { TILE } from '../core/tuning.js';
 import { FLOOR, DOOR, PROP } from '../floor/tile-kinds.js';
 

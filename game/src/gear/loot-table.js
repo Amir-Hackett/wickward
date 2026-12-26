@@ -1,4 +1,5 @@
-// What a room leaves on its floor: forged gear, or something to use up.
+// What a room leaves on its floor: forged gear (60%), or something to use up: a spare wick (15%),
+// flash powder (34%) or a tallow lump.
 import { forgeGear } from './forge-gear.js';
 import { makeConsumable } from './consumables.js';
 

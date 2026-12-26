@@ -1,4 +1,5 @@
-// Quirks a piece can carry: each changes one fight in a way you can count.
+// Quirks a piece can carry: each changes one fight in a way you can count. A quirk turns up on 30%
+// of floor-1 gear and on 80% by floor 6.
 export const QUIRKS = [
   { key: 'none', suffix: '', mods: {} },
   { key: 'mothward', suffix: 'of Moth-ward', mods: { mothWard: 0.5 } },

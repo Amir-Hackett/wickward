@@ -15,9 +15,12 @@ import { hollowBellTurn, hollowBellStrike } from './hollow-bell.js';
 const TURNS = { mothling: mothlingTurn, waxling: waxlingTurn, sootcrawler: sootCrawlerTurn, shade: shadeTurn, wisp: wispTurn, snuffer: snufferTurn, hollowbell: hollowBellTurn };
 const STRIKES = { sootcrawler: sootCrawlerStrike, shade: shadeStrike, wisp: wispStrike, hollowbell: hollowBellStrike };
 
+/** A sleeping monster wakes when it can see Wick this close: further when Wick flares. */
+export const WAKE_REACH = { calm: 300, flaring: 480 };
+
 function wake(state, m) {
   const h = state.hero;
-  const reach = h.flaring ? 480 : 300;
+  const reach = h.flaring ? WAKE_REACH.flaring : WAKE_REACH.calm;
   if (dist(m.x, m.y, h.x, h.y) < reach && lineOfSight(state.floor, m.x, m.y, h.x, h.y)) m.awake = true;
 }
 

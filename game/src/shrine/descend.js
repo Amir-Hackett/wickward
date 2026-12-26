@@ -1,4 +1,4 @@
-// Going down the stair to the next, harder floor.
+// Going down the stair to the next, harder floor. Wick keeps its flame, pack, gear and boons.
 import { LAST_FLOOR } from '../core/tuning.js';
 import { enterFloor } from '../run/new-run.js';
 

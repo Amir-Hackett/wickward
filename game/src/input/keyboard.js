@@ -1,4 +1,5 @@
-// Keys held and keys just pressed, by physical key code.
+// Keys held and keys just pressed, by physical key code, so WASD sits under the same fingers on any
+// keyboard layout. Keys that would scroll the page are kept for the game.
 const SWALLOW = new Set(['Tab', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 
 export function makeKeyboard(target) {

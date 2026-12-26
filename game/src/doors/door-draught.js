@@ -6,6 +6,8 @@ import { TILE } from '../core/tuning.js';
 import { dist } from '../core/geometry.js';
 
 export const draughtCost = (state) => state.floor.danger.draught * (1 - state.stats.draughtGuard);
+/** Monsters within this many tiles of a door wake when it opens. */
+export const DOOR_WAKES_TILES = 6;
 
 export function openDoor(state, door) {
   if (door.open || door.sealed) return false;
@@ -20,7 +22,7 @@ export function openDoor(state, door) {
     addFx(state, { type: 'text', x, y: y - 18, text: `draught −${cost.toFixed(1)}`, color: '#9fdcff', life: 1.2 });
   }
   addFx(state, { type: 'gust', x, y, angle: Math.atan2(state.hero.y - y, state.hero.x - x), life: 0.6 });
-  for (const m of state.monsters) if (dist(m.x, m.y, x, y) < TILE * 6) m.awake = true;
+  for (const m of state.monsters) if (dist(m.x, m.y, x, y) < TILE * DOOR_WAKES_TILES) m.awake = true;
   state.events.push('door-draught');
   return true;
 }

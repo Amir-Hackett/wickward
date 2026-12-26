@@ -1,4 +1,5 @@
-// Every control, said once: on the title, on the pause screen and, short, while playing.
+// Every control, said once: on the title, on the pause screen and, short, while playing. One list, so
+// the three can never disagree.
 export const CONTROLS = [
   ['WASD / arrows', 'move (walk into a door to open it)'],
   ['mouse', 'aim'],

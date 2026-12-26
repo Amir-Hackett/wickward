@@ -22,6 +22,7 @@ export function makeGear(slot, baseKey, materialKey, quirkKey) {
   return { slot, base: base.key, material: material.key, quirk: quirk.key, name, short: base.name, parts: [base.mods, material.mods, quirk.mods] };
 }
 
+/** A random piece for a floor: deeper floors open rarer waxes and roll quirks more often. */
 export function forgeGear(rng, floorNo, slot = rng.pick(GEAR_SLOT_NAMES)) {
   const base = rng.pick(GEAR_SLOTS[slot]);
   const waxes = WAX_MATERIALS.filter((m) => m.depth <= floorNo + 1);

@@ -23,9 +23,13 @@ export function hollowBellTurn(state, m, dt) {
   chaseHero(state, m, m.speed, dt);
 }
 
+/** The toll calls no more moths once this many are already alive. */
+export const MOST_MOTHS = 12;
+
 export function hollowBellStrike(state, m) {
   if (!m.attack.toll) return;
-  for (let i = 0; i < 3; i++) {
+  const alive = state.monsters.filter((o) => !o.dead && o.kind === 'mothling').length;
+  for (let i = 0; i < Math.min(3, MOST_MOTHS - alive); i++) {
     const a = (i / 3) * Math.PI * 2 + state.time;
     const moth = makeMonster(state, 'mothling', m.x + Math.cos(a) * 30, m.y + Math.sin(a) * 30);
     moth.awake = true;

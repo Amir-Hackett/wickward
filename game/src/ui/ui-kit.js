@@ -16,6 +16,7 @@ export function label(ctx, text, x, y, size = 16, color = PALETTE.text, align = 
   ctx.textAlign = align;
   ctx.textBaseline = 'alphabetic';
   ctx.lineWidth = 3;
+  ctx.lineJoin = 'round';
   ctx.strokeStyle = 'rgba(10,5,10,0.7)';
   ctx.strokeText(text, x, y);
   ctx.fillStyle = color;

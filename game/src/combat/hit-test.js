@@ -6,6 +6,7 @@ export function swingShape(hero, stats, angle) {
   return { x: hero.x, y: hero.y, angle, arc: (stats.arc * Math.PI) / 180, reach: stats.reach };
 }
 
+/** A body of radius r is cut if any of it lies inside the reach and within the arc. */
 export function swingHits(shape, x, y, r) {
   const d = dist(shape.x, shape.y, x, y);
   if (d - r > shape.reach) return false;

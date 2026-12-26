@@ -1,4 +1,5 @@
-// A blow pushes its target away from where it came from.
+// A blow pushes its target away from where it came from. power is a starting speed in px/s; the
+// target's own turn bleeds it off.
 export function knockback(body, fromX, fromY, power) {
   const dx = body.x - fromX;
   const dy = body.y - fromY;

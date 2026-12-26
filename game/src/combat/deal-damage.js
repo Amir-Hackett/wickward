@@ -19,7 +19,7 @@ export function strikeMonster(state, m, amount, fromX, fromY, push) {
   m.hurt = 0.18;
   m.awake = true;
   if (!MONSTER_KINDS[m.kind].heavy) knockback(m, fromX, fromY, push);
-  addFx(state, { type: 'number', x: m.x, y: m.y - m.half - 6, text: String(dealt), color: state.hero.flaring ? '#fff2b0' : '#ffd28a', big: state.hero.flaring, life: 0.8 });
+  addFx(state, { type: 'number', x: m.x, y: m.y - m.half - 6, text: String(dealt), color: state.hero.flaring ? '#fff2b0' : '#ffd28a', big: state.hero.flaring || m.hp <= 0, life: 0.8 });
   addFx(state, { type: 'hit', x: m.x, y: m.y, angle: Math.atan2(m.y - fromY, m.x - fromX), life: 0.25 });
   if (state.stats.kindle > 0) feedFlame(state.hero, state.stats.kindle);
   state.events.push('blade-hit');

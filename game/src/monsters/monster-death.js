@@ -1,4 +1,5 @@
-// A snuffed monster leaves its wax behind as drippings, and now and then a piece of gear.
+// A snuffed monster leaves its wax behind as drippings (more on deeper floors), and now and then a
+// piece of gear: 9% from a mothling, up to 17% from a snuffer bell.
 import { MONSTER_KINDS } from './bestiary.js';
 import { makeDrippings, rollLoot } from '../gear/loot-table.js';
 import { addFx } from '../render/fx-queue.js';

@@ -2,6 +2,7 @@
 // what was snuffed, what was found and what was bought.
 import { LAST_FLOOR } from '../core/tuning.js';
 
+/** Seconds as m:ss. */
 const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
 export function resultsStory(state) {

@@ -2,6 +2,7 @@
 // stay open arches. Each room counts its openings, so a room with one way in can become a vault.
 import { DOOR, FLOOR, WALL } from './tile-kinds.js';
 
+/** Every tile of a room's wall ring, with the outward direction from the room. */
 function ringOf(r) {
   const ring = [];
   for (let x = r.x; x < r.x + r.w; x++) ring.push([x, r.y - 1, 0, -1], [x, r.y + r.h, 0, 1]);

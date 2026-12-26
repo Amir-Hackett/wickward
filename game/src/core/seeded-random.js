@@ -1,4 +1,5 @@
 // One seeded random stream per floor and per run, so the same seed always builds the same dungeon.
+// The stream is mulberry32: small, fast and even enough for dice, layouts and loot.
 export function makeRng(seed) {
   let s = (seed >>> 0) || 0x9e3779b9;
   const next = () => {

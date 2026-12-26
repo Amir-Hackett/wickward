@@ -1,6 +1,7 @@
 // Hands Wickward in (Node 22, standard library only): copies game/ and screenshots/ from beside this
 // file to /output (or MAKEFUN_OUTPUT_DIR outside the grader) and writes /output/dossier.json with the
 // kit's own buildDossier. Nothing here is random or timed, so two runs write the same bytes.
+// Locally: MAKEFUN_OUTPUT_DIR=out node main.ts
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

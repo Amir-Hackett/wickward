@@ -1,4 +1,5 @@
-// The pack: eight slots for what Wick carries but does not wear.
+// The pack: eight slots for what Wick carries but does not wear. A full pack leaves new finds on the
+// floor until a slot is used or dropped.
 import { PACK_SIZE } from '../core/tuning.js';
 
 export function addToPack(hero, item) {

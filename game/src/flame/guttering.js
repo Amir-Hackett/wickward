@@ -1,4 +1,4 @@
-// Guttering: under a fifth of its flame, Wick slows and its light shudders.
+// Guttering: under 22% of its flame, Wick slows to 82% speed and its light shudders.
 export const GUTTER_SHARE = 0.22;
 export const GUTTER_SLOW = 0.82;
 

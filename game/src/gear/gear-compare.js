@@ -1,4 +1,5 @@
-// The numbers behind a choice: what the candle's fight would be if it wore this piece instead.
+// The numbers behind a choice: what the candle's fight would be if it wore this piece instead. Only
+// the numbers that would change are listed, each marked better or worse.
 import { wornStats } from './gear-stats.js';
 
 const ROWS = [

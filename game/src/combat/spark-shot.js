@@ -5,6 +5,7 @@ import { isSolidTile } from '../floor/tile-kinds.js';
 import { scorchFlame, bladeEdge } from '../flame/flame-is-life.js';
 import { strikeMonster } from './deal-damage.js';
 import { dist } from '../core/geometry.js';
+import { addFx } from '../render/fx-queue.js';
 
 export const SPARK = { cost: 4, speed: 430, life: 0.75, dmg: 7, cooldown: 0.28 };
 
@@ -32,6 +33,7 @@ export function advanceSparks(state, dt) {
         state.floor.doorsVersion++;
         state.log.sconcesLit++;
         state.events.push('sconce-lit');
+        addFx(state, { type: 'text', x: c.x, y: c.y - 14, text: 'sparked alight', color: '#ffd37a', life: 1.2 });
         s.t = SPARK.life;
       }
     }

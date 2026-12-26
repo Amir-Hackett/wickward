@@ -13,7 +13,8 @@ function blocked(floor, x, y, half) {
 /** Moves `body` by dx, dy; returns the tile it bumped on each axis (or null). */
 export function moveBody(floor, body, dx, dy) {
   const result = { bumpX: null, bumpY: null };
-  const steps = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / (body.half)));
+  // Sub-steps no longer than the body's half-size, so even a hard knock-back cannot skip a wall.
+  const steps = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / body.half));
   for (let i = 0; i < steps; i++) {
     const nx = body.x + dx / steps;
     const hitX = blocked(floor, nx, body.y, body.half);

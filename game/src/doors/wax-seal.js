@@ -1,5 +1,6 @@
 // A wax-sealed door hides a vault. Melting the seal costs the floor's seal price in flame; no draught
-// follows, because the vault's air has been still for years.
+// follows, because the vault's air has been still for years. The price grows with depth: 10 flame on
+// floor 1, 20 on floor 6.
 import { scorchFlame } from '../flame/flame-is-life.js';
 import { addFx } from '../render/fx-queue.js';
 import { TILE } from '../core/tuning.js';

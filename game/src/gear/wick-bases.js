@@ -1,4 +1,5 @@
-// The wicks a candle fights with: the blade's damage, reach, arc in degrees and seconds per swing.
+// The wicks a candle fights with: the blade's damage, reach in px, arc in degrees and seconds per
+// swing. No wick is best: the hook hits hardest but slowest, the twin sweeps widest but lightest.
 // Each one is a base for forging; a wax and a quirk are added on top.
 export const WICK_BASES = [
   { key: 'braided', name: 'Braided Wick', mods: { dmg: 9, reach: 46, arc: 110, swing: 0.32 } },

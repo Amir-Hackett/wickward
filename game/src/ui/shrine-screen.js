@@ -11,7 +11,7 @@ export function drawShrineScreen(ctx, state) {
   ctx.fillStyle = 'rgba(8,4,10,0.6)';
   ctx.fillRect(0, 0, 1280, 720);
   label(ctx, 'The Stair Shrine', 640, 200, 40, PALETTE.gold, 'center', 'italic 700', SERIF);
-  label(ctx, `Floor ${state.floor.number} behind you. ${state.hero.drippings} drippings to spend. One offer, or none.`, 640, 240, 18, PALETTE.text, 'center');
+  label(ctx, `Floor ${state.floor.number} behind you. Flame ${Math.ceil(state.hero.flame)} / ${state.hero.maxFlame}. ${state.hero.drippings} drippings to spend. One offer, or none.`, 640, 240, 18, PALETTE.text, 'center');
   state.shrine.offers.forEach((boon, i) => {
     const b = shrineCardBox(i);
     const ok = canTake(state, boon);

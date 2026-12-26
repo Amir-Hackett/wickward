@@ -1,5 +1,6 @@
 // The kinds of room a floor is made of: how many sconces hang there, how many monster points it holds,
-// what lies on its floor, and what makes it worth the draught of opening its door.
+// what lies on its floor, and what makes it worth the draught of opening its door. monsters is a share
+// of the floor's budget; lootHint leans the loot towards gear or things to use.
 export const ROOM_KINDS = {
   start: { label: 'Stair Foot', sconces: 2, monsters: 0, loot: 0, lootHint: null, allLit: true },
   stairs: { label: 'The Way Down', sconces: 2, monsters: 1.1, loot: 1, lootHint: null },

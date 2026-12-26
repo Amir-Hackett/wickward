@@ -4,7 +4,7 @@ import { MONSTER_KINDS } from './bestiary.js';
 export function makeMonster(state, kind, x, y) {
   const def = MONSTER_KINDS[kind];
   const d = state.floor.danger;
-  const hp = Math.round(def.hp * d.hpMul);
+  const hp = Math.max(1, Math.round(def.hp * d.hpMul));
   return {
     id: state.nextId++, kind, x, y, half: def.half, hp, maxHp: hp, dmg: def.dmg * d.dmgMul, speed: def.speed,
     state: 'hunt', timer: 0, windup: 0, attack: null, struck: null, struckT: 0, cool: 0.6, vx: 0, vy: 0,

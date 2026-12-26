@@ -12,5 +12,5 @@ export function drawPauseScreen(ctx) {
     label(ctx, key, 600, 262 + i * 27, 16, PALETTE.gold, 'right', '800');
     label(ctx, what, 618, 262 + i * 27, 16, PALETTE.text, 'left', '600');
   });
-  label(ctx, 'Esc or P to carry on', 640, 548, 17, PALETTE.textDim, 'center');
+  label(ctx, 'Esc or P to carry on  ·  the flame does not burn while paused', 640, 548, 17, PALETTE.textDim, 'center');
 }

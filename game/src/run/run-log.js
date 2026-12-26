@@ -1,4 +1,5 @@
-// The story of one descent, kept as it happens, for the results screen.
+// The story of one descent, kept as it happens, for the results screen. Plain numbers and names only,
+// so it can be printed or compared in a test.
 export function newRunLog() {
   return {
     floorsReached: 1, floors: {}, roomsEntered: 0, doorsOpened: 0, sealsMelted: 0,

@@ -1,4 +1,5 @@
 // A new descent from a seed, and arriving on a floor: built, peopled, with Wick at the stair foot.
+// Everything a run is lives in this one state object, so the same seed and inputs replay exactly.
 import { makeRng, mixSeed } from '../core/seeded-random.js';
 import { buildFloor } from '../floor/build-floor.js';
 import { newHero } from '../hero/new-hero.js';

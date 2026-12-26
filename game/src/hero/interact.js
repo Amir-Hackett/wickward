@@ -9,6 +9,7 @@ import { openShrine } from '../shrine/stair-shrine.js';
 import { lightTheLastWick } from '../run/run-end.js';
 import { addFx } from '../render/fx-queue.js';
 
+/** How close, in px, a thing must be for E to reach it. */
 export const REACH = 44;
 
 export function pickUp(state, loot) {

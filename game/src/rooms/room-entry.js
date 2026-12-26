@@ -1,5 +1,5 @@
-// Stepping into a room for the first time: it is counted as opened, its name is shown, and what sleeps
-// in it may wake.
+// Stepping into a room for the first time: it is counted as opened (the results screen tells how many
+// were left dark), its name is shown, and what sleeps in it may wake.
 import { TILE } from '../core/tuning.js';
 import { ROOM_KINDS } from './room-kinds.js';
 import { addFx } from '../render/fx-queue.js';

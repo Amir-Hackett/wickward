@@ -25,6 +25,14 @@ export function drawAimPreview(ctx, state, cam) {
   const tx = x + Math.cos(s.angle) * (s.reach + 22);
   const ty = y + Math.sin(s.angle) * (s.reach + 22) + 6;
   if (inReach.length > 0) {
+    // A thin ring under each foe the cut would reach, so the player sees who it will hit.
+    ctx.strokeStyle = 'rgba(255,227,160,0.5)';
+    ctx.lineWidth = 1.5;
+    for (const m of inReach) {
+      ctx.beginPath();
+      ctx.ellipse(m.x - cam.x, m.y - cam.y + m.half * 0.6, m.half + 5, (m.half + 5) * 0.45, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
     const shadeInDark = inReach.some((m) => m.kind === 'shade' && !state.stats.shadeSear && !isLitAt(state, m.x, m.y));
     label(ctx, shadeInDark ? 'shade in dark: no cut' : `${dmg}${h.flaring ? ' ×flare' : ''} → ${inReach.length}`, tx, ty, 16, shadeInDark ? '#b9a8ff' : '#ffe3a0', 'center', '800');
   }

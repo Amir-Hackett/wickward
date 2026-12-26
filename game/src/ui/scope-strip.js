@@ -1,4 +1,5 @@
-// A thin strip along the bottom edge with the game's true totals, each counted from its own table.
+// A thin strip along the bottom edge with the game's true totals, each counted from its own table:
+// add a monster or a boon and the strip grows by itself.
 import { LAST_FLOOR } from '../core/tuning.js';
 import { ROOM_KIND_COUNT } from '../rooms/room-kinds.js';
 import { MONSTER_KIND_COUNT } from '../monsters/bestiary.js';

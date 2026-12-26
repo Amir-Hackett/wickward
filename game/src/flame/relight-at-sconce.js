@@ -1,4 +1,5 @@
-// Standing by a burning sconce feeds the flame back, a little every second.
+// Standing by a burning sconce feeds the flame back, a little every second, but not while flaring:
+// a refuge is for resting, not for burning bright for free.
 import { feedFlame } from './flame-is-life.js';
 import { RELIGHT_PER_SECOND, RELIGHT_RANGE } from './light-a-sconce.js';
 import { dist } from '../core/geometry.js';

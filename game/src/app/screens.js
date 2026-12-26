@@ -27,7 +27,7 @@ export function handleScreenKeys(app, pressed, clicks) {
     return true;
   }
   if (s.screen === 'results') {
-    if (pressed.includes('Enter')) app.state = newRun((s.seed * 31 + 7) >>> 0);
+    if (pressed.includes('Enter') || clicks.length > 0) app.state = newRun((s.seed * 31 + 7) >>> 0);
     if (pressed.includes('KeyR')) app.state = newRun(s.seed);
     return true;
   }

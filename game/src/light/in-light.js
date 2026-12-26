@@ -4,6 +4,9 @@ import { dist } from '../core/geometry.js';
 import { lineOfSight } from '../core/line-of-sight.js';
 import { SCONCE_RADIUS } from '../flame/light-a-sconce.js';
 
+/** A flying spark lights this far around itself: enough to cut a shade it passes. */
+export const SPARK_LIGHT = 70;
+
 export function isLitAt(state, x, y) {
   const h = state.hero;
   const floor = state.floor;
@@ -11,7 +14,7 @@ export function isLitAt(state, x, y) {
   for (const s of floor.sconces) {
     if (s.lit && dist(s.x, s.y, x, y) < SCONCE_RADIUS * 0.85 && lineOfSight(floor, s.x, s.y, x, y)) return true;
   }
-  for (const s of state.sparks) if (dist(s.x, s.y, x, y) < 70) return true;
+  for (const s of state.sparks) if (dist(s.x, s.y, x, y) < SPARK_LIGHT) return true;
   return false;
 }
 

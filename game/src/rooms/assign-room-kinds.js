@@ -1,5 +1,6 @@
 // Decides what each room of a floor is: the start, the way down at the far end, sealed vaults in the
-// rooms with a single door, and the rest drawn from the kinds this depth allows.
+// rooms with a single door, and the rest drawn from the kinds this depth allows: cisterns from floor
+// 2, dark galleries from floor 3.
 import { STAIRS, ALTAR } from '../floor/tile-kinds.js';
 import { TILE } from '../core/tuning.js';
 

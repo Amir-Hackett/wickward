@@ -1,5 +1,6 @@
 // The stair shrine between floors: three offers drawn from the boons, one may be bought with
-// drippings, then Wick goes down.
+// drippings, then Wick goes down. The offers come from the run's own stream, so a seed always meets
+// the same shrines.
 import { PACK_SIZE } from '../core/tuning.js';
 import { SHRINE_BOONS } from './shrine-boons.js';
 import { descend } from './descend.js';

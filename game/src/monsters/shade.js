@@ -7,6 +7,9 @@ import { isLitAt, sconceLightAt } from '../light/in-light.js';
 import { beginWindup } from './telegraph.js';
 import { chaseHero } from './steer.js';
 
+/** A shade caught in light crawls at this speed instead of its own. */
+export const SHADE_LIT_SPEED = 55;
+
 export function shadeTurn(state, m, dt) {
   const h = state.hero;
   const d = dist(m.x, m.y, h.x, h.y);
@@ -15,7 +18,7 @@ export function shadeTurn(state, m, dt) {
     beginWindup(state, m, { type: 'line', x: m.x, y: m.y, angle: angleTo(m.x, m.y, h.x, h.y), length: 86, width: 24 }, 0.45, 1.3);
     return;
   }
-  chaseHero(state, m, m.lit ? 55 : m.speed, dt, (x, y) => sconceLightAt(state, x, y) !== null);
+  chaseHero(state, m, m.lit ? SHADE_LIT_SPEED : m.speed, dt, (x, y) => sconceLightAt(state, x, y) !== null);
 }
 
 export function shadeStrike(state, m) {
