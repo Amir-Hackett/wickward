@@ -11,6 +11,11 @@ function drawFloorTile(ctx, th, x, y, tx, ty) {
   ctx.fillStyle = th.grout;
   ctx.fillRect(x, y, TILE, 2);
   ctx.fillRect(x, y, 2, TILE);
+  // Each flag is bevelled: a pale upper edge and a shaded lower one, so the floor has a surface.
+  ctx.fillStyle = 'rgba(255,245,225,0.09)';
+  ctx.fillRect(x + 2, y + 2, TILE - 2, 2);
+  ctx.fillStyle = 'rgba(0,0,0,0.12)';
+  ctx.fillRect(x + 2, y + TILE - 3, TILE - 2, 3);
   const r = hash01(tx, ty, 2);
   if (r < 0.12) {
     ctx.fillStyle = th.drip;
@@ -22,34 +27,74 @@ function drawFloorTile(ctx, th, x, y, tx, ty) {
   }
 }
 
+/** How tall a wall's front face stands, in world pixels of a 32-pixel tile. */
+export const WALL_FACE = 26;
+const solid = (t) => t === WALL || t === DOOR;
+
+/** A wall is a block with a lit top (cap), a tall front face where the floor lies south of it, a dark
+ *  foot, and edges where it drops to the floor on its other sides, so a room reads as a place with
+ *  height rather than shapes on a floor. */
 function drawWallTile(ctx, f, th, x, y, tx, ty) {
-  const open = tileAt(f, tx, ty + 1) !== WALL && tileAt(f, tx, ty + 1) !== DOOR;
-  ctx.fillStyle = th.wallFace;
+  const open = !solid(tileAt(f, tx, ty + 1));
+  // The cap: dressed stone slabs, a lighter course every other tile, the odd chip.
+  ctx.fillStyle = th.cap;
   ctx.fillRect(x, y, TILE, TILE);
-  ctx.fillStyle = 'rgba(0,0,0,0.25)';
-  ctx.fillRect(x + (hash01(tx, ty, 8) < 0.5 ? 4 : 18), y + 6, 10, 6);
-  if (open) {
-    const face = 22;
-    ctx.fillStyle = th.wallTop;
-    ctx.fillRect(x, y + TILE - face, TILE, face);
-    ctx.fillStyle = 'rgba(0,0,0,0.28)';
-    ctx.fillRect(x, y + TILE - face, TILE, 2);
-    ctx.fillRect(x, y + TILE - face + 10, TILE, 2);
-    const off = ty % 2 === 0 ? 8 : 22;
-    ctx.fillRect(x + off, y + TILE - face, 2, 10);
-    ctx.fillRect(x + ((off + 14) % TILE), y + TILE - face + 10, 2, 12);
-    ctx.fillStyle = 'rgba(255,240,210,0.12)';
-    ctx.fillRect(x, y + TILE - face + 2, TILE, 2);
-    if (hash01(tx, ty, 5) < 0.5) {
-      ctx.fillStyle = th.drip;
-      const dx = x + 4 + hash01(tx, ty, 6) * 22;
-      const len = 6 + hash01(tx, ty, 7) * 12;
-      ctx.fillRect(dx, y + TILE - face, 3, len);
-      ctx.beginPath();
-      ctx.arc(dx + 1.5, y + TILE - face + len, 2.4, 0, Math.PI * 2);
-      ctx.fill();
-    }
+  ctx.fillStyle = 'rgba(255,245,225,0.10)';
+  if ((tx + ty) % 2 === 0) ctx.fillRect(x + 1, y + 1, TILE - 2, TILE - 2);
+  ctx.fillStyle = 'rgba(0,0,0,0.16)';
+  ctx.fillRect(x, y + TILE - 2, TILE, 2);
+  ctx.fillRect(x + TILE - 2, y, 2, TILE);
+  ctx.fillRect(x + (hash01(tx, ty, 8) < 0.5 ? 5 : 19), y + 8, 7, 4);
+  // Where the cap drops to the floor on its west, east or north, a lit rim and a dark drop show its edge.
+  if (!solid(tileAt(f, tx - 1, ty))) { ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.fillRect(x, y, 4, TILE); }
+  if (!solid(tileAt(f, tx + 1, ty))) { ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.fillRect(x + TILE - 4, y, 4, TILE); }
+  if (!solid(tileAt(f, tx, ty - 1))) {
+    ctx.fillStyle = 'rgba(255,245,220,0.35)';
+    ctx.fillRect(x, y, TILE, 3);
   }
+  if (!open) return;
+  // The face, lit from above and falling to a dark foot, laid in three courses of block.
+  const fy = y + TILE - WALL_FACE;
+  const grad = ctx.createLinearGradient(0, fy, 0, y + TILE);
+  grad.addColorStop(0, th.face);
+  grad.addColorStop(1, th.base);
+  ctx.fillStyle = grad;
+  ctx.fillRect(x, fy, TILE, WALL_FACE);
+  ctx.fillStyle = 'rgba(0,0,0,0.3)';
+  const course = WALL_FACE / 3;
+  for (let i = 1; i < 3; i++) ctx.fillRect(x, fy + i * course, TILE, 1.5);
+  for (let i = 0; i < 3; i++) {
+    const off = ((ty + i) % 2 === 0 ? 9 : 23) + (hash01(tx, ty, 20 + i) < 0.3 ? 4 : 0);
+    ctx.fillRect(x + off, fy + i * course, 1.5, course);
+  }
+  // The lip where cap meets face catches the light.
+  ctx.fillStyle = 'rgba(255,240,210,0.5)';
+  ctx.fillRect(x, fy - 1, TILE, 2);
+  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillRect(x, y + TILE - 2, TILE, 2);
+  if (hash01(tx, ty, 5) < 0.5) {
+    ctx.fillStyle = th.drip;
+    const dx = x + 4 + hash01(tx, ty, 6) * 22;
+    const len = 6 + hash01(tx, ty, 7) * 12;
+    ctx.fillRect(dx, fy, 3, len);
+    ctx.beginPath();
+    ctx.arc(dx + 1.5, fy + len, 2.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/** The floor at the foot of a wall lies in its shadow: a contact shade under every face and edge. */
+function drawWallFoot(ctx, f, x, y, tx, ty) {
+  if (solid(tileAt(f, tx, ty - 1))) {
+    const g = ctx.createLinearGradient(0, y, 0, y + 14);
+    g.addColorStop(0, 'rgba(0,0,0,0.5)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x, y, TILE, 14);
+  }
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
+  if (solid(tileAt(f, tx - 1, ty))) ctx.fillRect(x, y, 6, TILE);
+  if (solid(tileAt(f, tx + 1, ty))) ctx.fillRect(x + TILE - 6, y, 6, TILE);
 }
 
 function drawDoorTile(ctx, f, th, x, y, door) {
@@ -59,13 +104,43 @@ function drawDoorTile(ctx, f, th, x, y, door) {
     if (door.vertical) ctx.fillRect(x + 1, y - 2, 6, TILE + 4); else ctx.fillRect(x - 2, y + 1, TILE + 4, 6);
     return;
   }
-  ctx.fillStyle = '#120a0e';
-  ctx.fillRect(x, y, TILE, TILE);
-  ctx.fillStyle = th.door;
-  ctx.fillRect(x + 3, y + 3, TILE - 6, TILE - 6);
-  ctx.fillStyle = 'rgba(0,0,0,0.35)';
-  for (let i = 0; i < 3; i++) {
-    if (door.vertical) ctx.fillRect(x + 3, y + 7 + i * 8, TILE - 6, 2); else ctx.fillRect(x + 7 + i * 8, y + 3, 2, TILE - 6);
+  if (door.vertical) {
+    // In a west or east wall the door is seen edge-on from above: a lintel of cap stone over a plank.
+    ctx.fillStyle = th.cap;
+    ctx.fillRect(x, y, TILE, TILE);
+    ctx.fillStyle = th.door;
+    ctx.fillRect(x + 9, y - 2, TILE - 18, TILE + 2);
+    ctx.fillStyle = 'rgba(255,240,200,0.4)';
+    ctx.fillRect(x + 9, y - 2, 2, TILE + 2);
+    ctx.fillStyle = 'rgba(0,0,0,0.4)';
+    for (let i = 0; i < 3; i++) ctx.fillRect(x + 9, y + 6 + i * 8, TILE - 18, 2);
+    ctx.fillStyle = th.face;
+    ctx.fillRect(x, y + TILE - WALL_FACE * 0.5, TILE, WALL_FACE * 0.5);
+  } else {
+    // In a north or south wall the door stands in the wall's face: a stone lintel, an arched frame, and
+    // copper-banded planks down to the floor.
+    ctx.fillStyle = th.cap;
+    ctx.fillRect(x, y, TILE, TILE - WALL_FACE);
+    const fy = y + TILE - WALL_FACE;
+    ctx.fillStyle = th.base;
+    ctx.fillRect(x, fy, TILE, WALL_FACE);
+    ctx.fillStyle = th.door;
+    ctx.beginPath();
+    ctx.moveTo(x + 4, y + TILE);
+    ctx.lineTo(x + 4, fy + 8);
+    ctx.quadraticCurveTo(x + TILE / 2, fy - 4, x + TILE - 4, fy + 8);
+    ctx.lineTo(x + TILE - 4, y + TILE);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    for (let i = 1; i < 4; i++) ctx.fillRect(x + 4 + i * 6, fy + 4, 1.5, WALL_FACE - 4);
+    ctx.fillStyle = 'rgba(255,230,170,0.55)';
+    ctx.fillRect(x + 4, fy + 10, TILE - 8, 2);
+    ctx.fillRect(x + 4, fy + 19, TILE - 8, 2);
+    ctx.fillStyle = PALETTE.gold;
+    ctx.beginPath();
+    ctx.arc(x + TILE - 10, fy + 15, 1.8, 0, Math.PI * 2);
+    ctx.fill();
   }
   if (door.sealed) {
     ctx.fillStyle = PALETTE.seal;
@@ -122,6 +197,7 @@ export function drawTiles(ctx, state, cam) {
       else if (t === DOOR) drawDoorTile(ctx, f, th, x, y, f.doors[f.doorAt[ty * f.w + tx]]);
       else if (t === PUDDLE || t === STAIRS || t === ALTAR) drawSpecial(ctx, f, th, t, x, y, tx, ty);
       else drawFloorTile(ctx, th, x, y, tx, ty);
+      if (t !== WALL) drawWallFoot(ctx, f, x, y, tx, ty);
     }
   }
 }

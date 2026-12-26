@@ -17,7 +17,8 @@ export function drawGlow(ctx, state, cam) {
   ctx.globalCompositeOperation = 'lighter';
   const share = h.flame / h.maxFlame;
   halo(ctx, h.x - cam.x, h.y - cam.y - 28, (26 + 30 * share) * (h.flaring ? 1.8 : 1), h.flaring ? 'rgba(255,230,160,0.55)' : 'rgba(255,170,80,0.38)');
-  for (const s of state.floor.sconces) if (s.lit) halo(ctx, s.x - cam.x, s.y - cam.y - 20, 26 * flicker(state.time, s.id), 'rgba(255,170,80,0.4)');
+  const sc = state.floor.theme.sconce;
+  for (const s of state.floor.sconces) if (s.lit) halo(ctx, s.x - cam.x, s.y - cam.y - 20, 30 * flicker(state.time, s.id), `rgba(${sc},0.5)`);
   for (const s of state.sparks) halo(ctx, s.x - cam.x, s.y - cam.y, 16, 'rgba(255,220,150,0.8)');
   const embers = h.flaring ? 14 : 6;
   for (let i = 0; i < embers; i++) {

@@ -44,7 +44,9 @@ export function gatherLights(state, cam) {
       points = castVisibility(f, s.x, s.y + 4, SCONCE_RADIUS, 120);
       sconceCache.set(key, points);
     }
-    lights.push({ x: s.x, y: s.y - 14, radius: SCONCE_RADIUS * flicker(state.time, s.id), points, core: 'rgba(255,200,125,1)', mid: 'rgba(235,120,50,0.6)', shadows: true, sconce: true });
+    // Each floor's candles burn their own colour: honey, copper-green, lilac, ice, kiln-orange, brass.
+    const c = f.theme.sconce;
+    lights.push({ x: s.x, y: s.y - 14, radius: SCONCE_RADIUS * flicker(state.time, s.id), points, core: `rgba(${c},1)`, mid: `rgba(${c},0.6)`, shadows: true, sconce: true });
   }
   for (const s of state.sparks) {
     lights.push({ x: s.x, y: s.y, radius: 80, points: castVisibility(f, s.x, s.y, 80, 48), core: 'rgba(255,240,190,0.9)', mid: 'rgba(255,150,60,0.5)' });
