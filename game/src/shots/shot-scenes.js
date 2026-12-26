@@ -34,6 +34,33 @@ const ringed = (s, n) => around(s) >= n;
 /** How good a frame is for the cover: monsters round Wick, gear lying near, the room filling the
  *  right of the view, and a high flame for a big pool of light. */
 const coverScore = (s) => Math.min(around(s), 7) * 2 + Math.min(lootNear(s, 300), 3) * 5 + (fillsRight(s) ? 7 : 0) + (s.hero.flame / s.hero.maxFlame) * 6;
+/** Monsters round Wick that stand clear of every other monster, so each whole shape shows. */
+const standingApart = (s) => {
+  const live = s.monsters.filter((m) => !m.dead);
+  return live.filter((m) => {
+    const d = dist(m.x, m.y, s.hero.x, s.hero.y);
+    if (d < 50 || d > 260) return false;
+    return live.every((o) => o === m || dist(m.x, m.y, o.x, o.y) > (m.half + o.half) * 1.25);
+  }).length;
+};
+/** Gear lying on the open floor in the lower half of the view, clear of the panels at its edges. */
+const lootLowerMiddle = (s) => {
+  const cam = cameraFor(s);
+  return s.loot.filter((l) => {
+    if (l.item.slot === 'drip') return false;
+    const sx = (l.x - cam.x) * ZOOM;
+    const sy = (l.y - cam.y) * ZOOM;
+    return sx > 380 && sx < 980 && sy > 380 && sy < 610;
+  }).length;
+};
+/** How good a late-floor frame is for the cover: a spaced crowd of several kinds, gear lying in the
+ *  open lower floor, the room filling the right of the view, and a high flame. */
+const lateCoverScore = (s) => {
+  const kinds = new Set(s.monsters.filter((m) => !m.dead && dist(m.x, m.y, s.hero.x, s.hero.y) < 260).map((m) => m.kind)).size;
+  return Math.min(standingApart(s), 7) * 3 + Math.min(lootLowerMiddle(s), 3) * 4 + (fillsRight(s) ? 6 : 0) + Math.min(kinds, 5) * 2 + (s.hero.flame / s.hero.maxFlame) * 5;
+};
+/** Every worn slot filled and the pack nearly full: a kit that shows what gear does. */
+const kitted = (s) => Object.values(s.hero.worn).every(Boolean) && s.hero.pack.length >= 6;
 /** How good a frame is for the gear choice: awake monsters held at the light's edge, and the room's
  *  sconces burning behind the open pack. */
 const crowdScore = (s) => {
@@ -64,6 +91,8 @@ export const SCENES = {
   queen: { floor: 1, plan: { flareAt: 2, flareFloor: 30, eat: true, descend: true, spark: true }, until: (s) => deepIn(s, 1) && guardianNear(s, 'mothqueen', 190) && near(s, 200) >= 5 && hitShowing(s) },
   // The cover: the Moth Queen's fight with what her brood dropped still lying in the light round Wick.
   swarm: { floor: 1, plan: { flareAt: 2, flareFloor: 30, eat: true, descend: true, spark: true, keepLootOn: 1 }, until: (s) => deepIn(s, 1) && guardianNear(s, 'mothqueen', 240) && ringed(s, 5) && hitShowing(s), score: coverScore },
+  // The cover: a late floor, the kit full, a spaced crowd round Wick and gear on the lit floor.
+  late: { floor: 4, toFloor: 5, plan: { flareAt: 2, flareFloor: 30, eat: true, descend: true, spark: true }, until: (s) => deepIn(s, 1) && kitted(s) && ringed(s, 5) && hitShowing(s), score: lateCoverScore },
   gallery: { floor: 3, plan: { flareAt: 2, flareFloor: 25, eat: true, descend: true, spark: true }, until: (s) => deepIn(s, 1) && s.hero.flaring && near(s, 210) >= 4 && hitShowing(s) },
   crowd: { floor: 4, plan: { flareAt: 3, flareFloor: 30, eat: true, descend: true, spark: false, light: true }, until: (s) => s.roomId >= 0 && s.floor.rooms[s.roomId].kind !== 'start' && deepIn(s, 1) && s.hero.pack.some((i) => i.slot !== 'use') && heldOff(s, 2, 150, 380), score: crowdScore, open: true },
   end: { floor: 1, plan: { flareAt: 1, flareFloor: 0, eat: false, descend: true, spark: true }, until: (s) => s.screen === 'results' },
@@ -97,9 +126,10 @@ export function playShotScene(name, seed) {
     // Play the whole floor once, scoring every frame that qualifies; then replay to the best one.
     let best = -1;
     let bestTick = -1;
+    const last = scene.toFloor ?? scene.floor;
     playTo(scene, seed, (s, t) => {
-      if (s.floor.number > scene.floor) return true;
-      if (s.floor.number === scene.floor && scene.until(s)) {
+      if (s.floor.number > last) return true;
+      if (s.floor.number >= scene.floor && scene.until(s)) {
         const v = scene.score(s);
         if (v > best) { best = v; bestTick = t; }
       }
