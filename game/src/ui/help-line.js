@@ -10,8 +10,9 @@ export const CONTROLS = [
   ['C (at the shrine)', 'drop down the Cold Shaft instead of the stair'],
   ['1–8', 'wear or use a pack slot'],
   ['Tab / I', 'open the pack (compare gear, X drops)'],
+  ['R', 'the Wax Register: all there is, and what this run found'],
   ['Esc / P', 'pause'],
   ['M', 'sound on / off'],
 ];
 
-export const SHORT_HELP = 'WASD move · click cut · right-click spark · Shift flare · E take/light/melt · 1–8 use · Tab pack · Esc pause · M sound';
+export const SHORT_HELP = 'WASD move · click cut · right-click spark · Shift flare · E take/light/melt · 1–8 use · Tab pack · R register · Esc pause · M sound';

@@ -46,10 +46,13 @@ function drawOneLight(g, L, cam, after) {
   const grad = g.createRadialGradient(L.x, L.y, 0, L.x, L.y, L.radius);
   if (L.pool) {
     // Wick's own light: a hot core, a fast fall to amber, then a long dim rim to the edge of its reach.
+    // The hot core keeps to about 120 px whatever the reach, so a big flame still has a pool and a rim.
+    // A small flame keeps a bright pool nearly to its edge and then drops off, so its reach shows.
+    const hot = Math.min(0.45, Math.max(0.12, 110 / L.radius));
     grad.addColorStop(0, L.core);
-    grad.addColorStop(0.2, L.core);
-    grad.addColorStop(0.42, L.mid);
-    grad.addColorStop(0.62, 'rgba(150,80,50,0.32)');
+    grad.addColorStop(hot, L.core);
+    grad.addColorStop(Math.min(0.8, hot * 1.9), L.mid);
+    grad.addColorStop(Math.min(0.92, hot * 3.2), 'rgba(150,80,50,0.32)');
     grad.addColorStop(1, 'rgba(0,0,0,0)');
   } else if (L.sconce) {
     // A sconce: a small bright pool under its flame, then a short warm spill, so each reads on its own.

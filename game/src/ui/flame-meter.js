@@ -5,6 +5,7 @@ import { bladeEdge } from '../flame/flame-is-life.js';
 import { flareDamageMul, FLARE } from '../flame/flare.js';
 import { RELIGHT_PER_SECOND } from '../flame/light-a-sconce.js';
 import { isGuttering } from '../flame/guttering.js';
+import { flareAccount } from '../flame/flare-ledger.js';
 import { plate, label } from './ui-kit.js';
 
 /** The flame's state word, right-aligned, its type stepped down until it fits beside the count. */
@@ -45,6 +46,15 @@ export function drawFlameMeter(ctx, state) {
   grad.addColorStop(1, PALETTE.flameCore);
   ctx.fillStyle = grad;
   ctx.fillRect(bx, y + 35, bw * share, 14);
+  // What the last flare took is left on the bar as a red ghost, so the bar is seen to have shortened.
+  const a = flareAccount(state);
+  if (a && a.flameFrom > h.flame) {
+    const from = Math.min(1, a.flameFrom / h.maxFlame);
+    ctx.fillStyle = 'rgba(255,80,60,0.75)';
+    ctx.fillRect(bx + bw * share, y + 35, bw * (from - share), 14);
+    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    ctx.fillRect(bx + bw * from - 1, y + 33, 2, 18);
+  }
   const edge = bladeEdge(h) * flareDamageMul(h);
   label(ctx, `light ${Math.round(state.heroRadius)}px   ·   blade ×${edge.toFixed(2)}   ·   ${h.drippings} drippings`, bx, y + 70, 15, PALETTE.textDim);
 }

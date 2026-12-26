@@ -51,7 +51,7 @@ export function startGame(canvas, params) {
     const clicks = mouse.takeClicks();
     const held = handleScreenKeys(app, pressed, clicks);
     const s = app.state;
-    if (app.screen === 'play' && !app.paused && !s.packOpen && s.screen === 'play') {
+    if (app.screen === 'play' && !app.paused && !s.packOpen && !s.registerOpen && s.screen === 'play') {
       acc += stop.take(dt);
       let first = true;
       if (!held) { waiting.pressed.push(...pressed); waiting.clicks.push(...clicks); }

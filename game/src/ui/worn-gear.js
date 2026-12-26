@@ -1,5 +1,5 @@
 // What Wick wears, each piece with the numbers it puts into the fight.
-import { PALETTE } from '../render/palette.js';
+import { PALETTE, SANS } from '../render/palette.js';
 import { drawItemIcon } from '../render/item-icons.js';
 import { plate, label } from './ui-kit.js';
 
@@ -10,19 +10,27 @@ export function wornLine(slot, s) {
   return '';
 }
 
+/** The low band along the bottom that holds what is worn (left) and the pack (right). */
+export const BAND = { x: 16, y: 642, w: 1248, h: 48 };
+
 export function drawWornGear(ctx, state) {
   const h = state.hero;
   const s = state.stats;
-  const x = 16;
-  const y = 720 - 28 - 122;
-  plate(ctx, x, y, 330, 122);
-  label(ctx, 'WORN', x + 12, y + 20, 13, PALETTE.textDim, 'left', '800');
-  const slots = ['wick', 'coat', 'chimney', 'charm'];
-  slots.forEach((slot, i) => {
+  plate(ctx, BAND.x, BAND.y, BAND.w, BAND.h, 0.8);
+  let x = BAND.x + 12;
+  label(ctx, 'WORN', x, BAND.y + 29, 12, PALETTE.textDim, 'left', '800');
+  x += 50;
+  for (const slot of ['wick', 'coat', 'chimney', 'charm']) {
     const item = h.worn[slot];
-    const ry = y + 30 + i * 23;
-    if (item) drawItemIcon(ctx, item, x + 22, ry + 9, 20);
-    label(ctx, item ? item.short : `no ${slot}`, x + 40, ry + 15, 15, item ? PALETTE.text : PALETTE.textDim, 'left', '700');
-    label(ctx, item ? wornLine(slot, s) : '', x + 318, ry + 15, 13, PALETTE.gold, 'right', '600');
-  });
+    const name = item ? item.short : `no ${slot}`;
+    const nums = item ? wornLine(slot, s) || 'charm' : '';
+    ctx.font = `700 14px ${SANS}`;
+    const nameW = ctx.measureText(name).width;
+    ctx.font = `600 12px ${SANS}`;
+    const w = Math.max(nameW, ctx.measureText(nums).width);
+    if (item) drawItemIcon(ctx, item, x + 11, BAND.y + 24, 22);
+    label(ctx, name, x + 28, BAND.y + 21, 14, item ? PALETTE.text : PALETTE.textDim, 'left', '700');
+    label(ctx, nums, x + 28, BAND.y + 38, 12, PALETTE.gold, 'left', '600');
+    x += 28 + w + 22;
+  }
 }

@@ -1,6 +1,6 @@
 [
-  { "name": "1-cover.jpg", "query": "?shot=late&seed=13" },
-  { "name": "2-flare.jpg", "query": "?shot=gallery&seed=26" },
-  { "name": "3-pack.jpg", "query": "?shot=crowd&seed=11" },
-  { "name": "4-end.jpg", "query": "?shot=end&seed=13" }
+  { "name": "1-cover.jpg", "query": "?shot=kilnflare&seed=18" },
+  { "name": "2-pack.jpg", "query": "?shot=stairpack&seed=89" },
+  { "name": "3-register.jpg", "query": "?shot=register&seed=11" },
+  { "name": "4-end.jpg", "query": "?shot=deepend&seed=63" }
 ]

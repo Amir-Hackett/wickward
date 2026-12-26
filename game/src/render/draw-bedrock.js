@@ -7,11 +7,11 @@ const BLOCK_H = 26;
 
 export function drawBedrock(ctx, state, cam) {
   const theme = state.floor.theme;
-  ctx.fillStyle = theme.wallFace;
+  ctx.fillStyle = theme.face;
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   ctx.save();
   ctx.scale(ZOOM, ZOOM);
-  ctx.strokeStyle = theme.grout;
+  ctx.strokeStyle = theme.base;
   ctx.lineWidth = 2;
   const w = VIEW_W / ZOOM;
   const h = VIEW_H / ZOOM;

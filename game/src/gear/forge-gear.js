@@ -27,6 +27,7 @@ export function forgeGear(rng, floorNo, slot = rng.pick(GEAR_SLOT_NAMES)) {
   const base = rng.pick(GEAR_SLOTS[slot]);
   const waxes = WAX_MATERIALS.filter((m) => m.depth <= floorNo + 1);
   const material = rng.chance(0.35 + floorNo * 0.08) ? rng.pick(waxes) : WAX_MATERIALS[0];
-  const quirk = rng.chance(0.2 + floorNo * 0.1) ? rng.pick(QUIRKS.slice(1)) : QUIRKS[0];
+  const quirks = QUIRKS.slice(1).filter((q) => q.depth <= floorNo);
+  const quirk = rng.chance(0.2 + floorNo * 0.1) ? rng.pick(quirks) : QUIRKS[0];
   return makeGear(slot, base.key, material.key, quirk.key);
 }

@@ -10,6 +10,7 @@ import { drawSconces } from './draw-sconces.js';
 import { drawLoot } from './draw-loot.js';
 import { drawProps } from './draw-props.js';
 import { drawMonsters } from './draw-monsters.js';
+import { drawSnuffBursts } from './snuff-burst.js';
 import { drawHero } from './draw-hero.js';
 import { drawSwing } from './draw-swing.js';
 import { drawSparks } from './draw-sparks.js';
@@ -26,6 +27,10 @@ import { drawWornGear } from '../ui/worn-gear.js';
 import { drawPackBar } from '../ui/pack-bar.js';
 import { drawScopeStrip } from '../ui/scope-strip.js';
 import { drawAimPreview } from '../ui/aim-preview.js';
+import { drawTradeCaption, drawLightRings } from '../ui/trade-caption.js';
+import { drawForecastPanel } from '../ui/forecast-panel.js';
+import { drawDoorLabels } from '../ui/door-labels.js';
+import { drawRegisterScreen } from '../ui/register-screen.js';
 import { drawLootLabels } from '../ui/loot-labels.js';
 import { drawPackPanel } from '../ui/pack-panel.js';
 import { drawShrineScreen } from '../ui/shrine-screen.js';
@@ -47,6 +52,7 @@ export function drawFrame(ctx, state, view) {
   drawProps(ctx, state, cam);
   drawLoot(ctx, state, cam);
   drawMonsters(ctx, state, cam);
+  drawSnuffBursts(ctx, state, cam);
   drawHero(ctx, state, cam);
   ctx.restore();
   drawLightmap(ctx, state, cam, gatherLights(state, cam));
@@ -62,6 +68,8 @@ export function drawFrame(ctx, state, view) {
   drawSparks(ctx, state, cam);
   const playing = view.screen !== 'title';
   if (playing && state.screen === 'play' && !state.packOpen && !view.paused) drawAimPreview(ctx, state, cam);
+  if (playing && state.screen === 'play') drawLightRings(ctx, state, cam);
+  if (playing && state.screen === 'play') drawDoorLabels(ctx, state, cam);
   if (playing) drawLootLabels(ctx, state, cam);
   if (playing) drawFx(ctx, state, cam);
   ctx.restore();
@@ -81,7 +89,12 @@ export function drawFrame(ctx, state, view) {
   drawWornGear(ctx, state);
   drawPackBar(ctx, state);
   drawScopeStrip(ctx);
+  if (!state.packOpen && !state.registerOpen && state.screen === 'play') {
+    drawForecastPanel(ctx, state);
+    drawTradeCaption(ctx, state);
+  }
   if (state.packOpen) drawPackPanel(ctx, state);
+  if (state.registerOpen && state.screen === 'play') drawRegisterScreen(ctx, state);
   if (state.screen === 'shrine') drawShrineScreen(ctx, state);
   if (view.paused) drawPauseScreen(ctx);
 }

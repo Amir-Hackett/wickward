@@ -16,6 +16,7 @@ export const ROOM_KINDS = {
   forge: { label: 'Wick Forge', sconces: 2, monsters: 0.6, loot: 0, lootHint: null, forge: true },
   flue: { label: 'Soot Flue', sconces: 2, monsters: 0.9, loot: 2, lootHint: 'use', traps: { soot: 5 } },
   emberwalk: { label: 'Ember Walk', sconces: 3, monsters: 0.8, loot: 2, lootHint: 'gear', traps: { ember: 3, vent: 2 } },
+  roost: { label: 'Bat Roost', sconces: 1, monsters: 1.4, loot: 2, lootHint: 'gear', only: 'belfrybat' },
   belfry: { label: 'The Belfry', sconces: 4, monsters: 0, loot: 0, lootHint: null, allLit: true },
 };
 
