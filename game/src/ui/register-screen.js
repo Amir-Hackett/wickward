@@ -12,7 +12,7 @@ import { SHRINE_BOONS } from '../shrine/shrine-boons.js';
 import { TRAP_KINDS } from '../traps/trap-kinds.js';
 import { drawMonsterArt } from '../render/draw-monsters.js';
 import { PALETTE, SERIF } from '../render/palette.js';
-import { plate, label } from './ui-kit.js';
+import { label } from './ui-kit.js';
 
 const BASE_NAMES = Object.fromEntries(Object.values(GEAR_SLOTS).flat().map((b) => [b.key, b.name]));
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -33,7 +33,13 @@ const sitter = (kind, i) => ({ kind, id: i, x: 0, y: 0, half: MONSTER_KINDS[kind
 
 function monsterCell(ctx, e, i, x, y, t) {
   const def = MONSTER_KINDS[e.key];
-  ctx.fillStyle = e.found ? 'rgba(255,214,140,0.12)' : 'rgba(0,0,0,0.35)';
+  // A met monster stands in a pool of warm light; one not yet met is a shape in a dark niche.
+  if (e.found) {
+    const pool = ctx.createRadialGradient(x + 56, y + 50, 4, x + 56, y + 50, 70);
+    pool.addColorStop(0, 'rgba(255,200,120,0.45)');
+    pool.addColorStop(1, 'rgba(255,170,90,0.08)');
+    ctx.fillStyle = pool;
+  } else ctx.fillStyle = 'rgba(10,4,14,0.5)';
   ctx.beginPath();
   ctx.roundRect(x, y, 112, 96, 6);
   ctx.fill();
@@ -76,7 +82,17 @@ function chipRow(ctx, sec, x, y, w) {
 export function drawRegisterScreen(ctx, state) {
   const r = readRegister(state);
   const { x, y, w, h } = REGISTER_PANEL;
-  plate(ctx, x, y, w, h, 0.8);
+  // A warm plum page edged in gold, lit from the top, so the register reads as a book held to the light.
+  const page = ctx.createLinearGradient(0, y, 0, y + h);
+  page.addColorStop(0, 'rgba(92,48,82,0.93)');
+  page.addColorStop(1, 'rgba(48,24,52,0.93)');
+  ctx.fillStyle = page;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 10);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,214,120,0.85)';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
   label(ctx, 'The Wax Register', x + 20, y + 36, 30, PALETTE.gold, 'left', 'italic 700', SERIF);
   label(ctx, `this run has found ${r.found} of ${r.total} · floors ${r.floors.found} / ${r.floors.total} · ${r.forgeable.total} forgeable pieces of gear, ${r.forgeable.reachable} of them from parts found`, x + w - 20, y + 32, 14, PALETTE.text, 'right', '700');
   const mons = r.sections[0];
