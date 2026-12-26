@@ -113,6 +113,8 @@ export const SCENES = {
   register: { floor: 4, toFloor: 5, plan: { flareAt: 3, flareFloor: 30, eat: true, descend: true, spark: true, light: true }, until: (s) => deepIn(s, 1) && kitted(s) && roomAlight(s), score: (s) => s.floor.number * 10 + Math.min(around(s), 4) * 2 + s.log.roomsEntered * 0.2, register: true },
   gallery: { floor: 3, plan: { flareAt: 2, flareFloor: 25, eat: true, descend: true, spark: true }, until: (s) => deepIn(s, 1) && s.hero.flaring && near(s, 210) >= 4 && hitShowing(s) },
   crowd: { floor: 4, plan: { flareAt: 3, flareFloor: 30, eat: true, descend: true, spark: false, light: true }, until: (s) => s.roomId >= 0 && s.floor.rooms[s.roomId].kind !== 'start' && deepIn(s, 1) && s.hero.pack.some((i) => i.slot !== 'use') && heldOff(s, 2, 150, 380), score: crowdScore, open: true },
+  // The same gear choice, two floors from the bottom, in the kilns.
+  kilnpack: { floor: 5, plan: { flareAt: 3, flareFloor: 30, eat: true, descend: true, spark: false, light: true }, until: (s) => s.roomId >= 0 && s.floor.rooms[s.roomId].kind !== 'start' && deepIn(s, 1) && s.hero.pack.some((i) => i.slot !== 'use') && heldOff(s, 2, 150, 380), score: crowdScore, open: true },
   end: { floor: 1, plan: { flareAt: 1, flareFloor: 0, eat: false, descend: true, spark: true }, until: (s) => s.screen === 'results' },
 };
 
