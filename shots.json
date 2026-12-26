@@ -1,6 +1,6 @@
 [
   { "name": "1-cover.jpg", "query": "?shot=kilnflare&seed=18" },
-  { "name": "2-pack.jpg", "query": "?shot=kilnpack&seed=4" },
+  { "name": "2-pack.jpg", "query": "?shot=stairpack&seed=89" },
   { "name": "3-register.jpg", "query": "?shot=register&seed=11" },
-  { "name": "4-end.jpg", "query": "?shot=deepend&seed=13" }
+  { "name": "4-end.jpg", "query": "?shot=deepend&seed=63" }
 ]
