@@ -1,7 +1,7 @@
 // Decides what each room of a floor is: the start, the way down at the far end, sealed vaults in the
 // rooms with a single door, and the rest drawn from the kinds this depth allows: forges and
 // reliquaries from the start, cisterns and breathing halls from floor 2, dark galleries and soot flues from floor 3,
-// ember walks from floor 4.
+// ember walks from floor 4, and the belfry's bat roosts on floor 6.
 import { STAIRS, ALTAR } from '../floor/tile-kinds.js';
 import { TILE } from '../core/tuning.js';
 
@@ -10,6 +10,7 @@ function poolFor(number) {
   if (number >= 2) pool.push('cistern', 'cistern', 'venthall');
   if (number >= 3) pool.push('gallery', 'gallery', 'flue');
   if (number >= 4) pool.push('emberwalk');
+  if (number >= 6) pool.push('roost', 'roost');
   return pool;
 }
 

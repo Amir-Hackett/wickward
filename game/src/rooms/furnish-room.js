@@ -41,6 +41,8 @@ function spawnBudget(rng, floor, r, kind, points, taken) {
     let pick = rng.pick(kinds);
     if (kind.prefer && floor.danger.kinds.includes(kind.prefer) && rng.chance(0.5)) pick = kind.prefer;
     const cost = MONSTER_KINDS[pick].cost;
+    // A room that holds one kind only leaves the change unspent rather than fill it with moths.
+    if (kind.only && cost > left) break;
     if (cost > left && cost > 1) pick = 'mothling';
     const spot = freeSpot(rng, floor, r, taken);
     if (spot === null) break;
