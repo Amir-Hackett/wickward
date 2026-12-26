@@ -18,6 +18,7 @@ import { drawGaleWarden } from './monster-art/draw-gale-warden.js';
 import { drawKilnHeart } from './monster-art/draw-kiln-heart.js';
 import { drawBelfryBat } from './monster-art/draw-belfry-bat.js';
 import { drawWaxGargoyle } from './monster-art/draw-wax-gargoyle.js';
+import { drawWickLeech } from './monster-art/draw-wick-leech.js';
 import { MONSTER_KINDS } from '../monsters/bestiary.js';
 
 /** Monster art is drawn larger than its body, so a silhouette reads at a glance; a guardian larger
@@ -40,6 +41,7 @@ const ART = {
   kilnheart: (ctx, m, t, w) => drawKilnHeart(ctx, m, 0, 0, t, w),
   belfrybat: (ctx, m, t, w) => drawBelfryBat(ctx, m, 0, -4, t, w),
   gargoyle: (ctx, m, t, w) => drawWaxGargoyle(ctx, m, 0, 0, t, w),
+  wickleech: (ctx, m, t) => drawWickLeech(ctx, m, 0, 0, t),
 };
 
 /** One monster's art at the origin, at its body's own scale: used in the world and in the register. */

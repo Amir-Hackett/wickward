@@ -14,6 +14,7 @@ export const MONSTER_KINDS = {
   snuffer: { name: 'Snuffer Bell', hp: 60, speed: 44, half: 15, dmg: 18, cost: 5, drips: 6, recover: 1, heavy: true, glow: '#ffc24a', note: 'a long slam that snuffs' },
   smokewraith: { name: 'Smoke Wraith', hp: 26, speed: 95, half: 11, dmg: 13, cost: 4, drips: 4, recover: 0.7, glow: '#e0e8ff', note: 'dashes straight through Wick' },
   gargoyle: { name: 'Wax Gargoyle', hp: 40, speed: 30, half: 12, dmg: 16, cost: 4, drips: 5, recover: 0.9, heavy: true, glow: '#d8d0ff', note: 'sits still until you come near, then leaps onto your spot' },
+  wickleech: { name: 'Wick Leech', hp: 18, speed: 70, half: 8, dmg: 4, cost: 3, drips: 3, recover: 0.4, glow: '#ff8a5a', note: 'latches onto Wick and drinks the flame until cut or flared off' },
   belfrybat: { name: 'Belfry Bat', hp: 14, speed: 150, half: 9, dmg: 9, cost: 3, drips: 3, recover: 0.4, glow: '#ffcf70', note: 'swoops through Wick, then flits out of reach' },
   mothqueen: { name: 'The Moth Queen', hp: 70, speed: 70, half: 20, dmg: 8, cost: 0, drips: 14, recover: 0.7, boss: true, glow: '#ffe3a0', note: 'beats a ring of dust, calls her brood' },
   cisternmaw: { name: 'The Cistern Maw', hp: 100, speed: 45, half: 22, dmg: 9, cost: 0, drips: 18, recover: 0.8, heavy: true, boss: true, glow: '#9affd8', note: 'spews a long jet of tallow' },
