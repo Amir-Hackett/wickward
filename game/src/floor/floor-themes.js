@@ -9,7 +9,9 @@ export const FLOOR_THEMES = [
   // The gallery: an indigo floor between magenta walls, its candles amber against the cool dark.
   { name: 'The Shade Gallery', floorA: '#3c58a8', floorB: '#354e98', grout: '#1a2658', cap: '#c070d6', face: '#6a2e8e', base: '#2a1042', drip: '#ffe6b0', ambient: '#7a72d0', sconce: '255,186,96', door: '#e0a040', puddles: 0 },
   { name: 'The Draught Stair', floorA: '#3a66b0', floorB: '#335c9e', grout: '#18305e', cap: '#649ae0', face: '#264a8a', base: '#102246', drip: '#e2f0ff', ambient: '#6a8ad2', sconce: '176,222,255', door: '#b06a3a', puddles: 0.05 },
-  { name: 'The Soot Kilns', floorA: '#9a4230', floorB: '#88392a', grout: '#521a10', cap: '#d6704a', face: '#7a2a1a', base: '#3e0e08', drip: '#ffd29a', ambient: '#6a78b0', sconce: '255,140,56', door: '#3f8aa0', puddles: 0 },
+  // The kilns: a brick-red floor between soot-teal stone, so the fire's floor and the cool walls
+  // are two colours, and the amber of a flame stands off both.
+  { name: 'The Soot Kilns', floorA: '#9a4230', floorB: '#88392a', grout: '#521a10', cap: '#3f9a98', face: '#1f5a60', base: '#0a262c', drip: '#ffd29a', ambient: '#6a78b0', sconce: '255,140,56', door: '#3f8aa0', puddles: 0 },
   { name: 'The Hollow Belfry', floorA: '#8e7e2e', floorB: '#7f7028', grout: '#423a0c', cap: '#c4b052', face: '#5e5018', base: '#2c2408', drip: '#fff0b0', ambient: '#8aa08c', sconce: '255,232,140', door: '#7a4aa0', puddles: 0 },
 ];
 

@@ -10,6 +10,7 @@ import { drawSconces } from './draw-sconces.js';
 import { drawLoot } from './draw-loot.js';
 import { drawProps } from './draw-props.js';
 import { drawMonsters } from './draw-monsters.js';
+import { drawSnuffBursts } from './snuff-burst.js';
 import { drawHero } from './draw-hero.js';
 import { drawSwing } from './draw-swing.js';
 import { drawSparks } from './draw-sparks.js';
@@ -51,6 +52,7 @@ export function drawFrame(ctx, state, view) {
   drawProps(ctx, state, cam);
   drawLoot(ctx, state, cam);
   drawMonsters(ctx, state, cam);
+  drawSnuffBursts(ctx, state, cam);
   drawHero(ctx, state, cam);
   ctx.restore();
   drawLightmap(ctx, state, cam, gatherLights(state, cam));

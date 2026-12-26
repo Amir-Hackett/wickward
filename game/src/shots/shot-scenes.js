@@ -120,6 +120,21 @@ const feastScore = (s) => {
   const kinds = new Set(s.monsters.filter((m) => !m.dead && inOpenView(s, m.x, m.y)).map((m) => m.kind)).size;
   return Math.min(around(s), 7) * 2 + Math.min(standingApart(s), 7) + Math.min(lootInView(s), 3) * 4 + (guardianInView(s) ? 8 : 0) + Math.min(doorsInView(s), 2) * 3 + Math.min(kinds, 5) * 2 + (a.live ? 0 : 4) + (fillsRight(s) ? 2 : 0);
 };
+/** Foes snuffed in the last moment, still bursting where they fell. */
+const freshKills = (s) => s.fx.filter((f) => f.type === 'puff' && f.t < 0.35).length;
+/** Blows whose forecast reaches a foe at Wick's aim this frame. */
+const blowsReaching = (s) => forecastBlows(s).filter((o) => o.usable && o.reach > 0).length;
+/** The trade at its instant: the flare burning, foes it fells bursting in the light, more closing in,
+ *  and the forecast showing what the next blow would do to them. */
+const flareInstant = (s) => {
+  const a = flareAccount(s);
+  return !!a && a.live && a.seconds >= 0.45 && a.felledCount >= 1 && freshKills(s) >= 1 && around(s) >= 4 && blowsReaching(s) >= 2 && deepIn(s, 1) && !s.fx.some((f) => f.type === 'banner');
+};
+const flareInstantScore = (s) => {
+  const kinds = new Set(s.monsters.filter((m) => !m.dead && inOpenView(s, m.x, m.y)).map((m) => m.kind)).size;
+  const a = flareAccount(s);
+  return Math.min(standingApart(s), 8) * 3 + (guardianInView(s) ? 10 : 0) + Math.min(freshKills(s), 3) * 4 + Math.min(a.felledCount, 4) * 2 + Math.min(blowsReaching(s), 3) * 2 + forecastBlows(s).filter((o) => o.fells > 0).length * 2 + Math.min(kinds, 5) * 2 + Math.min(lootInView(s), 2) * 2 + Math.min(doorsInView(s), 1) * 2 + (1 - s.hero.flame / s.hero.maxFlame) * 8;
+};
 const hitShowing =(s) => s.fx.some((f) => f.type === 'number' && f.t < 0.25) && s.fx.some((f) => f.type === 'hit');
 
 export const SCENES = {
@@ -134,6 +149,8 @@ export const SCENES = {
   late: { floor: 4, toFloor: 5, plan: { flareAt: 2, flareFloor: 30, eat: true, descend: true, spark: true }, until: (s) => deepIn(s, 1) && kitted(s) && ringed(s, 5) && hitShowing(s), score: lateCoverScore },
   // The cover: the trade caught in one frame, on a late floor with the kit full.
   trade: { floor: 2, toFloor: 5, plan: { flareAt: 2, flareFloor: 25, eat: true, descend: true, spark: true }, until: (s) => deepIn(s, 1) && ringed(s, 3) && tradeShowing(s), score: tradeScore },
+  // The cover: the trade at its instant on a late floor, the felled bursting, the rest closing in.
+  kilnflare: { floor: 5, toFloor: 6, plan: { flareAt: 2, flareFloor: 30, eat: true, descend: true, spark: true }, until: flareInstant, score: flareInstantScore },
   // The cover at its fullest: the trade over a crowd, loot left lying, a guardian and a door's promise.
   feast: { floor: 3, toFloor: 4, plan: { flareAt: 3, flareFloor: 30, eat: true, descend: true, spark: true, light: true, keepLootOn: [3, 4] }, until: feastShowing, score: feastScore },
   // The register, opened (R) over a lit late room, a long way into a run, with the kit full.

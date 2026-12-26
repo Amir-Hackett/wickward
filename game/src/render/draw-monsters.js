@@ -24,7 +24,7 @@ import { MONSTER_KINDS } from '../monsters/bestiary.js';
  *  still, so it towers three and four times Wick's size. */
 const ART_SCALE = 1.75;
 const GUARDIAN_SCALE = 2.1;
-const artScale = (m) => (MONSTER_KINDS[m.kind].boss && m.kind !== 'hollowbell' ? GUARDIAN_SCALE : ART_SCALE);
+export const artScale = (m) => (MONSTER_KINDS[m.kind].boss && m.kind !== 'hollowbell' ? GUARDIAN_SCALE : ART_SCALE);
 
 /** Each kind's art, given the monster, the time and how far its wind-up has come (0 to 1). */
 const ART = {
