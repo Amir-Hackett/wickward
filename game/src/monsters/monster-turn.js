@@ -22,18 +22,19 @@ import { curatorTurn } from './gallery-curator.js';
 import { galeWardenTurn, galeWardenStrike } from './gale-warden.js';
 import { kilnHeartTurn, kilnHeartStrike } from './kiln-heart.js';
 import { belfryBatTurn, belfryBatStrike } from './belfry-bat.js';
+import { waxGargoyleTurn, waxGargoyleStrike } from './wax-gargoyle.js';
 
 const TURNS = {
   mothling: mothlingTurn, waxling: waxlingTurn, sootcrawler: sootCrawlerTurn, shade: shadeTurn, wisp: wispTurn, snuffer: snufferTurn, hollowbell: hollowBellTurn,
   tallowrat: tallowRatTurn, wickspider: wickSpiderTurn, tallowbrute: tallowBruteTurn, cinderimp: cinderImpTurn, smokewraith: smokeWraithTurn,
   mothqueen: mothQueenTurn, cisternmaw: cisternMawTurn, curator: curatorTurn, galewarden: galeWardenTurn, kilnheart: kilnHeartTurn,
-  belfrybat: belfryBatTurn,
+  belfrybat: belfryBatTurn, gargoyle: waxGargoyleTurn,
 };
 const STRIKES = {
   sootcrawler: sootCrawlerStrike, shade: shadeStrike, wisp: wispStrike, hollowbell: hollowBellStrike,
   tallowrat: tallowRatStrike, wickspider: wickSpiderStrike, cinderimp: cinderImpStrike, smokewraith: smokeWraithStrike,
   mothqueen: mothQueenStrike, galewarden: galeWardenStrike, kilnheart: kilnHeartStrike,
-  belfrybat: belfryBatStrike,
+  belfrybat: belfryBatStrike, gargoyle: waxGargoyleStrike,
 };
 
 /** A sleeping monster wakes when it can see Wick this close: further when Wick flares. */

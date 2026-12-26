@@ -13,8 +13,8 @@ export const REGISTER_PANEL = { x: 96, y: 34, w: 1088, h: 652 };
 /** A monster as the art expects one, standing still. */
 const sitter = (kind, i) => ({ kind, id: i, x: 0, y: 0, half: MONSTER_KINDS[kind].half, hp: 1, maxHp: 1, state: 'hunt', timer: 0, windup: 1, awake: true, vx: 0, vy: 0, hurt: 0, cool: 1, attack: null });
 
-/** Monster cells: six to a row, each big enough that its creature reads at a quarter of the size. */
-export const CELL = { w: 168, h: 136, gap: 4, perRow: 6 };
+/** Monster cells: seven to a row, each big enough that its creature reads at a quarter of the size. */
+export const CELL = { w: 142, h: 136, gap: 4, perRow: 7 };
 
 function monsterCell(ctx, e, i, x, y, t) {
   const def = MONSTER_KINDS[e.key];

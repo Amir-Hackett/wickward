@@ -8,7 +8,7 @@ export const NEW_ON_FLOOR = {
   3: ['shade', 'tallowbrute'],
   4: ['wisp', 'cinderimp'],
   5: ['snuffer', 'smokewraith'],
-  6: ['hollowbell', 'belfrybat'],
+  6: ['hollowbell', 'belfrybat', 'gargoyle'],
 };
 
 /** Guardians are placed by hand by the stairs, never bought from the floor's budget. */
