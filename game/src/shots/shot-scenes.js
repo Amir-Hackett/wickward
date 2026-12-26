@@ -11,7 +11,7 @@ const near = (s, r) => s.monsters.filter((m) => dist(m.x, m.y, s.hero.x, s.hero.
 const hitShowing = (s) => s.fx.some((f) => f.type === 'number' && f.t < 0.25) && s.fx.some((f) => f.type === 'hit');
 
 export const SCENES = {
-  cover: { floor: 5, plan: { flareAt: 2, flareFloor: 30, eat: true, descend: true, spark: true }, until: (s) => s.hero.flaring && near(s, 220) >= 3 && hitShowing(s) },
+  cover: { floor: 5, plan: { flareAt: 2, flareFloor: 30, eat: true, descend: true, spark: true }, until: (s) => s.roomId >= 0 && s.hero.flaring && near(s, 260) >= 4 && hitShowing(s) && s.loot.some((l) => dist(l.x, l.y, s.hero.x, s.hero.y) < 300) },
   idea: { floor: 2, plan: { flareAt: 2, flareFloor: 25, eat: true, descend: true, spark: true }, until: (s) => s.hero.flaring && near(s, 220) >= 3 && hitShowing(s) },
   pack: { floor: 4, plan: { flareAt: 3, flareFloor: 30, eat: true, descend: true, spark: false }, until: (s) => near(s, 400) === 0 && s.hero.pack.some((i) => i.slot !== 'use') && s.time > 2, open: true },
   end: { floor: 1, plan: { flareAt: 1, flareFloor: 0, eat: false, descend: true, spark: true }, until: (s) => s.screen === 'results' },
@@ -20,6 +20,7 @@ export const SCENES = {
 export function playShotScene(name, seed) {
   const scene = SCENES[name] ?? SCENES.cover;
   const state = newRun(seed);
+  scene.plan.mem = undefined;
   let tick = 0;
   for (; tick < 60 * 60 * 25; tick++) {
     if (state.screen === 'shrine') {

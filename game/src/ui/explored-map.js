@@ -24,7 +24,7 @@ export function drawExploredMap(ctx, state) {
   const h = f.h * MAP_CELL;
   const x = 1280 - 16 - w - 8;
   const y = 40;
-  plate(ctx, x - 6, y - 6, w + 20, h + 12, 0.82);
+  plate(ctx, x - 6, y - 6, w + 20, h + 12, 0.94);
   for (let ty = 0; ty < f.h; ty++) {
     for (let tx = 0; tx < f.w; tx++) {
       const c = mapColourAt(f, tx, ty);
@@ -32,6 +32,12 @@ export function drawExploredMap(ctx, state) {
       ctx.fillStyle = c;
       ctx.fillRect(x + 4 + tx * MAP_CELL, y + ty * MAP_CELL, MAP_CELL, MAP_CELL);
     }
+  }
+  if (state.roomId >= 0) {
+    const r = f.rooms[state.roomId];
+    ctx.strokeStyle = PALETTE.gold;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x + 4 + (r.x - 1) * MAP_CELL, y + (r.y - 1) * MAP_CELL, (r.w + 2) * MAP_CELL, (r.h + 2) * MAP_CELL);
   }
   for (const s of f.sconces) {
     if (!s.lit || !f.seen[s.ty * f.w + s.tx]) continue;

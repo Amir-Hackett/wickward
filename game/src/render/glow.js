@@ -29,6 +29,31 @@ export function drawGlow(ctx, state, cam) {
   ctx.restore();
 }
 
+const LOOT_GLOW = { wick: '255,170,70', coat: '255,236,190', chimney: '150,225,255', charm: '255,215,100', use: '230,140,255', drip: '255,200,90' };
+
+/** Loot burns faintly through the dark: a coloured pool and a thin rising beam, by what kind of thing it is. */
+export function drawLootGlow(ctx, state, cam) {
+  const f = state.floor;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (const l of state.loot) {
+    if (!f.seen[Math.floor(l.y / 32) * f.w + Math.floor(l.x / 32)]) continue;
+    const c = LOOT_GLOW[l.item.slot] ?? '255,220,150';
+    const x = l.x - cam.x;
+    const y = l.y - cam.y;
+    const pulse = 0.75 + 0.25 * Math.sin(state.time * 4 + l.x);
+    const small = l.item.slot === 'drip';
+    halo(ctx, x, y, small ? 14 : 24, `rgba(${c},${0.45 * pulse})`);
+    if (small) continue;
+    const beam = ctx.createLinearGradient(0, y, 0, y - 48);
+    beam.addColorStop(0, `rgba(${c},${0.5 * pulse})`);
+    beam.addColorStop(1, `rgba(${c},0)`);
+    ctx.fillStyle = beam;
+    ctx.fillRect(x - 3, y - 48, 6, 48);
+  }
+  ctx.restore();
+}
+
 /** Eyes in the dark: a monster beyond the light still shows two points, so the dark is never empty. */
 export function drawEyesInDark(ctx, state, cam) {
   const h = state.hero;

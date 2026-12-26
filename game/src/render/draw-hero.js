@@ -5,8 +5,19 @@ import { flicker } from '../light/flicker.js';
 
 export function drawHero(ctx, state, cam) {
   const h = state.hero;
-  const x = Math.round(h.x - cam.x);
-  const y = Math.round(h.y - cam.y);
+  ctx.save();
+  ctx.translate(h.x - cam.x, h.y - cam.y);
+  ctx.scale(HERO_ART_SCALE, HERO_ART_SCALE);
+  drawWick(ctx, state, h);
+  ctx.restore();
+}
+
+/** Wick is drawn a fifth larger than its body, so it reads first in any crowd. */
+const HERO_ART_SCALE = 1.25;
+
+function drawWick(ctx, state, h) {
+  const x = 0;
+  const y = 0;
   const step = h.moving ? Math.sin(h.walk / 9) : 0;
   const share = h.flame / h.maxFlame;
   ctx.fillStyle = 'rgba(0,0,0,0.45)';

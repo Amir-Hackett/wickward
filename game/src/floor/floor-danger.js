@@ -11,6 +11,16 @@ export const NEW_ON_FLOOR = {
   6: ['hollowbell'],
 };
 
+/** What each floor asks of Wick, in one plain line. */
+export const FLOOR_ASKS = {
+  1: 'Find the way down. Moths swarm to a bright flame.',
+  2: 'Soot crawlers dim your glass. Keep your light.',
+  3: 'Shades cannot be cut in the dark. Light the sconces.',
+  4: 'Wisps gust from afar and blow sconces out. Wear glass.',
+  5: 'Snuffer bells drop hard. Step out of the red ring.',
+  6: 'Crack the Hollow Bell, then light the Last Wick.',
+};
+
 export function floorDanger(n) {
   const kinds = [];
   for (let f = 1; f <= n; f++) for (const k of NEW_ON_FLOOR[f] ?? []) if (k !== 'hollowbell') kinds.push(k);

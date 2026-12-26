@@ -33,7 +33,7 @@ function layOut(rng, number, danger) {
   joinRooms(rng, rooms, tiles, w);
   const floor = {
     number, w, h, tiles, roomAt, rooms, danger, theme: themeOf(number),
-    seen: new Uint8Array(w * h), sconces: [], lootSpawns: [], spawns: [], doorsVersion: 0,
+    seen: new Uint8Array(w * h), sconces: [], props: [], lootSpawns: [], spawns: [], doorsVersion: 0,
   };
   placeDoors(floor);
   assignRoomKinds(rng, floor);

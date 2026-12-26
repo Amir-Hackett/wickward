@@ -5,6 +5,7 @@ import { FLOOR, PUDDLE } from '../floor/tile-kinds.js';
 import { ROOM_KINDS } from './room-kinds.js';
 import { MONSTER_KINDS } from '../monsters/bestiary.js';
 import { rollLoot } from '../gear/loot-table.js';
+import { placeProps } from './room-props.js';
 
 function freeSpot(rng, floor, r, taken) {
   for (let i = 0; i < 40; i++) {
@@ -49,6 +50,7 @@ export function furnishRooms(rng, floor) {
   for (const r of floor.rooms) {
     const kind = ROOM_KINDS[r.kind];
     hangSconces(rng, floor, r, kind);
+    placeProps(rng, floor, r, taken);
     if (kind.puddles || floor.theme.puddles) {
       const share = kind.puddles ?? floor.theme.puddles;
       for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) {

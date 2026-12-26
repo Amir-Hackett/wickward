@@ -23,21 +23,30 @@ function drawFloorTile(ctx, th, x, y, tx, ty) {
 }
 
 function drawWallTile(ctx, f, th, x, y, tx, ty) {
-  const open = tileAt(f, tx, ty + 1) !== WALL;
-  ctx.fillStyle = th.wallTop;
+  const open = tileAt(f, tx, ty + 1) !== WALL && tileAt(f, tx, ty + 1) !== DOOR;
+  ctx.fillStyle = th.wallFace;
   ctx.fillRect(x, y, TILE, TILE);
-  ctx.fillStyle = 'rgba(255,255,255,0.06)';
-  ctx.fillRect(x, y, TILE, 3);
+  ctx.fillStyle = 'rgba(0,0,0,0.25)';
+  ctx.fillRect(x + (hash01(tx, ty, 8) < 0.5 ? 4 : 18), y + 6, 10, 6);
   if (open) {
-    ctx.fillStyle = th.wallFace;
-    ctx.fillRect(x, y + TILE - 14, TILE, 14);
-    if (hash01(tx, ty, 5) < 0.45) {
+    const face = 22;
+    ctx.fillStyle = th.wallTop;
+    ctx.fillRect(x, y + TILE - face, TILE, face);
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.fillRect(x, y + TILE - face, TILE, 2);
+    ctx.fillRect(x, y + TILE - face + 10, TILE, 2);
+    const off = ty % 2 === 0 ? 8 : 22;
+    ctx.fillRect(x + off, y + TILE - face, 2, 10);
+    ctx.fillRect(x + ((off + 14) % TILE), y + TILE - face + 10, 2, 12);
+    ctx.fillStyle = 'rgba(255,240,210,0.12)';
+    ctx.fillRect(x, y + TILE - face + 2, TILE, 2);
+    if (hash01(tx, ty, 5) < 0.5) {
       ctx.fillStyle = th.drip;
       const dx = x + 4 + hash01(tx, ty, 6) * 22;
-      const len = 6 + hash01(tx, ty, 7) * 10;
-      ctx.fillRect(dx, y + TILE - 14, 3, len);
+      const len = 6 + hash01(tx, ty, 7) * 12;
+      ctx.fillRect(dx, y + TILE - face, 3, len);
       ctx.beginPath();
-      ctx.arc(dx + 1.5, y + TILE - 14 + len, 2.4, 0, Math.PI * 2);
+      ctx.arc(dx + 1.5, y + TILE - face + len, 2.4, 0, Math.PI * 2);
       ctx.fill();
     }
   }

@@ -1,5 +1,5 @@
 // Path search over a floor's tiles: what can be reached from the start, with or without melting seals.
-import { WALL } from './tile-kinds.js';
+import { WALL, PROP } from './tile-kinds.js';
 
 export function reachableFrom(floor, sx, sy, throughSeals) {
   const { w, h, tiles } = floor;
@@ -13,7 +13,7 @@ export function reachableFrom(floor, sx, sy, throughSeals) {
     for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
       if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
       const j = ny * w + nx;
-      if (seen[j] || tiles[j] === WALL) continue;
+      if (seen[j] || tiles[j] === WALL || tiles[j] === PROP) continue;
       const door = floor.doorAt[j];
       if (door >= 0 && floor.doors[door].sealed && !throughSeals) continue;
       seen[j] = 1;

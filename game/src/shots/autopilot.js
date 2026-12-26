@@ -8,7 +8,22 @@ import { shapeHits } from '../monsters/telegraph.js';
 import { isLitAt } from '../light/in-light.js';
 import { nextTileToward } from './path-to.js';
 
+/** When Wick has hardly moved for three seconds, it walks a while in a new direction. */
+function unstick(state, plan, tick) {
+  const h = state.hero;
+  const mem = (plan.mem ??= { x: h.x, y: h.y, since: tick, until: -1, a: 0 });
+  if (tick < mem.until) return { ...NO_INPUT, moveX: Math.cos(mem.a), moveY: Math.sin(mem.a), aimX: h.x, aimY: h.y };
+  if (Math.hypot(h.x - mem.x, h.y - mem.y) > 24) { mem.x = h.x; mem.y = h.y; mem.since = tick; return null; }
+  if (tick - mem.since < 180) return null;
+  mem.a = (tick * 2.399) % (Math.PI * 2);
+  mem.until = tick + 45;
+  mem.since = tick + 45;
+  return null;
+}
+
 export function autopilotInput(state, plan, tick) {
+  const loose = unstick(state, plan, tick);
+  if (loose) return loose;
   const h = state.hero;
   const input = { ...NO_INPUT, aimX: h.x + Math.cos(h.aim) * 40, aimY: h.y + Math.sin(h.aim) * 40 };
   const stats = state.stats;
@@ -48,8 +63,9 @@ export function autopilotInput(state, plan, tick) {
     }
     return input;
   }
-  const gear = state.loot.filter((l) => l.item.slot !== 'drip' && dist(l.x, l.y, h.x, h.y) < 200 && h.pack.length < 8)[0];
-  const drip = state.loot.filter((l) => l.item.slot === 'drip' && dist(l.x, l.y, h.x, h.y) < 160)[0];
+  const seen = (l) => lineOfSight(state.floor, h.x, h.y, l.x, l.y);
+  const gear = state.loot.filter((l) => l.item.slot !== 'drip' && dist(l.x, l.y, h.x, h.y) < 200 && h.pack.length < 8 && seen(l))[0];
+  const drip = state.loot.filter((l) => l.item.slot === 'drip' && dist(l.x, l.y, h.x, h.y) < 160 && seen(l))[0];
   const goal = plan.goal?.(state) ?? gear ?? drip ?? state.floor.stairs;
   if (gear && dist(gear.x, gear.y, h.x, h.y) < 30) input.interact = true;
   if (goal === state.floor.stairs && dist(goal.x, goal.y, h.x, h.y) < 30 && plan.descend) input.interact = true;

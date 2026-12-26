@@ -7,8 +7,8 @@ import { compareGear } from '../gear/gear-compare.js';
 import { CONSUMABLES } from '../gear/consumables.js';
 import { plate, label } from './ui-kit.js';
 
-export const PACK_PANEL = { x: 806, y: 292, w: 458, h: 334 };
-const ROW = 19;
+export const PACK_PANEL = { x: 806, y: 334, w: 458, h: 296 };
+const ROW = 17;
 
 export function drawPackPanel(ctx, state) {
   const h = state.hero;
@@ -37,10 +37,10 @@ export function drawPackPanel(ctx, state) {
     return;
   }
   const worn = h.worn[picked.slot];
-  label(ctx, `If worn instead of ${worn ? worn.short : `no ${picked.slot}`}:`, x + 16, cy + 14, 15, PALETTE.textDim, 'left', '700');
+  label(ctx, `If worn instead of ${worn ? worn.short : `no ${picked.slot}`}:`, x + 16, cy + 12, 15, PALETTE.textDim, 'left', '700');
   const rows = compareGear(h, picked);
   rows.slice(0, 5).forEach((r, i) => {
-    const ry = cy + 36 + i * 21;
+    const ry = cy + 32 + i * 19;
     label(ctx, r.label, x + 24, ry, 16, PALETTE.text, 'left', '600');
     label(ctx, r.now, x + 300, ry, 16, PALETTE.textDim, 'right', '700');
     label(ctx, '→', x + 322, ry, 16, PALETTE.textDim, 'center', '700');

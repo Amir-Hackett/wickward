@@ -16,8 +16,8 @@ export function gatherLights(state, cam) {
   lights.push({
     x: h.x, y: h.y - 18, radius,
     points: castVisibility(f, h.x, h.y - 8, radius, 240),
-    core: h.flaring ? 'rgba(255,250,225,1)' : 'rgba(255,232,180,1)',
-    mid: h.flaring ? 'rgba(255,200,120,0.85)' : 'rgba(255,160,70,0.7)',
+    core: h.flaring ? 'rgba(255,255,240,1)' : 'rgba(255,240,200,1)',
+    mid: h.flaring ? 'rgba(255,215,150,0.95)' : 'rgba(255,190,110,0.88)',
   });
   for (const s of f.sconces) {
     if (!s.lit) continue;
@@ -29,7 +29,7 @@ export function gatherLights(state, cam) {
       points = castVisibility(f, s.x, s.y + 4, SCONCE_RADIUS, 120);
       sconceCache.set(key, points);
     }
-    lights.push({ x: s.x, y: s.y - 14, radius: SCONCE_RADIUS * flicker(state.time, s.id), points, core: 'rgba(255,215,150,0.95)', mid: 'rgba(220,110,50,0.55)' });
+    lights.push({ x: s.x, y: s.y - 14, radius: SCONCE_RADIUS * flicker(state.time, s.id), points, core: 'rgba(255,225,165,1)', mid: 'rgba(235,135,65,0.7)' });
   }
   for (const s of state.sparks) {
     lights.push({ x: s.x, y: s.y, radius: 80, points: castVisibility(f, s.x, s.y, 80, 48), core: 'rgba(255,240,190,0.9)', mid: 'rgba(255,150,60,0.5)' });
