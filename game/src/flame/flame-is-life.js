@@ -1,7 +1,6 @@
 // The one idea. Wick's flame is three things at once: its life (every hit burns it down), its light
 // (the radius it can see and be seen by) and its blade (a low flame cuts weaker). Burn bright to
 // fight, burn low to last.
-import { snuffOut } from '../run/run-end.js';
 
 export const FLAME_RULES = {
   start: 100,
@@ -25,11 +24,11 @@ export function bladeEdge(hero) {
   return FLAME_RULES.edgeFloor + (1 - FLAME_RULES.edgeFloor) * Math.min(1, hero.flame / hero.maxFlame);
 }
 
-/** Every loss of flame goes through here: blows, draughts, seals, flares and lit sconces. */
+/** Every loss of flame goes through here: blows, draughts, seals, flares and lit sconces. The last one names the end. */
 export function scorchFlame(state, amount, cause) {
   const h = state.hero;
   h.flame = Math.max(0, h.flame - amount);
-  if (h.flame <= 0) snuffOut(state, cause);
+  if (h.flame <= 0 && !state.snuffCause) state.snuffCause = cause;
 }
 
 export function feedFlame(hero, amount) {

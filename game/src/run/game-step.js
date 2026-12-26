@@ -16,7 +16,7 @@ import { keepApart } from '../monsters/steer.js';
 import { refreshHuntField } from '../monsters/hunt-field.js';
 import { noteRoomEntry } from '../rooms/room-entry.js';
 import { castVisibility } from '../light/cast-visibility.js';
-import { advanceRunEnd } from './run-end.js';
+import { advanceRunEnd, snuffOut } from './run-end.js';
 import { ageFx } from '../render/fx-queue.js';
 
 export const NO_INPUT = { moveX: 0, moveY: 0, aimX: 0, aimY: 0, swing: false, spark: false, flare: false, interact: false, useSlot: -1 };
@@ -66,6 +66,7 @@ export function stepGame(state, input, dt) {
   keepApart(state);
   gatherDrippings(state);
   ageFx(state, dt);
+  if (h.flame <= 0 && !state.over) snuffOut(state, state.snuffCause ?? 'the dark');
   advanceRunEnd(state, dt);
   state.heroTile = Math.floor(h.y / TILE) * state.floor.w + Math.floor(h.x / TILE);
 }

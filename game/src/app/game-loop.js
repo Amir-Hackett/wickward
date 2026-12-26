@@ -39,6 +39,8 @@ export function startGame(canvas, params) {
   canvas.addEventListener('mousedown', wake);
   let last = performance.now();
   let acc = 0;
+  /** Presses and clicks held over to the next step when a frame runs no step, so none is lost. */
+  const waiting = { pressed: [], clicks: [] };
   const frame = (now) => {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
@@ -50,8 +52,9 @@ export function startGame(canvas, params) {
     if (app.screen === 'play' && !app.paused && !s.packOpen && s.screen === 'play') {
       acc += dt;
       let first = true;
+      if (!held) { waiting.pressed.push(...pressed); waiting.clicks.push(...clicks); }
       while (acc >= STEP) {
-        const input = held ? { ...NO_INPUT } : playInput(kb, mouse, cameraFor(s), first ? pressed : [], first ? clicks : []);
+        const input = held ? { ...NO_INPUT } : playInput(kb, mouse, cameraFor(s), first ? waiting.pressed.splice(0) : [], first ? waiting.clicks.splice(0) : []);
         stepGame(s, input, STEP);
         playEvents(s.events);
         s.events.length = 0;

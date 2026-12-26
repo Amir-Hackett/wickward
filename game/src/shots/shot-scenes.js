@@ -13,7 +13,7 @@ const hitShowing = (s) => s.fx.some((f) => f.type === 'number' && f.t < 0.25) &&
 export const SCENES = {
   cover: { floor: 5, plan: { flareAt: 2, flareFloor: 30, eat: true, descend: true, spark: true }, until: (s) => s.roomId >= 0 && s.hero.flaring && near(s, 260) >= 4 && hitShowing(s) && s.loot.some((l) => dist(l.x, l.y, s.hero.x, s.hero.y) < 300) },
   idea: { floor: 2, plan: { flareAt: 2, flareFloor: 25, eat: true, descend: true, spark: true }, until: (s) => s.hero.flaring && near(s, 220) >= 3 && hitShowing(s) },
-  pack: { floor: 4, plan: { flareAt: 3, flareFloor: 30, eat: true, descend: true, spark: false }, until: (s) => near(s, 400) === 0 && s.hero.pack.some((i) => i.slot !== 'use') && s.time > 2, open: true },
+  pack: { floor: 4, plan: { flareAt: 3, flareFloor: 30, eat: true, descend: true, spark: false }, until: (s) => s.roomId >= 0 && s.floor.rooms[s.roomId].kind !== 'start' && near(s, 400) === 0 && s.hero.pack.some((i) => i.slot !== 'use') && s.floor.seen.reduce((a, b) => a + b, 0) > 500, open: true },
   end: { floor: 1, plan: { flareAt: 1, flareFloor: 0, eat: false, descend: true, spark: true }, until: (s) => s.screen === 'results' },
 };
 

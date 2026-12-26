@@ -2,7 +2,8 @@
 // the reach of the light and the edge of the blade.
 import { PALETTE } from '../render/palette.js';
 import { bladeEdge } from '../flame/flame-is-life.js';
-import { flareDamageMul } from '../flame/flare.js';
+import { flareDamageMul, FLARE } from '../flame/flare.js';
+import { RELIGHT_PER_SECOND } from '../flame/light-a-sconce.js';
 import { isGuttering } from '../flame/guttering.js';
 import { plate, label } from './ui-kit.js';
 
@@ -20,7 +21,8 @@ export function drawFlameMeter(ctx, state) {
   ctx.fill();
   label(ctx, 'FLAME', x + 46, y + 26, 15, PALETTE.textDim);
   label(ctx, `${Math.ceil(h.flame)} / ${h.maxFlame}`, x + 106, y + 27, 21, isGuttering(h) ? PALETTE.bad : PALETTE.text, 'left', '700');
-  if (h.flaring) label(ctx, 'FLARING', x + 330, y + 26, 15, '#fff0b8', 'right', '800');
+  if (h.flaring) label(ctx, `FLARING −${(FLARE.drainPerSecond * state.stats.flareDrainMul).toFixed(1)}/s`, x + 330, y + 26, 15, '#fff0b8', 'right', '800');
+  else if (h.relighting) label(ctx, `RELIGHTING +${RELIGHT_PER_SECOND}/s`, x + 330, y + 26, 15, PALETTE.good, 'right', '800');
   else if (isGuttering(h)) label(ctx, 'GUTTERING', x + 330, y + 26, 15, PALETTE.bad, 'right', '800');
   const bx = x + 46;
   const bw = 284;

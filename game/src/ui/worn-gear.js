@@ -6,7 +6,7 @@ import { plate, label } from './ui-kit.js';
 export function wornLine(slot, s) {
   if (slot === 'wick') return `${s.dmg.toFixed(0)} dmg · ${s.reach}px · ${s.arc}° · ${s.swing.toFixed(2)}s`;
   if (slot === 'coat') return `guard ${Math.round(s.guard * 100)}%`;
-  if (slot === 'chimney') return `draught guard ${Math.round(s.draughtGuard * 100)}%`;
+  if (slot === 'chimney') return `draught guard ${Math.round(Math.min(0.9, s.draughtGuard) * 100)}%`;
   return '';
 }
 
