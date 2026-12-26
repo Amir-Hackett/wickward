@@ -37,7 +37,8 @@ function warmWash(ctx, state, cam) {
   ctx.globalCompositeOperation = 'multiply';
   for (const p of pools) pool(p, WARM_WASH * 0.4);
   ctx.globalCompositeOperation = 'lighter';
-  for (const p of pools) pool({ ...p, c: p.c === sc ? sc : '255,130,30' }, WARM_WASH * 0.32);
+  // A sconce already burns bright in the light map, so it adds only a little; Wick's pool adds more.
+  for (const p of pools) pool({ ...p, c: p.c === sc ? sc : '255,130,30' }, WARM_WASH * (p.c === sc ? 0.1 : 0.32));
   ctx.restore();
 }
 
