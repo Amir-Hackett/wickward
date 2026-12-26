@@ -3,9 +3,12 @@
 import { TILE } from '../core/tuning.js';
 import { FLOOR, PUDDLE } from '../floor/tile-kinds.js';
 import { ROOM_KINDS } from './room-kinds.js';
-import { MONSTER_KINDS } from '../monsters/bestiary.js';
+import { MONSTER_KINDS, FLOOR_BOSS } from '../monsters/bestiary.js';
 import { rollLoot } from '../gear/loot-table.js';
 import { placeProps } from './room-props.js';
+
+/** Monster points of escort around each floor's guardian, plus one per floor. */
+const ESCORT_POINTS = 4;
 
 function freeSpot(rng, floor, r, taken) {
   for (let i = 0; i < 40; i++) {
@@ -20,7 +23,8 @@ function freeSpot(rng, floor, r, taken) {
 }
 
 function hangSconces(rng, floor, r, kind) {
-  let count = kind.sconces;
+  // One more sconce for every six tiles of north wall, so a big room has many lights to share.
+  let count = kind.sconces + Math.floor(r.w / 6);
   if (floor.number >= 4 && count > 1 && !kind.allLit) count -= 1;
   for (let i = 0; i < count; i++) {
     const tx = r.x + Math.round(((i + 1) * r.w) / (count + 1) - 0.5);
@@ -64,8 +68,13 @@ export function furnishRooms(rng, floor) {
     }
     if (kind.monsters > 0) spawnBudget(rng, floor, r, kind, Math.round((floor.danger.budget * kind.monsters) / weight), taken);
   }
-  if (floor.danger.boss) {
-    const belfry = floor.rooms.find((r) => r.kind === 'belfry');
-    floor.spawns.push({ kind: 'hollowbell', roomId: belfry.id, tx: belfry.cx, ty: belfry.y + 1, x: (belfry.cx + 0.5) * TILE, y: (belfry.y + 1.5) * TILE });
+  // Every floor's way down has a guardian: two tiles north of the stairs (or the Last Wick's altar).
+  const den = floor.rooms.find((r) => r.kind === 'belfry' || r.kind === 'stairs');
+  const kind = FLOOR_BOSS[floor.number];
+  if (den && kind) {
+    const ty = Math.max(den.y + 1, den.cy - 2);
+    floor.spawns.push({ kind, roomId: den.id, tx: den.cx, ty, x: (den.cx + 0.5) * TILE, y: (ty + 0.5) * TILE });
+    // Its escort, bought on top of the floor's budget: the guardian never waits alone.
+    spawnBudget(rng, floor, den, ROOM_KINDS.hall, ESCORT_POINTS + floor.number, taken);
   }
 }

@@ -25,7 +25,7 @@ export function moveHero(state, input, dt) {
   const len = Math.hypot(input.moveX, input.moveY);
   h.moving = len > 0 && !state.over;
   if (!h.moving) return;
-  const speed = (HERO_SPEED + state.stats.speed) * gutterSpeedMul(h) * (h.swing ? 0.6 : 1);
+  const speed = (HERO_SPEED + state.stats.speed) * gutterSpeedMul(h) * (h.swing ? 0.6 : 1) * (h.webbed > 0 ? 0.5 : 1);
   const bump = moveBody(state.floor, h, (input.moveX / len) * speed * dt, (input.moveY / len) * speed * dt);
   h.walk += dt * speed;
   bumpDoor(state, bump.bumpX);

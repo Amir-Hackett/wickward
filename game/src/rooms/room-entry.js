@@ -12,6 +12,10 @@ export function noteRoomEntry(state) {
   const room = f.rooms[id];
   if (room.entered) return;
   room.entered = true;
+  // Inside a room Wick knows its shape: its floor, walls and props show in the dark from now on.
+  for (let y = room.y - 2; y <= room.y + room.h; y++) {
+    for (let x = room.x - 1; x <= room.x + room.w; x++) if (x >= 0 && y >= 0 && x < f.w && y < f.h) f.seen[y * f.w + x] = 1;
+  }
   state.log.roomsEntered++;
   state.log.floors[f.number].entered++;
   if (room.kind !== 'start') addFx(state, { type: 'banner', text: ROOM_KINDS[room.kind].label, life: 1.6 });

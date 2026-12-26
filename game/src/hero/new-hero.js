@@ -10,7 +10,7 @@ export function newHero() {
     x: 0, y: 0, half: HERO_HALF, vx: 0, vy: 0,
     flame: FLAME_RULES.start, maxFlame: FLAME_RULES.start,
     flaring: false, relighting: false, aim: 0, swing: null, sparkCool: 0,
-    iframes: 0, hurt: 0, soot: 0, moving: false, walk: 0,
+    iframes: 0, hurt: 0, soot: 0, webbed: 0, moving: false, walk: 0,
     drippings: 0,
     pack: [makeConsumable('tallow')],
     worn: { wick: makeGear('wick', 'braided', 'tallow', 'none'), coat: null, chimney: null, charm: null },

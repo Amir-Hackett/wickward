@@ -5,6 +5,7 @@ import { VIEW_W, VIEW_H, ZOOM, TILE } from '../core/tuning.js';
 import { stopsLight } from '../floor/tile-kinds.js';
 
 const SCALE = 0.5;
+const RESULTS_AMBIENT = '#d8c8c8';
 let canvas = null;
 
 function lightCanvas() {
@@ -64,7 +65,8 @@ export function drawLightmap(ctx, state, cam, lights) {
   const lc = lightCanvas();
   const g = lc.getContext('2d');
   g.globalCompositeOperation = 'source-over';
-  g.fillStyle = state.floor.theme.ambient;
+  // Once the run is over the dark lifts, so the room it ended in can be seen around the tally.
+  g.fillStyle = state.screen === 'results' ? RESULTS_AMBIENT : state.floor.theme.ambient;
   g.fillRect(0, 0, lc.width, lc.height);
   g.globalCompositeOperation = 'lighter';
   for (const L of lights) {

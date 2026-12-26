@@ -37,6 +37,7 @@ export const SOUND_FOR = {
   strike: playMonsterStrike,
   'bell-slam': (a) => playBellToll(a, 1),
   'bell-cracks': (a) => playBellToll(a, 2),
+  'guardian-falls': (a) => { playBellToll(a, 1); playMonsterSnuffed(a); },
   snuffed: playMonsterSnuffed,
   'snuffed-out': playSnuffedOut,
   'last-wick': playLastWick,

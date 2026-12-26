@@ -8,8 +8,9 @@ const ROOM_GAP = 3;
 export function carveRooms(rng, w, h, count) {
   const rooms = [];
   for (let tries = 0; rooms.length < count && tries < 800; tries++) {
-    const rw = rng.int(6, 11);
-    const rh = rng.int(5, 9);
+    // Rooms big enough to fill the view edge to edge once Wick is inside.
+    const rw = rng.int(12, 18);
+    const rh = rng.int(9, 13);
     const x = rng.int(2, w - rw - 3);
     const y = rng.int(2, h - rh - 3);
     const g = ROOM_GAP;

@@ -11,9 +11,27 @@ import { shadeTurn, shadeStrike } from './shade.js';
 import { wispTurn, wispStrike } from './draught-wisp.js';
 import { snufferTurn } from './snuffer-bell.js';
 import { hollowBellTurn, hollowBellStrike } from './hollow-bell.js';
+import { tallowRatTurn, tallowRatStrike } from './tallow-rat.js';
+import { wickSpiderTurn, wickSpiderStrike } from './wick-spider.js';
+import { tallowBruteTurn } from './tallow-brute.js';
+import { cinderImpTurn, cinderImpStrike } from './cinder-imp.js';
+import { smokeWraithTurn, smokeWraithStrike } from './smoke-wraith.js';
+import { mothQueenTurn, mothQueenStrike } from './moth-queen.js';
+import { cisternMawTurn } from './cistern-maw.js';
+import { curatorTurn } from './gallery-curator.js';
+import { galeWardenTurn, galeWardenStrike } from './gale-warden.js';
+import { kilnHeartTurn, kilnHeartStrike } from './kiln-heart.js';
 
-const TURNS = { mothling: mothlingTurn, waxling: waxlingTurn, sootcrawler: sootCrawlerTurn, shade: shadeTurn, wisp: wispTurn, snuffer: snufferTurn, hollowbell: hollowBellTurn };
-const STRIKES = { sootcrawler: sootCrawlerStrike, shade: shadeStrike, wisp: wispStrike, hollowbell: hollowBellStrike };
+const TURNS = {
+  mothling: mothlingTurn, waxling: waxlingTurn, sootcrawler: sootCrawlerTurn, shade: shadeTurn, wisp: wispTurn, snuffer: snufferTurn, hollowbell: hollowBellTurn,
+  tallowrat: tallowRatTurn, wickspider: wickSpiderTurn, tallowbrute: tallowBruteTurn, cinderimp: cinderImpTurn, smokewraith: smokeWraithTurn,
+  mothqueen: mothQueenTurn, cisternmaw: cisternMawTurn, curator: curatorTurn, galewarden: galeWardenTurn, kilnheart: kilnHeartTurn,
+};
+const STRIKES = {
+  sootcrawler: sootCrawlerStrike, shade: shadeStrike, wisp: wispStrike, hollowbell: hollowBellStrike,
+  tallowrat: tallowRatStrike, wickspider: wickSpiderStrike, cinderimp: cinderImpStrike, smokewraith: smokeWraithStrike,
+  mothqueen: mothQueenStrike, galewarden: galeWardenStrike, kilnheart: kilnHeartStrike,
+};
 
 /** A sleeping monster wakes when it can see Wick this close: further when Wick flares. */
 export const WAKE_REACH = { calm: 300, flaring: 480 };

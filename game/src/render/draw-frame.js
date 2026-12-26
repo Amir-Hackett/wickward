@@ -1,9 +1,9 @@
 // One frame, back to front: the seen floor, sconces, loot, monsters and Wick; then the light map with
 // its shadows; then flames, cuts, sparks and wind-ups over the dark; then the quiet panels at the edges.
-import { VIEW_W, VIEW_H, ZOOM } from '../core/tuning.js';
-import { PALETTE } from './palette.js';
+import { ZOOM } from '../core/tuning.js';
 import { cameraFor } from './camera.js';
 import { drawTiles } from './draw-tiles.js';
+import { drawBedrock } from './draw-bedrock.js';
 import { drawSconces } from './draw-sconces.js';
 import { drawLoot } from './draw-loot.js';
 import { drawProps } from './draw-props.js';
@@ -13,7 +13,7 @@ import { drawSwing } from './draw-swing.js';
 import { drawSparks } from './draw-sparks.js';
 import { drawTelegraphs } from './draw-telegraphs.js';
 import { drawFx, drawBanners } from './draw-fx.js';
-import { drawGlow, drawEyesInDark, drawLootGlow } from './glow.js';
+import { drawGlow, drawEyesInDark, drawLootGlow, drawMonsterRims } from './glow.js';
 import { gatherLights } from '../light/light-sources.js';
 import { drawLightmap } from '../light/lightmap.js';
 import { drawHookLine } from '../ui/hook-line.js';
@@ -34,9 +34,8 @@ import { wornStats } from '../gear/gear-stats.js';
 
 export function drawFrame(ctx, state, view) {
   if (!state.stats) state.stats = wornStats(state.hero);
-  ctx.fillStyle = PALETTE.void;
-  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   const cam = cameraFor(state);
+  drawBedrock(ctx, state, cam);
   ctx.save();
   ctx.scale(ZOOM, ZOOM);
   drawTiles(ctx, state, cam);
@@ -49,6 +48,7 @@ export function drawFrame(ctx, state, view) {
   drawLightmap(ctx, state, cam, gatherLights(state, cam));
   ctx.save();
   ctx.scale(ZOOM, ZOOM);
+  drawMonsterRims(ctx, state, cam);
   drawGlow(ctx, state, cam);
   drawLootGlow(ctx, state, cam);
   drawEyesInDark(ctx, state, cam);
@@ -64,8 +64,13 @@ export function drawFrame(ctx, state, view) {
     drawTitleScreen(ctx, view.clock);
     return;
   }
-  drawBanners(ctx, state);
   drawHookLine(ctx);
+  // The results lay their own story over the room the run ended in, so the panels step aside.
+  if (state.screen === 'results') {
+    drawResultsScreen(ctx, state);
+    return;
+  }
+  drawBanners(ctx, state);
   drawFlameMeter(ctx, state);
   drawFloorBadge(ctx, state, drawExploredMap(ctx, state));
   drawWornGear(ctx, state);
@@ -73,6 +78,5 @@ export function drawFrame(ctx, state, view) {
   drawScopeStrip(ctx);
   if (state.packOpen) drawPackPanel(ctx, state);
   if (state.screen === 'shrine') drawShrineScreen(ctx, state);
-  if (state.screen === 'results') drawResultsScreen(ctx, state);
   if (view.paused) drawPauseScreen(ctx);
 }

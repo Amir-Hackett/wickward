@@ -43,6 +43,7 @@ export function stepGame(state, input, dt) {
   h.iframes = Math.max(0, h.iframes - dt);
   h.hurt = Math.max(0, h.hurt - dt);
   h.soot = Math.max(0, h.soot - dt);
+  h.webbed = Math.max(0, h.webbed - dt);
   h.sparkCool = Math.max(0, h.sparkCool - dt);
   state.shake = Math.max(0, state.shake - dt * 30);
   if (!state.over) {

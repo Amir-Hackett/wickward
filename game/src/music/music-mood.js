@@ -5,6 +5,7 @@ import { dist } from '../core/geometry.js';
 import { getAudio } from '../sound/audio-bus.js';
 import { isGuttering } from '../flame/guttering.js';
 import { makeMusicPlayer } from './music-player.js';
+import { MONSTER_KINDS } from '../monsters/bestiary.js';
 
 const DANGER_NEAR = 320;
 const BELL_NEAR = 420;
@@ -19,7 +20,7 @@ export function musicMood(app) {
   for (const m of s.monsters) {
     if (m.dead || !m.awake) continue;
     const d = dist(m.x, m.y, h.x, h.y);
-    if (m.kind === 'hollowbell' && d < BELL_NEAR) return 'boss';
+    if (MONSTER_KINDS[m.kind].boss && d < BELL_NEAR) return 'boss';
     if (d < DANGER_NEAR) mood = 'danger';
   }
   return mood;

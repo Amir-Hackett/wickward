@@ -1,6 +1,7 @@
 // Bloom on top of the light map: a warm halo round every flame and embers rising from Wick, so the
 // brightest things burn through the dark.
 import { flicker } from '../light/flicker.js';
+import { MONSTER_KINDS } from '../monsters/bestiary.js';
 
 function halo(ctx, x, y, r, color) {
   const g = ctx.createRadialGradient(x, y, 0, x, y, r);
@@ -25,6 +26,22 @@ export function drawGlow(ctx, state, cam) {
     const ey = h.y - cam.y - 30 - life * 46;
     ctx.fillStyle = `rgba(255,${150 + i * 6},70,${(1 - life) * 0.9})`;
     ctx.fillRect(ex, ey, 2, 2);
+  }
+  ctx.restore();
+}
+
+/** An awake monster wears a rim of its own colour over the light map, so it stands off any floor. */
+export function drawMonsterRims(ctx, state, cam) {
+  const f = state.floor;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (const m of state.monsters) {
+    if (m.dead || !m.awake || !f.seen[Math.floor(m.y / 32) * f.w + Math.floor(m.x / 32)]) continue;
+    const def = MONSTER_KINDS[m.kind];
+    const n = parseInt(def.glow.slice(1), 16);
+    const c = `${n >> 16},${(n >> 8) & 255},${n & 255}`;
+    const r = m.half * (def.boss ? 2.6 : 2.2);
+    halo(ctx, m.x - cam.x, m.y - cam.y - m.half * 0.4, r, `rgba(${c},${def.boss ? 0.42 : 0.34})`);
   }
   ctx.restore();
 }

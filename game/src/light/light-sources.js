@@ -3,6 +3,17 @@
 import { castVisibility } from './cast-visibility.js';
 import { flicker } from './flicker.js';
 import { SCONCE_RADIUS } from '../flame/light-a-sconce.js';
+import { MONSTER_KINDS } from '../monsters/bestiary.js';
+import { TILE, VIEW_W, VIEW_H, ZOOM } from '../core/tuning.js';
+
+export const MONSTER_LIGHT = 64;
+export const BOSS_LIGHT = 150;
+export const LOOT_LIGHT = 52;
+
+function rgba(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+}
 
 const sconceCache = new Map();
 
@@ -33,6 +44,20 @@ export function gatherLights(state, cam) {
   }
   for (const s of state.sparks) {
     lights.push({ x: s.x, y: s.y, radius: 80, points: castVisibility(f, s.x, s.y, 80, 48), core: 'rgba(255,240,190,0.9)', mid: 'rgba(255,150,60,0.5)' });
+  }
+  // Awake monsters burn with their own colour, guardians brightest; loot on the floor glows softly.
+  // Each casts its own shadows, but none outshines Wick.
+  const onView = (x, y, r) => x > cam.x - r && x < cam.x + VIEW_W / ZOOM + r && y > cam.y - r && y < cam.y + VIEW_H / ZOOM + r;
+  for (const m of state.monsters) {
+    if (m.dead || !m.awake || !f.seen[Math.floor(m.y / TILE) * f.w + Math.floor(m.x / TILE)]) continue;
+    const def = MONSTER_KINDS[m.kind];
+    const r = def.boss ? BOSS_LIGHT : MONSTER_LIGHT;
+    if (!onView(m.x, m.y, r)) continue;
+    lights.push({ x: m.x, y: m.y, radius: r, points: castVisibility(f, m.x, m.y, r, 40), core: rgba(def.glow, 0.75), mid: rgba(def.glow, 0.35) });
+  }
+  for (const l of state.loot) {
+    if (!onView(l.x, l.y, LOOT_LIGHT) || !f.seen[Math.floor(l.y / TILE) * f.w + Math.floor(l.x / TILE)]) continue;
+    lights.push({ x: l.x, y: l.y, radius: LOOT_LIGHT, points: castVisibility(f, l.x, l.y, LOOT_LIGHT, 24), core: 'rgba(255,236,170,0.7)', mid: 'rgba(255,190,90,0.3)' });
   }
   if (f.altarLit) {
     lights.push({ x: f.stairs.x, y: f.stairs.y - 20, radius: 520, points: castVisibility(f, f.stairs.x, f.stairs.y, 520, 240), core: 'rgba(255,250,230,1)', mid: 'rgba(255,190,100,0.8)' });

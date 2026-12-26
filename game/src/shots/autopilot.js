@@ -1,5 +1,6 @@
 // A simple player for seeded runs and play-tests: it dodges marked strikes, fights what it can see,
-// flares into crowds, eats tallow when low, takes gear it walks past, and makes for the way down.
+// flares into crowds, eats tallow when low, takes gear it walks past, lights cold sconces when it has
+// flame to spare, and makes for the way down.
 // It only ever sends the same orders a player's keys would.
 import { dist, angleTo } from '../core/geometry.js';
 import { lineOfSight } from '../core/line-of-sight.js';
@@ -7,6 +8,9 @@ import { NO_INPUT } from '../run/game-step.js';
 import { shapeHits } from '../monsters/telegraph.js';
 import { isLitAt } from '../light/in-light.js';
 import { nextTileToward } from './path-to.js';
+
+/** It lights cold sconces only while its flame is above this. */
+const LIGHT_ABOVE = 50;
 
 /** When Wick has hardly moved for three seconds, it walks a while in a new direction. */
 function unstick(state, plan, tick) {
@@ -66,8 +70,13 @@ export function autopilotInput(state, plan, tick) {
   const seen = (l) => lineOfSight(state.floor, h.x, h.y, l.x, l.y);
   const gear = state.loot.filter((l) => l.item.slot !== 'drip' && dist(l.x, l.y, h.x, h.y) < 200 && h.pack.length < 8 && seen(l))[0];
   const drip = state.loot.filter((l) => l.item.slot === 'drip' && dist(l.x, l.y, h.x, h.y) < 160 && seen(l))[0];
-  const goal = plan.goal?.(state) ?? gear ?? drip ?? state.floor.stairs;
+  // With flame to spare, it lights the cold sconces of the room it stands in, as a careful player would.
+  const cold = plan.light && h.flame > LIGHT_ABOVE && state.roomId >= 0
+    ? state.floor.sconces.find((s) => !s.lit && s.roomId === state.roomId)
+    : null;
+  const goal = plan.goal?.(state) ?? gear ?? drip ?? (cold ? { x: cold.x, y: cold.y + 26 } : null) ?? state.floor.stairs;
   if (gear && dist(gear.x, gear.y, h.x, h.y) < 30) input.interact = true;
+  if (cold && !gear && !drip && dist(cold.x, cold.y, h.x, h.y) < 40) input.interact = true;
   if (goal === state.floor.stairs && dist(goal.x, goal.y, h.x, h.y) < 30 && plan.descend) input.interact = true;
   const next = nextTileToward(state.floor, h.x, h.y, goal.x, goal.y);
   if (next) {

@@ -3,13 +3,16 @@
 import { LAST_FLOOR } from '../core/tuning.js';
 
 export const NEW_ON_FLOOR = {
-  1: ['mothling', 'waxling'],
-  2: ['sootcrawler'],
-  3: ['shade'],
-  4: ['wisp'],
-  5: ['snuffer'],
+  1: ['mothling', 'waxling', 'tallowrat'],
+  2: ['sootcrawler', 'wickspider'],
+  3: ['shade', 'tallowbrute'],
+  4: ['wisp', 'cinderimp'],
+  5: ['snuffer', 'smokewraith'],
   6: ['hollowbell'],
 };
+
+/** Guardians are placed by hand by the stairs, never bought from the floor's budget. */
+const GUARDIANS = ['mothqueen', 'cisternmaw', 'curator', 'galewarden', 'kilnheart', 'hollowbell'];
 
 /** What each floor asks of Wick, in one plain line. */
 export const FLOOR_ASKS = {
@@ -23,11 +26,11 @@ export const FLOOR_ASKS = {
 
 export function floorDanger(n) {
   const kinds = [];
-  for (let f = 1; f <= n; f++) for (const k of NEW_ON_FLOOR[f] ?? []) if (k !== 'hollowbell') kinds.push(k);
+  for (let f = 1; f <= n; f++) for (const k of NEW_ON_FLOOR[f] ?? []) if (!GUARDIANS.includes(k)) kinds.push(k);
   return {
     floor: n,
     rooms: 9 + Math.min(n, 5),
-    budget: 8 + n * 5,
+    budget: 10 + n * 6,
     hpMul: 1 + 0.2 * (n - 1),
     dmgMul: 1 + 0.14 * (n - 1),
     draught: [0, 2, 3, 4, 6, 7, 8][Math.min(n, LAST_FLOOR)],

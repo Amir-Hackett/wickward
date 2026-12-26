@@ -2,6 +2,9 @@
 // what was snuffed, what was found and what was bought.
 import { LAST_FLOOR } from '../core/tuning.js';
 
+/** How many of the latest finds are named; the rest are counted. */
+const FOUND_SHOWN = 3;
+
 /** Seconds as m:ss. */
 const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
@@ -22,7 +25,7 @@ export function resultsStory(state) {
       `Doors opened ${log.doorsOpened} · seals melted ${log.sealsMelted} · sconces lit ${log.sconcesLit} (blown out ${log.sconcesBlown})`,
       `Flared for ${Math.round(log.flareSeconds)}s · drippings gathered ${log.drippingsEarned}`,
       `Snuffed: ${kills.length ? kills.join(', ') : 'nothing'}`,
-      `Found: ${log.gearFound.length ? log.gearFound.slice(-4).join(', ') : 'nothing'}${log.gearFound.length > 4 ? ` and ${log.gearFound.length - 4} more` : ''}`,
+      `Found: ${log.gearFound.length ? log.gearFound.slice(-FOUND_SHOWN).join(', ') : 'nothing'}${log.gearFound.length > FOUND_SHOWN ? ` and ${log.gearFound.length - FOUND_SHOWN} more` : ''}`,
       `Shrine: ${log.boonsTaken.length ? log.boonsTaken.join(', ') : 'nothing bought'}`,
     ],
   };
