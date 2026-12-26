@@ -1,0 +1,47 @@
+// Bloom on top of the light map: a warm halo round every flame and embers rising from Wick, so the
+// brightest things burn through the dark.
+import { flicker } from '../light/flicker.js';
+
+function halo(ctx, x, y, r, color) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, color);
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(x - r, y - r, r * 2, r * 2);
+}
+
+export function drawGlow(ctx, state, cam) {
+  const h = state.hero;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  const share = h.flame / h.maxFlame;
+  halo(ctx, h.x - cam.x, h.y - cam.y - 28, (26 + 30 * share) * (h.flaring ? 1.8 : 1), h.flaring ? 'rgba(255,230,160,0.55)' : 'rgba(255,170,80,0.38)');
+  for (const s of state.floor.sconces) if (s.lit) halo(ctx, s.x - cam.x, s.y - cam.y - 20, 26 * flicker(state.time, s.id), 'rgba(255,170,80,0.4)');
+  for (const s of state.sparks) halo(ctx, s.x - cam.x, s.y - cam.y, 16, 'rgba(255,220,150,0.8)');
+  const embers = h.flaring ? 14 : 6;
+  for (let i = 0; i < embers; i++) {
+    const life = (state.time * 0.9 + i / embers) % 1;
+    const ex = h.x - cam.x + Math.sin(i * 12.9 + state.time * 2) * (6 + life * 16);
+    const ey = h.y - cam.y - 30 - life * 46;
+    ctx.fillStyle = `rgba(255,${150 + i * 6},70,${(1 - life) * 0.9})`;
+    ctx.fillRect(ex, ey, 2, 2);
+  }
+  ctx.restore();
+}
+
+/** Eyes in the dark: a monster beyond the light still shows two points, so the dark is never empty. */
+export function drawEyesInDark(ctx, state, cam) {
+  const h = state.hero;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (const m of state.monsters) {
+    const d = Math.hypot(m.x - h.x, m.y - h.y);
+    if (d < state.heroRadius * 0.8 || d > 620 || m.lit) continue;
+    const x = m.x - cam.x;
+    const y = m.y - cam.y - m.half * 0.6;
+    ctx.fillStyle = m.kind === 'shade' ? 'rgba(190,233,255,0.9)' : 'rgba(255,120,80,0.75)';
+    ctx.fillRect(x - 4, y, 2.5, 2.5);
+    ctx.fillRect(x + 2, y, 2.5, 2.5);
+  }
+  ctx.restore();
+}

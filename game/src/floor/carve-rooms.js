@@ -1,0 +1,29 @@
+// Lays rooms on the floor grid as rectangles that never touch, so every room keeps a ring of wall
+// that only corridors and doors break through.
+import { FLOOR } from './tile-kinds.js';
+
+export function carveRooms(rng, w, h, count) {
+  const rooms = [];
+  for (let tries = 0; rooms.length < count && tries < 800; tries++) {
+    const rw = rng.int(6, 11);
+    const rh = rng.int(5, 9);
+    const x = rng.int(2, w - rw - 3);
+    const y = rng.int(2, h - rh - 3);
+    const overlaps = rooms.some((r) => x < r.x + r.w + 3 && x + rw + 3 > r.x && y < r.y + r.h + 3 && y + rh + 3 > r.y);
+    if (overlaps) continue;
+    rooms.push({ id: rooms.length, x, y, w: rw, h: rh, cx: x + (rw >> 1), cy: y + (rh >> 1), kind: 'hall', doors: [], openings: 0, entered: false });
+  }
+  return rooms;
+}
+
+/** Fills each room's inside with floor and records which room every inside tile belongs to. */
+export function paintRooms(tiles, w, rooms, roomAt) {
+  for (const r of rooms) {
+    for (let y = r.y; y < r.y + r.h; y++) {
+      for (let x = r.x; x < r.x + r.w; x++) {
+        tiles[y * w + x] = FLOOR;
+        roomAt[y * w + x] = r.id;
+      }
+    }
+  }
+}

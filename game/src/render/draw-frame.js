@@ -1,0 +1,75 @@
+// One frame, back to front: the seen floor, sconces, loot, monsters and Wick; then the light map with
+// its shadows; then flames, cuts, sparks and wind-ups over the dark; then the quiet panels at the edges.
+import { VIEW_W, VIEW_H, ZOOM } from '../core/tuning.js';
+import { PALETTE } from './palette.js';
+import { cameraFor } from './camera.js';
+import { drawTiles } from './draw-tiles.js';
+import { drawSconces } from './draw-sconces.js';
+import { drawLoot } from './draw-loot.js';
+import { drawMonsters } from './draw-monsters.js';
+import { drawHero } from './draw-hero.js';
+import { drawSwing } from './draw-swing.js';
+import { drawSparks } from './draw-sparks.js';
+import { drawTelegraphs } from './draw-telegraphs.js';
+import { drawFx, drawBanners } from './draw-fx.js';
+import { drawGlow, drawEyesInDark } from './glow.js';
+import { gatherLights } from '../light/light-sources.js';
+import { drawLightmap } from '../light/lightmap.js';
+import { drawHookLine } from '../ui/hook-line.js';
+import { drawFlameMeter } from '../ui/flame-meter.js';
+import { drawExploredMap } from '../ui/explored-map.js';
+import { drawFloorBadge } from '../ui/floor-badge.js';
+import { drawWornGear } from '../ui/worn-gear.js';
+import { drawPackBar } from '../ui/pack-bar.js';
+import { drawScopeStrip } from '../ui/scope-strip.js';
+import { drawAimPreview } from '../ui/aim-preview.js';
+import { drawLootLabels } from '../ui/loot-labels.js';
+import { drawPackPanel } from '../ui/pack-panel.js';
+import { drawShrineScreen } from '../ui/shrine-screen.js';
+import { drawResultsScreen } from '../ui/results-screen.js';
+import { drawPauseScreen } from '../ui/pause-screen.js';
+import { drawTitleScreen } from '../ui/title-screen.js';
+import { wornStats } from '../gear/gear-stats.js';
+
+export function drawFrame(ctx, state, view) {
+  if (!state.stats) state.stats = wornStats(state.hero);
+  ctx.fillStyle = PALETTE.void;
+  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+  const cam = cameraFor(state);
+  ctx.save();
+  ctx.scale(ZOOM, ZOOM);
+  drawTiles(ctx, state, cam);
+  drawSconces(ctx, state, cam);
+  drawLoot(ctx, state, cam);
+  drawMonsters(ctx, state, cam);
+  drawHero(ctx, state, cam);
+  ctx.restore();
+  drawLightmap(ctx, state, cam, gatherLights(state, cam));
+  ctx.save();
+  ctx.scale(ZOOM, ZOOM);
+  drawGlow(ctx, state, cam);
+  drawEyesInDark(ctx, state, cam);
+  drawTelegraphs(ctx, state, cam);
+  drawSwing(ctx, state, cam);
+  drawSparks(ctx, state, cam);
+  const playing = view.screen !== 'title';
+  if (playing && state.screen === 'play' && !state.packOpen && !view.paused) drawAimPreview(ctx, state, cam);
+  if (playing) drawLootLabels(ctx, state, cam);
+  if (playing) drawFx(ctx, state, cam);
+  ctx.restore();
+  if (!playing) {
+    drawTitleScreen(ctx, view.clock);
+    return;
+  }
+  drawBanners(ctx, state);
+  drawHookLine(ctx);
+  drawFlameMeter(ctx, state);
+  drawFloorBadge(ctx, state, drawExploredMap(ctx, state));
+  drawWornGear(ctx, state);
+  drawPackBar(ctx, state);
+  drawScopeStrip(ctx);
+  if (state.packOpen) drawPackPanel(ctx, state);
+  if (state.screen === 'shrine') drawShrineScreen(ctx, state);
+  if (state.screen === 'results') drawResultsScreen(ctx, state);
+  if (view.paused) drawPauseScreen(ctx);
+}

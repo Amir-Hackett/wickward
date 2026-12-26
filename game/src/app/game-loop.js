@@ -1,0 +1,72 @@
+// The running game: a fixed-step simulation fed by keys and pointer, drawn every frame, its events
+// handed to the sound. A ?shot= address plays a seeded run to a moment and holds there instead.
+import { STEP, VIEW_W, VIEW_H } from '../core/tuning.js';
+import { newRun } from '../run/new-run.js';
+import { stepGame, NO_INPUT } from '../run/game-step.js';
+import { drawFrame } from '../render/draw-frame.js';
+import { cameraFor } from '../render/camera.js';
+import { makeKeyboard } from '../input/keyboard.js';
+import { makeMouse } from '../input/mouse.js';
+import { playInput } from '../input/controls.js';
+import { handleScreenKeys } from './screens.js';
+import { wakeAudio } from '../sound/audio-bus.js';
+import { playEvents } from '../sound/sound-events.js';
+import { playShotScene } from '../shots/shot-scenes.js';
+import { updateMusic } from '../music/music-mood.js';
+
+export function startGame(canvas, params) {
+  const ctx = canvas.getContext('2d');
+  canvas.width = VIEW_W;
+  canvas.height = VIEW_H;
+  const seed = Number(params.get('seed')) || (Date.now() % 100000) + 1;
+  const app = { state: newRun(seed), screen: 'title', paused: false, muted: false, clock: 0 };
+  globalThis.wickward = app;
+  const shot = params.get('shot');
+  if (shot) {
+    const scene = playShotScene(shot, seed);
+    app.state = scene.state;
+    app.screen = scene.screen;
+    app.paused = false;
+    drawFrame(ctx, app.state, app);
+    document.body.dataset.shot = scene.ok ? 'ready' : 'failed';
+    document.body.dataset.shotNote = scene.note;
+    return app;
+  }
+  const kb = makeKeyboard(window);
+  const mouse = makeMouse(canvas);
+  const wake = () => wakeAudio();
+  window.addEventListener('keydown', wake);
+  canvas.addEventListener('mousedown', wake);
+  let last = performance.now();
+  let acc = 0;
+  const frame = (now) => {
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    app.clock += dt;
+    const pressed = kb.takePressed();
+    const clicks = mouse.takeClicks();
+    const held = handleScreenKeys(app, pressed, clicks);
+    const s = app.state;
+    if (app.screen === 'play' && !app.paused && !s.packOpen && s.screen === 'play') {
+      acc += dt;
+      let first = true;
+      while (acc >= STEP) {
+        const input = held ? { ...NO_INPUT } : playInput(kb, mouse, cameraFor(s), first ? pressed : [], first ? clicks : []);
+        stepGame(s, input, STEP);
+        playEvents(s.events);
+        s.events.length = 0;
+        acc -= STEP;
+        first = false;
+      }
+    } else {
+      acc = 0;
+      playEvents(s.events);
+      s.events.length = 0;
+    }
+    updateMusic(app);
+    drawFrame(ctx, app.state, app);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  return app;
+}

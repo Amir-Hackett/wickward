@@ -1,0 +1,15 @@
+// Every control, said once: on the title, on the pause screen and, short, while playing.
+export const CONTROLS = [
+  ['WASD / arrows', 'move (walk into a door to open it)'],
+  ['mouse', 'aim'],
+  ['left click / J', 'cut with the wick blade'],
+  ['right click / K', 'flick a spark (costs flame, lights sconces)'],
+  ['hold Shift / Space', 'flare: brighter, harder cuts, drains flame'],
+  ['E', 'pick up · melt a seal · light a sconce · go down'],
+  ['1–8', 'wear or use a pack slot'],
+  ['Tab / I', 'open the pack (compare gear, X drops)'],
+  ['Esc / P', 'pause'],
+  ['M', 'sound on / off'],
+];
+
+export const SHORT_HELP = 'WASD move · click cut · right-click spark · Shift flare · E take/light/melt · 1–8 use · Tab pack · Esc pause · M sound';
