@@ -115,6 +115,8 @@ export const SCENES = {
   crowd: { floor: 4, plan: { flareAt: 3, flareFloor: 30, eat: true, descend: true, spark: false, light: true }, until: (s) => s.roomId >= 0 && s.floor.rooms[s.roomId].kind !== 'start' && deepIn(s, 1) && s.hero.pack.some((i) => i.slot !== 'use') && heldOff(s, 2, 150, 380), score: crowdScore, open: true },
   // The same gear choice, two floors from the bottom, in the kilns.
   kilnpack: { floor: 5, plan: { flareAt: 3, flareFloor: 30, eat: true, descend: true, spark: false, light: true }, until: (s) => s.roomId >= 0 && s.floor.rooms[s.roomId].kind !== 'start' && deepIn(s, 1) && s.hero.pack.some((i) => i.slot !== 'use') && heldOff(s, 2, 150, 380), score: crowdScore, open: true },
+  // The results of a long descent: the careful autopilot of the cover, played until the flame goes out.
+  deepend: { floor: 1, plan: { flareAt: 2, flareFloor: 25, eat: true, descend: true, spark: true }, until: (s) => s.screen === 'results' },
   end: { floor: 1, plan: { flareAt: 1, flareFloor: 0, eat: false, descend: true, spark: true }, until: (s) => s.screen === 'results' },
 };
 
