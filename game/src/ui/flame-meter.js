@@ -1,11 +1,21 @@
 // Wick's life, shown as what it is: the flame, its number, and what that flame buys right now:
 // the reach of the light and the edge of the blade.
-import { PALETTE } from '../render/palette.js';
+import { PALETTE, SANS } from '../render/palette.js';
 import { bladeEdge } from '../flame/flame-is-life.js';
 import { flareDamageMul, FLARE } from '../flame/flare.js';
 import { RELIGHT_PER_SECOND } from '../flame/light-a-sconce.js';
 import { isGuttering } from '../flame/guttering.js';
 import { plate, label } from './ui-kit.js';
+
+/** The flame's state word, right-aligned, its type stepped down until it fits beside the count. */
+function status(ctx, text, x, y, room, color) {
+  let size = 15;
+  for (; size > 10; size--) {
+    ctx.font = `800 ${size}px ${SANS}`;
+    if (ctx.measureText(text).width <= room) break;
+  }
+  label(ctx, text, x, y, size, color, 'right', '800');
+}
 
 export function drawFlameMeter(ctx, state) {
   const h = state.hero;
@@ -20,10 +30,12 @@ export function drawFlameMeter(ctx, state) {
   ctx.ellipse(x + 24, y + 24, 5 + share * 4, 8 + share * 9, 0, 0, Math.PI * 2);
   ctx.fill();
   label(ctx, 'FLAME', x + 46, y + 26, 15, PALETTE.textDim);
-  label(ctx, `${Math.ceil(h.flame)} / ${h.maxFlame}`, x + 106, y + 27, 21, isGuttering(h) ? PALETTE.bad : PALETTE.text, 'left', '700');
-  if (h.flaring) label(ctx, `FLARING −${(FLARE.drainPerSecond * state.stats.flareDrainMul).toFixed(1)}/s`, x + 330, y + 26, 15, '#fff0b8', 'right', '800');
-  else if (h.relighting) label(ctx, `RELIGHTING +${RELIGHT_PER_SECOND}/s`, x + 330, y + 26, 15, PALETTE.good, 'right', '800');
-  else if (isGuttering(h)) label(ctx, 'GUTTERING', x + 330, y + 26, 15, PALETTE.bad, 'right', '800');
+  const count = `${Math.ceil(h.flame)} / ${h.maxFlame}`;
+  label(ctx, count, x + 106, y + 27, 21, isGuttering(h) ? PALETTE.bad : PALETTE.text, 'left', '700');
+  const room = x + 330 - (x + 106 + ctx.measureText(count).width) - 10;
+  if (h.flaring) status(ctx, `FLARING −${(FLARE.drainPerSecond * state.stats.flareDrainMul).toFixed(1)}/s`, x + 330, y + 26, room, '#fff0b8');
+  else if (h.relighting) status(ctx, `RELIGHT +${RELIGHT_PER_SECOND}/s`, x + 330, y + 26, room, PALETTE.good);
+  else if (isGuttering(h)) status(ctx, 'GUTTERING', x + 330, y + 26, room, PALETTE.bad);
   const bx = x + 46;
   const bw = 284;
   ctx.fillStyle = 'rgba(0,0,0,0.6)';

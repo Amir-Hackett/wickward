@@ -14,6 +14,8 @@ export const ROOM_KINDS = {
   venthall: { label: 'Breathing Hall', sconces: 2, monsters: 0.7, loot: 2, lootHint: 'gear', traps: { vent: 4 } },
   reliquary: { label: 'Reliquary', sconces: 3, monsters: 0.5, loot: 2, lootHint: 'gear', traps: { drip: 6 } },
   forge: { label: 'Wick Forge', sconces: 2, monsters: 0.6, loot: 0, lootHint: null, forge: true },
+  flue: { label: 'Soot Flue', sconces: 2, monsters: 0.9, loot: 2, lootHint: 'use', traps: { soot: 5 } },
+  emberwalk: { label: 'Ember Walk', sconces: 3, monsters: 0.8, loot: 2, lootHint: 'gear', traps: { ember: 3, vent: 2 } },
   belfry: { label: 'The Belfry', sconces: 4, monsters: 0, loot: 0, lootHint: null, allLit: true },
 };
 
