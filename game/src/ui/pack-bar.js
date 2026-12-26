@@ -44,6 +44,7 @@ export function packCaption(item) {
   if (item.slot === 'chimney') return `${Math.round(Math.min(0.9, s.draughtGuard) * 100)}% dr`;
   if (s.guard) return `${Math.round(s.guard * 100)}% grd`;
   if (s.sparkDmg) return `+${s.sparkDmg} spk`;
-  if (s.flareDrainMul < 1) return `flare ×${s.flareDrainMul}`;
-  return `knock ×${s.knockMul}`;
+  // Multipliers fold as products (0.75 × 0.6), so they are shown rounded, as short as a slot allows.
+  if (s.flareDrainMul < 1) return `−${Math.round((1 - s.flareDrainMul) * 100)}% flr`;
+  return `${s.knockMul.toFixed(1)}× knk`;
 }

@@ -1,11 +1,11 @@
 // The Moth Queen guards the Chandler's Cellar stairs. She beats her great wings in a ring of choking
-// dust around herself, and every beat calls three of her brood.
+// dust around herself, and every beat calls two of her brood.
 import { dist } from '../core/geometry.js';
 import { beginWindup } from './telegraph.js';
 import { chaseHero } from './steer.js';
 import { callBrood } from './call-brood.js';
 
-export const QUEEN = { from: 110, r: 96, windup: 0.9, cool: 1.6, brood: 3, broodCap: 10 };
+export const QUEEN = { from: 110, r: 96, windup: 0.9, cool: 1.6, brood: 2, broodCap: 8 };
 
 export function mothQueenTurn(state, m, dt) {
   const h = state.hero;

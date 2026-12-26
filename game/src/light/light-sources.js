@@ -9,6 +9,7 @@ import { TILE, VIEW_W, VIEW_H, ZOOM } from '../core/tuning.js';
 export const MONSTER_LIGHT = 64;
 export const BOSS_LIGHT = 150;
 export const LOOT_LIGHT = 52;
+export const FORGE_LIGHT = 130;
 
 function rgba(hex, a) {
   const n = parseInt(hex.slice(1), 16);
@@ -58,6 +59,10 @@ export function gatherLights(state, cam) {
   for (const l of state.loot) {
     if (!onView(l.x, l.y, LOOT_LIGHT) || !f.seen[Math.floor(l.y / TILE) * f.w + Math.floor(l.x / TILE)]) continue;
     lights.push({ x: l.x, y: l.y, radius: LOOT_LIGHT, points: castVisibility(f, l.x, l.y, LOOT_LIGHT, 24), core: 'rgba(255,236,170,0.7)', mid: 'rgba(255,190,90,0.3)' });
+  }
+  for (const g of f.forges) {
+    if (g.used || !onView(g.x, g.y, FORGE_LIGHT)) continue;
+    lights.push({ x: g.x, y: g.y - 10, radius: FORGE_LIGHT * flicker(state.time, 7), points: castVisibility(f, g.x, g.y - 6, FORGE_LIGHT, 48), core: 'rgba(255,200,110,0.9)', mid: 'rgba(255,110,40,0.5)' });
   }
   if (f.altarLit) {
     lights.push({ x: f.stairs.x, y: f.stairs.y - 20, radius: 520, points: castVisibility(f, f.stairs.x, f.stairs.y, 520, 240), core: 'rgba(255,250,230,1)', mid: 'rgba(255,190,100,0.8)' });

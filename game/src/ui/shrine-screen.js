@@ -1,6 +1,8 @@
-// The stair shrine over the floor just left: three offers, each with its price, and the way down.
+// The stair shrine over the floor just left: three offers, each with its price, the warm stair down,
+// and the cold shaft beside it with its own price.
 import { PALETTE, SERIF } from '../render/palette.js';
 import { canTake } from '../shrine/stair-shrine.js';
+import { COLD_SHAFT, shaftDrippings } from '../shrine/cold-shaft.js';
 import { plate, label } from './ui-kit.js';
 
 export function shrineCardBox(i) {
@@ -22,5 +24,13 @@ export function drawShrineScreen(ctx, state) {
     const price = boon.price > 0 ? `costs ${boon.price} drippings` : boon.price < 0 ? `pays ${-boon.price} drippings` : 'free';
     label(ctx, price, b.x + 16, b.y + 140, 16, ok ? PALETTE.gold : PALETTE.bad, 'left', '800');
   });
-  label(ctx, 'Press 1, 2 or 3 to take an offer · Enter to go down with nothing', 640, 520, 18, PALETTE.textDim, 'center');
+  const b = SHAFT_BOX;
+  plate(ctx, b.x, b.y, b.w, b.h, 0.88);
+  label(ctx, 'C', b.x + 16, b.y + 30, 22, '#9fdcff', 'left', '800');
+  label(ctx, 'Or drop down the Cold Shaft', b.x + 40, b.y + 30, 19, '#cfeaff', 'left', 'italic 700', SERIF);
+  label(ctx, `No offer; scrape ${shaftDrippings(state.floor.number)} drippings off its walls. Below: every sconce cold, +${COLD_SHAFT.budget} monster points.`, b.x + 16, b.y + 62, 15, PALETTE.text, 'left', '600');
+  label(ctx, 'Press 1, 2 or 3 to take an offer · C for the Cold Shaft · Enter to go down with nothing', 640, 640, 18, PALETTE.textDim, 'center');
 }
+
+/** The cold shaft's card, under the three offers. */
+export const SHAFT_BOX = { x: 230, y: 492, w: 820, h: 84 };

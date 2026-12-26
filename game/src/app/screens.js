@@ -6,7 +6,8 @@ import { usePackSlot } from '../gear/equip.js';
 import { takeFromPack } from '../gear/pack.js';
 import { PACK_SIZE } from '../core/tuning.js';
 import { digitPressed } from '../input/controls.js';
-import { shrineCardBox } from '../ui/shrine-screen.js';
+import { shrineCardBox, SHAFT_BOX } from '../ui/shrine-screen.js';
+import { takeColdShaft } from '../shrine/cold-shaft.js';
 import { toggleMute } from '../sound/audio-bus.js';
 
 const inBox = (c, b) => c.x >= b.x && c.x <= b.x + b.w && c.y >= b.y && c.y <= b.y + b.h;
@@ -21,8 +22,10 @@ export function handleScreenKeys(app, pressed, clicks) {
   if (s.screen === 'shrine') {
     const d = digitPressed(pressed);
     const card = [0, 1, 2].find((i) => clicks.some((c) => inBox(c, shrineCardBox(i))));
+    const shaft = pressed.includes('KeyC') || clicks.some((c) => inBox(c, SHAFT_BOX));
     if (d >= 0 && d < 3) leaveShrine(s, d);
     else if (card !== undefined) leaveShrine(s, card);
+    else if (shaft) takeColdShaft(s);
     else if (pressed.includes('Enter')) leaveShrine(s, -1);
     return true;
   }

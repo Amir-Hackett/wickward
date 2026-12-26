@@ -12,6 +12,8 @@ import { usePackSlot } from '../gear/equip.js';
 import { startSwing, advanceSwing } from '../combat/blade-swing.js';
 import { fireSpark, advanceSparks } from '../combat/spark-shot.js';
 import { monsterTurn } from '../monsters/monster-turn.js';
+import { trapTurn } from '../traps/trap-turn.js';
+import { forgePrompt } from '../rooms/forge-prompt.js';
 import { keepApart } from '../monsters/steer.js';
 import { refreshHuntField } from '../monsters/hunt-field.js';
 import { noteRoomEntry } from '../rooms/room-entry.js';
@@ -63,6 +65,8 @@ export function stepGame(state, input, dt) {
   castVisibility(state.floor, h.x, h.y, state.heroRadius, 120, state.floor.seen);
   refreshHuntField(state);
   if (!state.over) for (const m of state.monsters) if (!m.dead) monsterTurn(state, m, dt);
+  if (!state.over) trapTurn(state, dt);
+  forgePrompt(state);
   state.monsters = state.monsters.filter((m) => !m.dead);
   keepApart(state);
   gatherDrippings(state);

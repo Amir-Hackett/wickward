@@ -11,10 +11,12 @@ import { checkReach } from './reach-check.js';
 import { assignRoomKinds } from '../rooms/assign-room-kinds.js';
 import { furnishRooms } from '../rooms/furnish-room.js';
 
-export function buildFloor(runSeed, number, extraBudget = 0) {
+export function buildFloor(runSeed, number, extraBudget = 0, cold = false) {
   const rng = makeRng(mixSeed(runSeed, number * 7919));
   const danger = floorDanger(number);
   danger.budget += extraBudget;
+  // Reached by the cold shaft: no sconce on the floor is burning yet.
+  if (cold) danger.litShare = 0;
   for (let attempt = 0; attempt < 40; attempt++) {
     const floor = layOut(rng, number, danger);
     if (floor !== null && checkReach(floor).ok) return floor;
@@ -33,7 +35,7 @@ function layOut(rng, number, danger) {
   joinRooms(rng, rooms, tiles, w);
   const floor = {
     number, w, h, tiles, roomAt, rooms, danger, theme: themeOf(number),
-    seen: new Uint8Array(w * h), sconces: [], props: [], lootSpawns: [], spawns: [], doorsVersion: 0,
+    seen: new Uint8Array(w * h), sconces: [], props: [], lootSpawns: [], spawns: [], traps: [], forges: [], doorsVersion: 0,
   };
   placeDoors(floor);
   assignRoomKinds(rng, floor);

@@ -11,7 +11,7 @@ export function newRun(seed) {
   const state = {
     seed, rng: makeRng(mixSeed(seed, 99)), time: 0, screen: 'play', floor: null, hero: newHero(),
     monsters: [], loot: [], sparks: [], fx: [], events: [], log: newRunLog(), over: null, shrine: null,
-    extraBudget: 0, nextId: 1, prompt: null, shake: 0, stats: null, heroRadius: 200, roomId: -1,
+    extraBudget: 0, coldBelow: false, nextId: 1, prompt: null, shake: 0, stats: null, heroRadius: 200, roomId: -1,
     huntField: null, huntKey: '', bossDown: false, packOpen: false, packPick: 0,
   };
   enterFloor(state, 1);
@@ -19,8 +19,9 @@ export function newRun(seed) {
 }
 
 export function enterFloor(state, number) {
-  const floor = buildFloor(state.seed, number, state.extraBudget);
+  const floor = buildFloor(state.seed, number, state.extraBudget, state.coldBelow);
   state.extraBudget = 0;
+  state.coldBelow = false;
   state.floor = floor;
   state.hero.x = floor.start.x;
   state.hero.y = floor.start.y;

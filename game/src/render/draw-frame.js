@@ -4,6 +4,8 @@ import { ZOOM } from '../core/tuning.js';
 import { cameraFor } from './camera.js';
 import { drawTiles } from './draw-tiles.js';
 import { drawBedrock } from './draw-bedrock.js';
+import { drawTrapBeds, drawTrapMarks } from './draw-traps.js';
+import { drawForges } from './draw-forges.js';
 import { drawSconces } from './draw-sconces.js';
 import { drawLoot } from './draw-loot.js';
 import { drawProps } from './draw-props.js';
@@ -39,6 +41,8 @@ export function drawFrame(ctx, state, view) {
   ctx.save();
   ctx.scale(ZOOM, ZOOM);
   drawTiles(ctx, state, cam);
+  drawTrapBeds(ctx, state, cam);
+  drawForges(ctx, state, cam);
   drawSconces(ctx, state, cam);
   drawProps(ctx, state, cam);
   drawLoot(ctx, state, cam);
@@ -52,6 +56,7 @@ export function drawFrame(ctx, state, view) {
   drawGlow(ctx, state, cam);
   drawLootGlow(ctx, state, cam);
   drawEyesInDark(ctx, state, cam);
+  drawTrapMarks(ctx, state, cam);
   drawTelegraphs(ctx, state, cam);
   drawSwing(ctx, state, cam);
   drawSparks(ctx, state, cam);

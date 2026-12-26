@@ -11,6 +11,9 @@ export const ROOM_KINDS = {
   cistern: { label: 'Drip Cistern', sconces: 1, monsters: 1, loot: 1, lootHint: null, puddles: 0.22 },
   gallery: { label: 'Dark Gallery', sconces: 0, monsters: 1.3, loot: 2, lootHint: 'gear', prefer: 'shade' },
   vault: { label: 'Sealed Vault', sconces: 1, monsters: 0.4, loot: 3, lootHint: 'gear', sealed: true },
+  venthall: { label: 'Breathing Hall', sconces: 2, monsters: 0.7, loot: 2, lootHint: 'gear', traps: { vent: 4 } },
+  reliquary: { label: 'Reliquary', sconces: 3, monsters: 0.5, loot: 2, lootHint: 'gear', traps: { drip: 6 } },
+  forge: { label: 'Wick Forge', sconces: 2, monsters: 0.6, loot: 0, lootHint: null, forge: true },
   belfry: { label: 'The Belfry', sconces: 4, monsters: 0, loot: 0, lootHint: null, allLit: true },
 };
 

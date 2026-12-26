@@ -6,9 +6,10 @@ import { ROOM_KINDS } from './room-kinds.js';
 import { MONSTER_KINDS, FLOOR_BOSS } from '../monsters/bestiary.js';
 import { rollLoot } from '../gear/loot-table.js';
 import { placeProps } from './room-props.js';
+import { placeTraps } from '../traps/place-traps.js';
 
 /** Monster points of escort around each floor's guardian, plus one per floor. */
-const ESCORT_POINTS = 4;
+const ESCORT_POINTS = 2;
 
 function freeSpot(rng, floor, r, taken) {
   for (let i = 0; i < 40; i++) {
@@ -65,6 +66,14 @@ export function furnishRooms(rng, floor) {
     for (let i = 0; i < kind.loot; i++) {
       const spot = freeSpot(rng, floor, r, taken);
       if (spot !== null) floor.lootSpawns.push({ ...spot, item: rollLoot(rng, floor.number, kind.lootHint) });
+    }
+    if (kind.traps) placeTraps(rng, floor, r, kind.traps, freeSpot, taken);
+    if (kind.forge) {
+      const key = r.cy * floor.w + r.cx;
+      if (!taken.has(key) && floor.tiles[key] === FLOOR) {
+        taken.add(key);
+        floor.forges.push({ roomId: r.id, x: (r.cx + 0.5) * TILE, y: (r.cy + 0.5) * TILE, used: false });
+      }
     }
     if (kind.monsters > 0) spawnBudget(rng, floor, r, kind, Math.round((floor.danger.budget * kind.monsters) / weight), taken);
   }

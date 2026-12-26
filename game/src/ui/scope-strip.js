@@ -6,11 +6,12 @@ import { MONSTER_KIND_COUNT } from '../monsters/bestiary.js';
 import { FORGEABLE_COUNT } from '../gear/forge-gear.js';
 import { CONSUMABLES } from '../gear/consumables.js';
 import { SHRINE_BOONS } from '../shrine/shrine-boons.js';
+import { TRAP_KIND_COUNT } from '../traps/trap-kinds.js';
 import { PALETTE, SANS } from '../render/palette.js';
 
 export const SCOPE_LINE =
   `${LAST_FLOOR} floors  ·  ${ROOM_KIND_COUNT} room kinds  ·  ${MONSTER_KIND_COUNT} monsters  ·  ${FORGEABLE_COUNT} forgeable pieces of gear  ·  ` +
-  `${Object.keys(CONSUMABLES).length} consumables  ·  ${SHRINE_BOONS.length} shrine boons  ·  every floor seeded`;
+  `${TRAP_KIND_COUNT} traps  ·  ${Object.keys(CONSUMABLES).length} consumables  ·  ${SHRINE_BOONS.length} shrine boons  ·  every floor seeded`;
 
 export function drawScopeStrip(ctx) {
   ctx.fillStyle = 'rgba(10,5,12,0.75)';

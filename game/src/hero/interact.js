@@ -1,5 +1,5 @@
-// The E key: pick up what lies close, melt a seal, light a sconce, take the stair down, or light the
-// Last Wick once the Hollow Bell is cracked, whichever is nearest to hand.
+// The E key: pick up what lies close, melt a seal, light a sconce, pour at a forge, take the stair
+// down, or light the Last Wick once the Hollow Bell is cracked, whichever is nearest to hand.
 import { TILE } from '../core/tuning.js';
 import { dist } from '../core/geometry.js';
 import { addToPack } from '../gear/pack.js';
@@ -7,6 +7,7 @@ import { meltSeal } from '../doors/wax-seal.js';
 import { lightSconce } from '../flame/light-a-sconce.js';
 import { openShrine } from '../shrine/stair-shrine.js';
 import { lightTheLastWick } from '../run/run-end.js';
+import { pourAtForge } from '../rooms/wick-forge.js';
 import { addFx } from '../render/fx-queue.js';
 
 /** How close, in px, a thing must be for E to reach it. */
@@ -32,6 +33,7 @@ export function interact(state) {
   if (loot && dist(loot.x, loot.y, h.x, h.y) < REACH) return pickUp(state, loot);
   for (const d of f.doors) if (d.sealed && dist((d.tx + 0.5) * TILE, (d.ty + 0.5) * TILE, h.x, h.y) < REACH + 6) return meltSeal(state, d);
   for (const s of f.sconces) if (!s.lit && dist(s.x, s.y, h.x, h.y) < REACH + 10) return lightSconce(state, s);
+  for (const g of f.forges) if (dist(g.x, g.y, h.x, h.y) < REACH + 6) return pourAtForge(state, g);
   if (dist(f.stairs.x, f.stairs.y, h.x, h.y) < REACH) {
     if (f.danger.boss) return lightTheLastWick(state);
     return openShrine(state);

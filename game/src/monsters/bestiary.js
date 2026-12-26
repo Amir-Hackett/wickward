@@ -13,7 +13,7 @@ export const MONSTER_KINDS = {
   cinderimp: { name: 'Cinder Imp', hp: 16, speed: 100, half: 9, dmg: 10, cost: 3, drips: 3, recover: 0.6, glow: '#ff6a2a', note: 'lobs an ember where Wick stands' },
   snuffer: { name: 'Snuffer Bell', hp: 60, speed: 44, half: 15, dmg: 18, cost: 5, drips: 6, recover: 1, heavy: true, glow: '#ffc24a', note: 'a long slam that snuffs' },
   smokewraith: { name: 'Smoke Wraith', hp: 26, speed: 95, half: 11, dmg: 13, cost: 4, drips: 4, recover: 0.7, glow: '#e0e8ff', note: 'dashes straight through Wick' },
-  mothqueen: { name: 'The Moth Queen', hp: 90, speed: 70, half: 20, dmg: 8, cost: 0, drips: 14, recover: 0.7, boss: true, glow: '#ffe3a0', note: 'beats a ring of dust, calls her brood' },
+  mothqueen: { name: 'The Moth Queen', hp: 70, speed: 70, half: 20, dmg: 8, cost: 0, drips: 14, recover: 0.7, boss: true, glow: '#ffe3a0', note: 'beats a ring of dust, calls her brood' },
   cisternmaw: { name: 'The Cistern Maw', hp: 100, speed: 45, half: 22, dmg: 9, cost: 0, drips: 18, recover: 0.8, heavy: true, boss: true, glow: '#9affd8', note: 'spews a long jet of tallow' },
   curator: { name: 'The Gallery Curator', hp: 150, speed: 80, half: 20, dmg: 14, cost: 0, drips: 22, recover: 0.7, boss: true, glow: '#c9a0ff', note: 'steps through shadow to your side' },
   galewarden: { name: 'The Gale Warden', hp: 170, speed: 60, half: 22, dmg: 15, cost: 0, drips: 26, recover: 0.9, boss: true, glow: '#a6e4ff', note: 'a gale that blows out the room' },

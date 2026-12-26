@@ -1,12 +1,12 @@
 // Decides what each room of a floor is: the start, the way down at the far end, sealed vaults in the
-// rooms with a single door, and the rest drawn from the kinds this depth allows: cisterns from floor
-// 2, dark galleries from floor 3.
+// rooms with a single door, and the rest drawn from the kinds this depth allows: forges and
+// reliquaries from the start, cisterns and breathing halls from floor 2, dark galleries from floor 3.
 import { STAIRS, ALTAR } from '../floor/tile-kinds.js';
 import { TILE } from '../core/tuning.js';
 
 function poolFor(number) {
-  const pool = ['hall', 'hall', 'nest', 'chapel', 'larder'];
-  if (number >= 2) pool.push('cistern', 'cistern');
+  const pool = ['hall', 'hall', 'nest', 'chapel', 'larder', 'forge', 'reliquary'];
+  if (number >= 2) pool.push('cistern', 'cistern', 'venthall');
   if (number >= 3) pool.push('gallery', 'gallery');
   return pool;
 }
