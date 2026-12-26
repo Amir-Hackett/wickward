@@ -7,8 +7,8 @@ import { plate } from './ui-kit.js';
 
 export const MAP_CELL = 3;
 /** The map shows a window of the floor this many tiles across and down, kept around Wick. */
-const WIN_W = 84;
-const WIN_H = 56;
+const WIN_W = 66;
+const WIN_H = 44;
 
 export function mapColourAt(f, tx, ty) {
   const i = ty * f.w + tx;

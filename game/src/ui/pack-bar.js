@@ -5,18 +5,19 @@ import { drawItemIcon } from '../render/item-icons.js';
 import { label } from './ui-kit.js';
 import { foldParts } from '../gear/gear-stats.js';
 
-export const PACK_SLOT = 54;
+export const PACK_SLOT = 42;
 
+/** The slots sit at the right end of the low band, beside what is worn. */
 export function packSlotBox(i) {
-  const total = PACK_SIZE * (PACK_SLOT + 6) - 6;
-  return { x: 640 - total / 2 + i * (PACK_SLOT + 6) + 80, y: 720 - 28 - PACK_SLOT - 4, w: PACK_SLOT, h: PACK_SLOT };
+  const total = PACK_SIZE * (PACK_SLOT + 4) - 4;
+  return { x: 1264 - 6 - total + i * (PACK_SLOT + 4), y: 645, w: PACK_SLOT, h: PACK_SLOT };
 }
 
 export function drawPackBar(ctx, state) {
   const h = state.hero;
   const first = packSlotBox(0);
-  label(ctx, 'PACK', first.x - 10, first.y + 20, 13, PALETTE.textDim, 'right', '800');
-  label(ctx, `${h.pack.length}/${PACK_SIZE}`, first.x - 10, first.y + 40, 15, PALETTE.text, 'right', '700');
+  label(ctx, 'PACK', first.x - 10, first.y + 17, 12, PALETTE.textDim, 'right', '800');
+  label(ctx, `${h.pack.length}/${PACK_SIZE}`, first.x - 10, first.y + 35, 14, PALETTE.text, 'right', '700');
   for (let i = 0; i < PACK_SIZE; i++) {
     const b = packSlotBox(i);
     const picked = state.packOpen && state.packPick === i;
@@ -27,11 +28,11 @@ export function drawPackBar(ctx, state) {
     ctx.roundRect(b.x, b.y, b.w, b.h, 7);
     ctx.fill();
     ctx.stroke();
-    label(ctx, String(i + 1), b.x + 6, b.y + 15, 13, PALETTE.textDim, 'left', '700');
+    label(ctx, String(i + 1), b.x + 4, b.y + 12, 10, PALETTE.textDim, 'left', '700');
     const item = h.pack[i];
     if (!item) continue;
-    drawItemIcon(ctx, item, b.x + b.w / 2, b.y + b.h / 2 - 1, 28);
-    label(ctx, packCaption(item), b.x + b.w / 2, b.y + b.h - 5, 12, PALETTE.gold, 'center', '800');
+    drawItemIcon(ctx, item, b.x + b.w / 2, b.y + b.h / 2 - 3, 22);
+    label(ctx, packCaption(item), b.x + b.w / 2, b.y + b.h - 4, 10, PALETTE.gold, 'center', '800');
   }
 }
 

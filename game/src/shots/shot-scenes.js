@@ -11,6 +11,7 @@ import { VIEW_W, ZOOM } from '../core/tuning.js';
 import { compareGear } from '../gear/gear-compare.js';
 import { flareAccount } from '../flame/flare-ledger.js';
 import { forecastBlows } from '../combat/blow-forecast.js';
+import { MONSTER_KINDS } from '../monsters/bestiary.js';
 
 const near = (s, r) => s.monsters.filter((m) => !m.dead && dist(m.x, m.y, s.hero.x, s.hero.y) < r).length;
 /** Wick stands inside a room, at least `margin` tiles from its walls, so the room fills the frame. */
@@ -95,6 +96,30 @@ const tradeScore = (s) => {
   const kinds = new Set(s.monsters.filter((m) => !m.dead && dist(m.x, m.y, s.hero.x, s.hero.y) < 280).map((m) => m.kind)).size;
   return Math.min(a.felledCount, 5) * 4 + Math.min(standingApart(s), 6) * 2 + Math.min(shades, 2) * 3 + Math.min(kinds, 4) * 2 + Math.min(30, a.lightFrom - a.lightTo) / 5 + (a.live ? 0 : 3) + (fillsRight(s) ? 4 : 0) + (forecastBlows(s).some((o) => o.usable && o.fells > 0) ? 5 : 0);
 };
+/** A point in world units sits in the open middle of the screen, clear of the panels at the edges. */
+const inOpenView = (s, x, y) => {
+  const cam = cameraFor(s);
+  const sx = (x - cam.x) * ZOOM;
+  const sy = (y - cam.y) * ZOOM;
+  return sx > 40 && sx < 1240 && sy > 150 && sy < 620;
+};
+/** Pieces of gear lying in the open middle of the screen, where their names can show. */
+const lootInView = (s) => s.loot.filter((l) => l.item.slot !== 'drip' && inOpenView(s, l.x, l.y)).length;
+/** Closed doors seen and in the open view, each of which will say what is behind it. */
+const doorsInView = (s) => s.floor.doors.filter((d) => !d.open && s.floor.seen[d.ty * s.floor.w + d.tx] && inOpenView(s, (d.tx + 0.5) * 32, d.ty * 32)).length;
+/** A guardian, awake, in the open view. */
+const guardianInView = (s) => s.monsters.some((m) => !m.dead && m.awake && MONSTER_KINDS[m.kind].boss && inOpenView(s, m.x, m.y));
+/** The cover at its fullest: the trade's account over a crowd held apart round Wick, gear lying
+ *  named on the lit floor, a guardian standing over it all and a door that says what is behind it. */
+const feastShowing = (s) => {
+  const a = flareAccount(s);
+  return !!a && a.felledCount >= 2 && deepIn(s, 1) && ringed(s, 3) && lootInView(s) >= 1;
+};
+const feastScore = (s) => {
+  const a = flareAccount(s);
+  const kinds = new Set(s.monsters.filter((m) => !m.dead && inOpenView(s, m.x, m.y)).map((m) => m.kind)).size;
+  return Math.min(around(s), 7) * 2 + Math.min(standingApart(s), 7) + Math.min(lootInView(s), 3) * 4 + (guardianInView(s) ? 8 : 0) + Math.min(doorsInView(s), 2) * 3 + Math.min(kinds, 5) * 2 + (a.live ? 0 : 4) + (fillsRight(s) ? 2 : 0);
+};
 const hitShowing =(s) => s.fx.some((f) => f.type === 'number' && f.t < 0.25) && s.fx.some((f) => f.type === 'hit');
 
 export const SCENES = {
@@ -109,6 +134,8 @@ export const SCENES = {
   late: { floor: 4, toFloor: 5, plan: { flareAt: 2, flareFloor: 30, eat: true, descend: true, spark: true }, until: (s) => deepIn(s, 1) && kitted(s) && ringed(s, 5) && hitShowing(s), score: lateCoverScore },
   // The cover: the trade caught in one frame, on a late floor with the kit full.
   trade: { floor: 2, toFloor: 5, plan: { flareAt: 2, flareFloor: 25, eat: true, descend: true, spark: true }, until: (s) => deepIn(s, 1) && ringed(s, 3) && tradeShowing(s), score: tradeScore },
+  // The cover at its fullest: the trade over a crowd, loot left lying, a guardian and a door's promise.
+  feast: { floor: 3, toFloor: 4, plan: { flareAt: 3, flareFloor: 30, eat: true, descend: true, spark: true, light: true, keepLootOn: [3, 4] }, until: feastShowing, score: feastScore },
   // The register, opened (R) over a lit late room, a long way into a run, with the kit full.
   register: { floor: 4, toFloor: 5, plan: { flareAt: 3, flareFloor: 30, eat: true, descend: true, spark: true, light: true }, until: (s) => deepIn(s, 1) && kitted(s) && roomAlight(s), score: (s) => s.floor.number * 10 + Math.min(around(s), 4) * 2 + s.log.roomsEntered * 0.2, register: true },
   gallery: { floor: 3, plan: { flareAt: 2, flareFloor: 25, eat: true, descend: true, spark: true }, until: (s) => deepIn(s, 1) && s.hero.flaring && near(s, 210) >= 4 && hitShowing(s) },

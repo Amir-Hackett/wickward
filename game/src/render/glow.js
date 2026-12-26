@@ -2,6 +2,9 @@
 // brightest things burn through the dark.
 import { flicker } from '../light/flicker.js';
 import { MONSTER_KINDS } from '../monsters/bestiary.js';
+import { flameRadius } from '../flame/flame-is-life.js';
+import { FLARE } from '../flame/flare.js';
+import { SCONCE_RADIUS } from '../flame/light-a-sconce.js';
 
 function halo(ctx, x, y, r, color) {
   const g = ctx.createRadialGradient(x, y, 0, x, y, r);
@@ -11,8 +14,36 @@ function halo(ctx, x, y, r, color) {
   ctx.fillRect(x - r, y - r, r * 2, r * 2);
 }
 
+/** How warm the floor reads under a flame: an amber wash over the pool, strongest at its heart, so
+ *  the light of a flame stands off the cool stone of every floor instead of only brightening it. */
+export const WARM_WASH = 0.9;
+
+function warmWash(ctx, state, cam) {
+  const h = state.hero;
+  const r = flameRadius(h, state.stats, FLARE.radiusMul) * 1.25;
+  const sc = state.floor.theme.sconce;
+  const pools = [{ x: h.x, y: h.y, r, c: '255,170,90' }];
+  for (const s of state.floor.sconces) if (s.lit) pools.push({ x: s.x, y: s.y, r: SCONCE_RADIUS * 0.6, c: sc });
+  ctx.save();
+  // First the cool of the stone is drawn out under the flame, then amber is laid in.
+  const pool = (p, a) => {
+    const g = ctx.createRadialGradient(p.x - cam.x, p.y - cam.y, 0, p.x - cam.x, p.y - cam.y, p.r);
+    g.addColorStop(0, `rgba(${p.c},${a})`);
+    g.addColorStop(0.6, `rgba(${p.c},${a * 0.75})`);
+    g.addColorStop(1, `rgba(${p.c},0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(p.x - cam.x - p.r, p.y - cam.y - p.r, p.r * 2, p.r * 2);
+  };
+  ctx.globalCompositeOperation = 'multiply';
+  for (const p of pools) pool(p, WARM_WASH * 0.4);
+  ctx.globalCompositeOperation = 'lighter';
+  for (const p of pools) pool({ ...p, c: p.c === sc ? sc : '255,130,30' }, WARM_WASH * 0.32);
+  ctx.restore();
+}
+
 export function drawGlow(ctx, state, cam) {
   const h = state.hero;
+  if (state.stats) warmWash(ctx, state, cam);
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   const share = h.flame / h.maxFlame;
