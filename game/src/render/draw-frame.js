@@ -26,6 +26,10 @@ import { drawWornGear } from '../ui/worn-gear.js';
 import { drawPackBar } from '../ui/pack-bar.js';
 import { drawScopeStrip } from '../ui/scope-strip.js';
 import { drawAimPreview } from '../ui/aim-preview.js';
+import { drawTradeCaption, drawLightRings } from '../ui/trade-caption.js';
+import { drawForecastPanel } from '../ui/forecast-panel.js';
+import { drawDoorLabels } from '../ui/door-labels.js';
+import { drawRegisterScreen } from '../ui/register-screen.js';
 import { drawLootLabels } from '../ui/loot-labels.js';
 import { drawPackPanel } from '../ui/pack-panel.js';
 import { drawShrineScreen } from '../ui/shrine-screen.js';
@@ -62,6 +66,8 @@ export function drawFrame(ctx, state, view) {
   drawSparks(ctx, state, cam);
   const playing = view.screen !== 'title';
   if (playing && state.screen === 'play' && !state.packOpen && !view.paused) drawAimPreview(ctx, state, cam);
+  if (playing) drawLightRings(ctx, state, cam);
+  if (playing && state.screen === 'play') drawDoorLabels(ctx, state, cam);
   if (playing) drawLootLabels(ctx, state, cam);
   if (playing) drawFx(ctx, state, cam);
   ctx.restore();
@@ -81,7 +87,12 @@ export function drawFrame(ctx, state, view) {
   drawWornGear(ctx, state);
   drawPackBar(ctx, state);
   drawScopeStrip(ctx);
+  if (!state.packOpen && !state.registerOpen && state.screen === 'play') {
+    drawForecastPanel(ctx, state);
+    drawTradeCaption(ctx, state);
+  }
   if (state.packOpen) drawPackPanel(ctx, state);
+  if (state.registerOpen && state.screen === 'play') drawRegisterScreen(ctx, state);
   if (state.screen === 'shrine') drawShrineScreen(ctx, state);
   if (view.paused) drawPauseScreen(ctx);
 }

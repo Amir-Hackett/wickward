@@ -5,6 +5,8 @@ import { angleTo, dist } from '../core/geometry.js';
 import { wornStats } from '../gear/gear-stats.js';
 import { flameRadius } from '../flame/flame-is-life.js';
 import { FLARE, updateFlare } from '../flame/flare.js';
+import { keepFlareLedger } from '../flame/flare-ledger.js';
+import { noteRegister } from './register.js';
 import { relightNearSconces } from '../flame/relight-at-sconce.js';
 import { moveHero } from '../hero/hero-move.js';
 import { interact } from '../hero/interact.js';
@@ -68,6 +70,8 @@ export function stepGame(state, input, dt) {
   if (!state.over) trapTurn(state, dt);
   forgePrompt(state);
   state.monsters = state.monsters.filter((m) => !m.dead);
+  keepFlareLedger(state, dt);
+  noteRegister(state);
   keepApart(state);
   gatherDrippings(state);
   ageFx(state, dt);

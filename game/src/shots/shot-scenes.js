@@ -9,6 +9,8 @@ import { autopilotInput } from './autopilot.js';
 import { cameraFor } from '../render/camera.js';
 import { VIEW_W, ZOOM } from '../core/tuning.js';
 import { compareGear } from '../gear/gear-compare.js';
+import { flareAccount } from '../flame/flare-ledger.js';
+import { forecastBlows } from '../combat/blow-forecast.js';
 
 const near = (s, r) => s.monsters.filter((m) => !m.dead && dist(m.x, m.y, s.hero.x, s.hero.y) < r).length;
 /** Wick stands inside a room, at least `margin` tiles from its walls, so the room fills the frame. */
@@ -81,6 +83,18 @@ const heldOff = (s, n, inner, outer) => {
   const d = (m) => dist(m.x, m.y, s.hero.x, s.hero.y);
   return !live.some((m) => d(m) < inner) && live.filter((m) => d(m) < outer).length >= n;
 };
+/** The trade in one frame: a flare that has felled at least two, a flame visibly shorter for it, a
+ *  light reach visibly smaller, and the monsters still pressing in at the rim. */
+const tradeShowing = (s) => {
+  const a = flareAccount(s);
+  return !!a && !a.live && a.age < 2.5 && a.felledCount >= 2 && a.lightFrom - a.lightTo >= 16 && s.hero.flame / s.hero.maxFlame < 0.75;
+};
+const tradeScore = (s) => {
+  const a = flareAccount(s);
+  const shades = s.monsters.filter((m) => !m.dead && m.kind === 'shade' && dist(m.x, m.y, s.hero.x, s.hero.y) < 320).length;
+  const kinds = new Set(s.monsters.filter((m) => !m.dead && dist(m.x, m.y, s.hero.x, s.hero.y) < 280).map((m) => m.kind)).size;
+  return Math.min(a.felledCount, 5) * 4 + Math.min(standingApart(s), 6) * 2 + Math.min(shades, 2) * 3 + Math.min(kinds, 4) * 2 + Math.min(30, a.lightFrom - a.lightTo) / 5 + (a.live ? 0 : 3) + (fillsRight(s) ? 4 : 0) + (forecastBlows(s).some((o) => o.usable && o.fells > 0) ? 5 : 0);
+};
 const hitShowing =(s) => s.fx.some((f) => f.type === 'number' && f.t < 0.25) && s.fx.some((f) => f.type === 'hit');
 
 export const SCENES = {
@@ -93,6 +107,10 @@ export const SCENES = {
   swarm: { floor: 1, plan: { flareAt: 2, flareFloor: 30, eat: true, descend: true, spark: true, keepLootOn: 1 }, until: (s) => deepIn(s, 1) && guardianNear(s, 'mothqueen', 240) && ringed(s, 5) && hitShowing(s), score: coverScore },
   // The cover: a late floor, the kit full, a spaced crowd round Wick and gear on the lit floor.
   late: { floor: 4, toFloor: 5, plan: { flareAt: 2, flareFloor: 30, eat: true, descend: true, spark: true }, until: (s) => deepIn(s, 1) && kitted(s) && ringed(s, 5) && hitShowing(s), score: lateCoverScore },
+  // The cover: the trade caught in one frame, on a late floor with the kit full.
+  trade: { floor: 2, toFloor: 5, plan: { flareAt: 2, flareFloor: 25, eat: true, descend: true, spark: true }, until: (s) => deepIn(s, 1) && ringed(s, 3) && tradeShowing(s), score: tradeScore },
+  // The register, opened (R) over a lit late room, a long way into a run, with the kit full.
+  register: { floor: 4, toFloor: 5, plan: { flareAt: 3, flareFloor: 30, eat: true, descend: true, spark: true, light: true }, until: (s) => deepIn(s, 1) && kitted(s) && roomAlight(s), score: (s) => s.floor.number * 10 + Math.min(around(s), 4) * 2 + s.log.roomsEntered * 0.2, register: true },
   gallery: { floor: 3, plan: { flareAt: 2, flareFloor: 25, eat: true, descend: true, spark: true }, until: (s) => deepIn(s, 1) && s.hero.flaring && near(s, 210) >= 4 && hitShowing(s) },
   crowd: { floor: 4, plan: { flareAt: 3, flareFloor: 30, eat: true, descend: true, spark: false, light: true }, until: (s) => s.roomId >= 0 && s.floor.rooms[s.roomId].kind !== 'start' && deepIn(s, 1) && s.hero.pack.some((i) => i.slot !== 'use') && heldOff(s, 2, 150, 380), score: crowdScore, open: true },
   end: { floor: 1, plan: { flareAt: 1, flareFloor: 0, eat: false, descend: true, spark: true }, until: (s) => s.screen === 'results' },
@@ -147,5 +165,7 @@ export function playShotScene(name, seed) {
     const rows = state.hero.pack.map((item) => compareGear(state.hero, item).length);
     state.packPick = Math.max(0, rows.indexOf(Math.max(...rows)));
   }
+  // The register opens as the R key opens it, over the room as it stands.
+  if (scene.register) state.registerOpen = true;
   return { state, screen: 'play', ok, note: `${name} seed ${seed} floor ${state.floor.number} t ${state.time.toFixed(1)} ticks ${tick}` };
 }

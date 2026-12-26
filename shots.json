@@ -1,6 +1,6 @@
 [
-  { "name": "1-cover.jpg", "query": "?shot=late&seed=13" },
-  { "name": "2-flare.jpg", "query": "?shot=gallery&seed=26" },
-  { "name": "3-pack.jpg", "query": "?shot=crowd&seed=11" },
+  { "name": "1-cover.jpg", "query": "?shot=trade&seed=30" },
+  { "name": "2-pack.jpg", "query": "?shot=crowd&seed=11" },
+  { "name": "3-register.jpg", "query": "?shot=register&seed=11" },
   { "name": "4-end.jpg", "query": "?shot=end&seed=13" }
 ]

@@ -16,9 +16,13 @@ import { drawCisternMaw } from './monster-art/draw-cistern-maw.js';
 import { drawCurator } from './monster-art/draw-curator.js';
 import { drawGaleWarden } from './monster-art/draw-gale-warden.js';
 import { drawKilnHeart } from './monster-art/draw-kiln-heart.js';
+import { MONSTER_KINDS } from '../monsters/bestiary.js';
 
-/** Monster art is drawn a little larger than its body, so a silhouette reads at a glance. */
-const ART_SCALE = 1.6;
+/** Monster art is drawn larger than its body, so a silhouette reads at a glance; a guardian larger
+ *  still, so it towers three and four times Wick's size. */
+const ART_SCALE = 1.75;
+const GUARDIAN_SCALE = 2.1;
+const artScale = (m) => (MONSTER_KINDS[m.kind].boss && m.kind !== 'hollowbell' ? GUARDIAN_SCALE : ART_SCALE);
 
 /** Each kind's art, given the monster, the time and how far its wind-up has come (0 to 1). */
 const ART = {
@@ -34,6 +38,18 @@ const ART = {
   kilnheart: (ctx, m, t, w) => drawKilnHeart(ctx, m, 0, 0, t, w),
 };
 
+/** One monster's art at the origin, at its body's own scale: used in the world and in the register. */
+export function drawMonsterArt(ctx, m, t, w) {
+  if (m.kind === 'mothling') drawMothling(ctx, m, 0, -6, t);
+  else if (m.kind === 'waxling') drawWaxling(ctx, m, 0, 0, w);
+  else if (m.kind === 'sootcrawler') drawSootCrawler(ctx, m, 0, 0, t);
+  else if (m.kind === 'shade') drawShade(ctx, m, 0, 0, t);
+  else if (m.kind === 'wisp') drawWisp(ctx, m, 0, 0, t);
+  else if (m.kind === 'snuffer') drawBell(ctx, m, 0, 0, 1, w, false);
+  else if (m.kind === 'hollowbell') drawBell(ctx, m, 0, 0, 2.2, w, true);
+  else ART[m.kind](ctx, m, t, w);
+}
+
 function windShare(m) {
   return m.state === 'windup' ? 1 - m.timer / m.windup : 0;
 }
@@ -48,22 +64,17 @@ export function drawMonsters(ctx, state, cam) {
     const x = Math.round(m.x - cam.x);
     const y = Math.round(m.y - cam.y);
     if (x < -60 || y < -60 || x > 1340 || y > 780 || m.dead) continue;
-    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    // A contact shadow as wide as the art, so every monster stands on the floor.
+    const k = artScale(m);
+    ctx.fillStyle = 'rgba(0,0,0,0.42)';
     ctx.beginPath();
-    ctx.ellipse(x, y + m.half * 0.8, m.half, m.half * 0.4, 0, 0, Math.PI * 2);
+    ctx.ellipse(x, y + m.half * 0.5 * k, m.half * 0.75 * k, m.half * 0.3 * k, 0, 0, Math.PI * 2);
     ctx.fill();
     const w = windShare(m);
     ctx.save();
     ctx.translate(x, y);
-    ctx.scale(ART_SCALE, ART_SCALE);
-    if (m.kind === 'mothling') drawMothling(ctx, m, 0, -6, t);
-    else if (m.kind === 'waxling') drawWaxling(ctx, m, 0, 0, w);
-    else if (m.kind === 'sootcrawler') drawSootCrawler(ctx, m, 0, 0, t);
-    else if (m.kind === 'shade') drawShade(ctx, m, 0, 0, t);
-    else if (m.kind === 'wisp') drawWisp(ctx, m, 0, 0, t);
-    else if (m.kind === 'snuffer') drawBell(ctx, m, 0, 0, 1, w, false);
-    else if (m.kind === 'hollowbell') drawBell(ctx, m, 0, 0, 2.2, w, true);
-    else ART[m.kind](ctx, m, t, w);
+    ctx.scale(k, k);
+    drawMonsterArt(ctx, m, t, w);
     ctx.restore();
     if (m.hurt > 0) {
       ctx.globalCompositeOperation = 'lighter';

@@ -36,6 +36,9 @@ export function handleScreenKeys(app, pressed, clicks) {
   }
   if (pressed.includes('Escape') || pressed.includes('KeyP')) app.paused = !app.paused;
   if (app.paused) return true;
+  // R opens the Wax Register over the room; the descent waits while it is open.
+  if (pressed.includes('KeyR') && !s.packOpen) s.registerOpen = !s.registerOpen;
+  if (s.registerOpen) return true;
   if (pressed.includes('Tab') || pressed.includes('KeyI')) s.packOpen = !s.packOpen;
   if (!s.packOpen) return false;
   if (pressed.includes('KeyW') || pressed.includes('ArrowUp')) s.packPick = (s.packPick + PACK_SIZE - 1) % PACK_SIZE;
