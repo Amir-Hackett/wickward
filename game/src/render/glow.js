@@ -41,7 +41,7 @@ export function drawMonsterRims(ctx, state, cam) {
     const n = parseInt(def.glow.slice(1), 16);
     const c = `${n >> 16},${(n >> 8) & 255},${n & 255}`;
     const r = m.half * (def.boss ? 2.6 : 2.2);
-    halo(ctx, m.x - cam.x, m.y - cam.y - m.half * 0.4, r, `rgba(${c},${def.boss ? 0.42 : 0.34})`);
+    halo(ctx, m.x - cam.x, m.y - cam.y - m.half * 0.4, r, `rgba(${c},${def.boss ? 0.3 : 0.22})`);
   }
   ctx.restore();
 }

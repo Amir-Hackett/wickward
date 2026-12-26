@@ -1,5 +1,6 @@
 // Every light burning this frame: Wick (its radius is its flame), each lit sconce, each spark, and
 // the Last Wick once lit. Sconce shadows are cast once and kept until a door or a sconce changes.
+// Wick and the sconces also throw long shadows from everything standing in their light.
 import { castVisibility } from './cast-visibility.js';
 import { flicker } from './flicker.js';
 import { SCONCE_RADIUS } from '../flame/light-a-sconce.js';
@@ -7,7 +8,7 @@ import { MONSTER_KINDS } from '../monsters/bestiary.js';
 import { TILE, VIEW_W, VIEW_H, ZOOM } from '../core/tuning.js';
 
 export const MONSTER_LIGHT = 64;
-export const BOSS_LIGHT = 150;
+export const BOSS_LIGHT = 120;
 export const LOOT_LIGHT = 52;
 export const FORGE_LIGHT = 130;
 
@@ -28,8 +29,10 @@ export function gatherLights(state, cam) {
   lights.push({
     x: h.x, y: h.y - 18, radius,
     points: castVisibility(f, h.x, h.y - 8, radius, 240),
-    core: h.flaring ? 'rgba(255,255,240,1)' : 'rgba(255,240,200,1)',
-    mid: h.flaring ? 'rgba(255,215,150,0.95)' : 'rgba(255,190,110,0.88)',
+    core: h.flaring ? 'rgba(255,232,180,1)' : 'rgba(255,212,140,1)',
+    mid: h.flaring ? 'rgba(255,170,90,0.95)' : 'rgba(255,140,60,0.9)',
+    shadows: 'own',
+    pool: true,
   });
   for (const s of f.sconces) {
     if (!s.lit) continue;
@@ -41,7 +44,7 @@ export function gatherLights(state, cam) {
       points = castVisibility(f, s.x, s.y + 4, SCONCE_RADIUS, 120);
       sconceCache.set(key, points);
     }
-    lights.push({ x: s.x, y: s.y - 14, radius: SCONCE_RADIUS * flicker(state.time, s.id), points, core: 'rgba(255,225,165,1)', mid: 'rgba(235,135,65,0.7)' });
+    lights.push({ x: s.x, y: s.y - 14, radius: SCONCE_RADIUS * flicker(state.time, s.id), points, core: 'rgba(255,200,125,1)', mid: 'rgba(235,120,50,0.6)', shadows: true, sconce: true });
   }
   for (const s of state.sparks) {
     lights.push({ x: s.x, y: s.y, radius: 80, points: castVisibility(f, s.x, s.y, 80, 48), core: 'rgba(255,240,190,0.9)', mid: 'rgba(255,150,60,0.5)' });
@@ -54,7 +57,7 @@ export function gatherLights(state, cam) {
     const def = MONSTER_KINDS[m.kind];
     const r = def.boss ? BOSS_LIGHT : MONSTER_LIGHT;
     if (!onView(m.x, m.y, r)) continue;
-    lights.push({ x: m.x, y: m.y, radius: r, points: castVisibility(f, m.x, m.y, r, 40), core: rgba(def.glow, 0.75), mid: rgba(def.glow, 0.35) });
+    lights.push({ x: m.x, y: m.y, radius: r, points: castVisibility(f, m.x, m.y, r, 40), core: rgba(def.glow, def.boss ? 0.3 : 0.45), mid: rgba(def.glow, def.boss ? 0.1 : 0.2) });
   }
   for (const l of state.loot) {
     if (!onView(l.x, l.y, LOOT_LIGHT) || !f.seen[Math.floor(l.y / TILE) * f.w + Math.floor(l.x / TILE)]) continue;

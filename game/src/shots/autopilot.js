@@ -67,7 +67,8 @@ export function autopilotInput(state, plan, tick) {
     }
     return input;
   }
-  const seen = (l) => lineOfSight(state.floor, h.x, h.y, l.x, l.y);
+  // On the floor a scene names, it leaves what drops where it lies, so the floor shows it.
+  const seen = (l) => state.floor.number !== plan.keepLootOn && lineOfSight(state.floor, h.x, h.y, l.x, l.y);
   const gear = state.loot.filter((l) => l.item.slot !== 'drip' && dist(l.x, l.y, h.x, h.y) < 200 && h.pack.length < 8 && seen(l))[0];
   const drip = state.loot.filter((l) => l.item.slot === 'drip' && dist(l.x, l.y, h.x, h.y) < 160 && seen(l))[0];
   // With flame to spare, it lights the cold sconces of the room it stands in, as a careful player would.

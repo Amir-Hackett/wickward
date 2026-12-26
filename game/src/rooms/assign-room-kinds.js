@@ -1,13 +1,15 @@
 // Decides what each room of a floor is: the start, the way down at the far end, sealed vaults in the
 // rooms with a single door, and the rest drawn from the kinds this depth allows: forges and
-// reliquaries from the start, cisterns and breathing halls from floor 2, dark galleries from floor 3.
+// reliquaries from the start, cisterns and breathing halls from floor 2, dark galleries and soot flues from floor 3,
+// ember walks from floor 4.
 import { STAIRS, ALTAR } from '../floor/tile-kinds.js';
 import { TILE } from '../core/tuning.js';
 
 function poolFor(number) {
   const pool = ['hall', 'hall', 'nest', 'chapel', 'larder', 'forge', 'reliquary'];
   if (number >= 2) pool.push('cistern', 'cistern', 'venthall');
-  if (number >= 3) pool.push('gallery', 'gallery');
+  if (number >= 3) pool.push('gallery', 'gallery', 'flue');
+  if (number >= 4) pool.push('emberwalk');
   return pool;
 }
 

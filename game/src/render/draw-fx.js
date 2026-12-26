@@ -1,6 +1,7 @@
 // The marks a moment leaves: damage numbers that rise and fade, hit sparks, bursts, soot puffs,
 // door gusts and room banners.
 import { SERIF, SANS, PALETTE } from './palette.js';
+import { clearY } from './clear-of-bodies.js';
 
 export function drawFx(ctx, state, cam) {
   ctx.save();
@@ -22,9 +23,10 @@ export function drawFx(ctx, state, cam) {
       ctx.globalAlpha = 1 - p;
       ctx.lineWidth = 4;
       ctx.strokeStyle = 'rgba(20,8,10,0.85)';
-      ctx.strokeText(fx.text, x, y - p * 18);
+      const ty = clearY(state, fx.x ?? 0, (fx.y ?? 0) - p * 18, ctx.measureText(fx.text).width + 8, 18) - cam.y;
+      ctx.strokeText(fx.text, x, ty);
       ctx.fillStyle = fx.color;
-      ctx.fillText(fx.text, x, y - p * 18);
+      ctx.fillText(fx.text, x, ty);
     } else if (fx.type === 'hit') {
       ctx.globalCompositeOperation = 'lighter';
       ctx.strokeStyle = `rgba(255,230,170,${1 - p})`;
