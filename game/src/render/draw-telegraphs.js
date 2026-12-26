@@ -37,6 +37,11 @@ export function drawTelegraphs(ctx, state, cam) {
         ctx.arc(m.attack.x - cam.x, m.attack.y - cam.y, m.attack.r * p, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(255,200,160,0.7)';
         ctx.stroke();
+      } else if (p > 0.7) {
+        // The last moment before it lands: the outline goes solid.
+        shapePath(ctx, m.attack, cam);
+        ctx.strokeStyle = cold ? 'rgba(220,250,255,0.9)' : 'rgba(255,200,170,0.9)';
+        ctx.stroke();
       }
     } else if (m.struckT > 0 && m.struck) {
       shapePath(ctx, m.struck, cam);

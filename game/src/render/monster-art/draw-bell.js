@@ -23,6 +23,18 @@ export function drawBell(ctx, m, x, y, scale, lift, cracked) {
   ctx.fillRect(-16, 7, 32, 5);
   ctx.fillStyle = '#e0b46a';
   ctx.fillRect(-8, -12, 3, 18);
+  // The crown loop the bell hangs from, and the clapper showing under the lip as it lifts.
+  ctx.strokeStyle = '#5a3c18';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(0, -18, 4, Math.PI, 0);
+  ctx.stroke();
+  if (lift > 0.05) {
+    ctx.fillStyle = '#3a2610';
+    ctx.beginPath();
+    ctx.arc(0, 12 + lift * 4, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
   if (cracked) {
     ctx.strokeStyle = '#ffb347';
     ctx.lineWidth = 1.4;

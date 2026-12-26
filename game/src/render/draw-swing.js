@@ -33,6 +33,12 @@ export function drawSwing(ctx, state, cam) {
     ctx.beginPath();
     ctx.arc(x, y, s.reach, from, from + s.arc * p);
     ctx.stroke();
+    // The blade's leading edge, a hot point at the tip of the sweep.
+    const tip = from + s.arc * p;
+    ctx.fillStyle = `rgba(255,255,240,${fade})`;
+    ctx.beginPath();
+    ctx.arc(x + Math.cos(tip) * s.reach, y + Math.sin(tip) * s.reach, 3.5, 0, Math.PI * 2);
+    ctx.fill();
   }
   ctx.restore();
 }

@@ -18,6 +18,7 @@ export const PALETTE = {
   seal: '#b3263a',
   gold: '#ffd36b',
   shadeEye: '#bfe9ff',
+  smoke: 'rgba(200,190,200,0.25)',
 };
 
 export const SERIF = 'Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif';

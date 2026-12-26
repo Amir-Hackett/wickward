@@ -9,6 +9,7 @@ export function drawItemIcon(ctx, item, x, y, size) {
   ctx.translate(x, y);
   ctx.scale(s, s);
   ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
   const tint = WAX_TINT[item.material] ?? PALETTE.wax;
   if (item.slot === 'wick') {
     ctx.strokeStyle = tint;

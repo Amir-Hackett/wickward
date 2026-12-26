@@ -9,6 +9,13 @@ export function drawWisp(ctx, m, x, y, t) {
     ctx.arc(x, y - 4, r, a, a + Math.PI * 1.3);
     ctx.stroke();
   }
+  // A trailing tail of cold air.
+  ctx.strokeStyle = 'rgba(170,240,245,0.4)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x, y + 4);
+  ctx.quadraticCurveTo(x - 8 + Math.sin(t * 5) * 4, y + 12, x - 2 + Math.sin(t * 7) * 6, y + 20);
+  ctx.stroke();
   ctx.fillStyle = 'rgba(210,250,255,0.5)';
   ctx.beginPath();
   ctx.ellipse(x, y - 4, 6, 5, 0, 0, Math.PI * 2);

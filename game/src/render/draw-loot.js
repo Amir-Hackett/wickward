@@ -14,6 +14,14 @@ export function drawLoot(ctx, state, cam) {
     ctx.beginPath();
     ctx.ellipse(x, y + 9, 11, 4, 0, 0, Math.PI * 2);
     ctx.fill();
+    // Gear lies on a thin gold ring, so it tells itself apart from drippings and tallow at a glance.
+    if (l.item.slot !== 'drip' && l.item.slot !== 'use') {
+      ctx.strokeStyle = 'rgba(255,211,107,0.55)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(x, y + 9, 14, 5, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
     drawItemIcon(ctx, l.item, x, y - 2 + bob, l.item.slot === 'drip' ? 18 : 26);
   }
 }

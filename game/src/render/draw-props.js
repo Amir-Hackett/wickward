@@ -14,6 +14,9 @@ function column(ctx, x, y, r, h, side, top, edge) {
   ctx.fill();
   ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.fillRect(x + r * 0.35, y - h, r * 0.65, h);
+  // A thin catch-light down the lit side gives the column its roundness.
+  ctx.fillStyle = 'rgba(255,240,210,0.18)';
+  ctx.fillRect(x - r * 0.7, y - h, r * 0.22, h);
   ctx.fillStyle = top;
   ctx.beginPath();
   ctx.ellipse(x, y - h, r, r * 0.45, 0, 0, Math.PI * 2);

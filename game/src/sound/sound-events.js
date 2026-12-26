@@ -51,7 +51,8 @@ const lastPlayed = new Map();
 
 export function playEvents(events) {
   const a = getAudio();
-  if (!a) return;
+  // A suspended context would queue every sound and play them all at once on waking.
+  if (!a || a.ctx.state !== 'running') return;
   const now = a.ctx.currentTime;
   for (const e of events) {
     const play = SOUND_FOR[e];

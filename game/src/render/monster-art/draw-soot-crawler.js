@@ -15,6 +15,11 @@ export function drawSootCrawler(ctx, m, x, y, t) {
   ctx.beginPath();
   ctx.ellipse(x, y, 10, 8, 0, 0, Math.PI * 2);
   ctx.fill();
+  // A dull sheen on the back so the black body separates from a dark floor.
+  ctx.fillStyle = 'rgba(150,120,110,0.35)';
+  ctx.beginPath();
+  ctx.ellipse(x - 2, y - 3, 5, 2.5, -0.3, 0, Math.PI * 2);
+  ctx.fill();
   ctx.fillStyle = '#ff7a2a';
   for (let i = 0; i < 4; i++) ctx.fillRect(x - 6 + ((i * 5 + m.id) % 11), y - 4 + ((i * 7) % 8), 2, 2);
   ctx.fillStyle = '#ff3a2a';

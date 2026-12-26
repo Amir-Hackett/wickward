@@ -1,4 +1,7 @@
 // Drippings gathered: a wet little plip.
-import { tone } from '../audio-bus.js';
+import { tone, vary } from '../audio-bus.js';
 
-export const playDrippings = (a) => tone(a, { type: 'sine', freq: 1200, to: 600, dur: 0.08, gain: 0.08 });
+export function playDrippings(a) {
+  const p = vary(0.15);
+  tone(a, { type: 'sine', freq: 1200 * p, to: 600 * p, dur: 0.08, gain: 0.08 });
+}

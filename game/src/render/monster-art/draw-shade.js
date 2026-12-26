@@ -13,6 +13,12 @@ export function drawShade(ctx, m, x, y, t) {
   ctx.beginPath();
   ctx.ellipse(x, y - 9, 7, 9, 0, 0, Math.PI * 2);
   ctx.fill();
+  if (m.lit) {
+    // Caught in light it shows its edge: a thin cold rim it cannot hide behind.
+    ctx.strokeStyle = 'rgba(190,160,255,0.7)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+  }
   ctx.globalAlpha = 1;
   ctx.fillStyle = '#bfe9ff';
   ctx.fillRect(x - 5, y - 11, 3, 2);

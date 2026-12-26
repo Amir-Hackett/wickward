@@ -3,6 +3,9 @@
 let audio = null;
 let muted = false;
 
+/** A small random pitch spread, so a sound heard twenty times in a fight never comes out the same twice. */
+export const vary = (spread = 0.06) => 1 + (Math.random() * 2 - 1) * spread;
+
 export function wakeAudio() {
   if (audio) {
     if (audio.ctx.state === 'suspended') audio.ctx.resume();

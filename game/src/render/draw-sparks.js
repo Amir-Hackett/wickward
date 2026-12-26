@@ -12,6 +12,10 @@ export function drawSparks(ctx, state, cam) {
     ctx.moveTo(x - s.vx * 0.04, y - s.vy * 0.04);
     ctx.lineTo(x, y);
     ctx.stroke();
+    ctx.fillStyle = 'rgba(255,150,60,0.25)';
+    ctx.beginPath();
+    ctx.arc(x, y, 9, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = '#fff6d6';
     ctx.beginPath();
     ctx.arc(x, y, 3, 0, Math.PI * 2);

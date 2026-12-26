@@ -25,6 +25,13 @@ export function drawSconces(ctx, state, cam) {
     } else {
       ctx.fillStyle = '#111';
       ctx.fillRect(x - 0.5, y - 20, 1.5, 4);
+      // A cold sconce Wick could light: a faint thread of smoke curling off the dead wick.
+      ctx.strokeStyle = PALETTE.smoke;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, y - 21);
+      ctx.quadraticCurveTo(x + Math.sin(state.time * 2 + s.id) * 4, y - 28, x + Math.sin(state.time * 1.3 + s.id) * 3, y - 36);
+      ctx.stroke();
     }
   }
 }

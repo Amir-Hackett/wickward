@@ -13,6 +13,10 @@ export function drawWaxling(ctx, m, x, y, rise) {
   ctx.stroke();
   ctx.fillStyle = '#e0677a';
   ctx.fillRect(x - 6, y - 10 - rise * 10, 4, 8);
+  // Runs of wax down the heap's sides.
+  ctx.fillStyle = '#8f2a3a';
+  ctx.fillRect(x + 6, y - 2 - rise * 4, 3, 9 + rise * 4);
+  ctx.fillRect(x - 11, y + 1, 3, 6);
   ctx.strokeStyle = '#111';
   ctx.beginPath();
   ctx.moveTo(x + 1, y - 14 - rise * 14);
