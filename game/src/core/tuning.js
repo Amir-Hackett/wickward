@@ -5,7 +5,7 @@ export const TILE = 32;
 export const VIEW_W = 1280;
 export const VIEW_H = 720;
 /** The world is drawn this much larger than its tile units, so Wick and the monsters read at a glance. */
-export const ZOOM = 1.5;
+export const ZOOM = 1.7;
 export const STEP = 1 / 60;
 export const FLOOR_W = 60;
 export const FLOOR_H = 44;

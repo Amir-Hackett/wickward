@@ -24,7 +24,7 @@ export function drawResultsScreen(ctx, state) {
       ctx.fillStyle = 'rgba(255,190,90,0.75)';
       ctx.fillRect(bx, by + 58 - (58 * f.entered) / f.rooms, 104, (58 * f.entered) / f.rooms);
     }
-    label(ctx, `Floor ${n}`, bx + 52, by + 24, 16, f ? PALETTE.ink : PALETTE.textDim, 'center', '800');
+    label(ctx, `Floor ${n}`, bx + 52, by + 24, 16, f ? PALETTE.gold : PALETTE.textDim, 'center', '800');
     label(ctx, f ? `${f.entered}/${f.rooms} rooms` : 'never seen', bx + 52, by + 46, 14, f ? PALETTE.text : PALETTE.textDim, 'center', '700');
   }
   story.lines.forEach((line, i) => label(ctx, line, x + 40, y + 206 + i * 30, 16, i === 3 ? PALETTE.gold : PALETTE.text, 'left', '600'));
