@@ -52,7 +52,7 @@ function tallyTile(ctx, sec, x, y, w, h) {
   ctx.roundRect(x, y, w, h, 8);
   ctx.fill();
   ctx.stroke();
-  label(ctx, `${sec.found}/${sec.total}`, x + w / 2, y + 44, 36, sec.found ? '#ffe08a' : PALETTE.textDim, 'center', '800');
+  label(ctx, `${sec.found}/${sec.total}`, x + w / 2, y + 44, 32, sec.found ? '#ffe08a' : PALETTE.textDim, 'center', '800');
   label(ctx, sec.title.toLowerCase(), x + w / 2, y + h - 14, 15, PALETTE.text, 'center', '700');
 }
 
@@ -77,14 +77,10 @@ export function drawRegisterScreen(ctx, state) {
   const gridW = CELL.perRow * (CELL.w + CELL.gap) - CELL.gap;
   const gx = x + (w - gridW) / 2;
   mons.entries.forEach((e, i) => monsterCell(ctx, e, i, gx + (i % CELL.perRow) * (CELL.w + CELL.gap), y + 58 + Math.floor(i / CELL.perRow) * (CELL.h + CELL.gap), state.time));
-  // The last cell of the grid, left by seventeen monsters in eighteen places, holds the run's total.
-  const lx = gx + 5 * (CELL.w + CELL.gap);
-  const ly = y + 58 + 2 * (CELL.h + CELL.gap);
-  label(ctx, `${r.found}/${r.total}`, lx + CELL.w / 2, ly + 66, 44, '#ffe08a', 'center', '800');
-  label(ctx, 'found this run', lx + CELL.w / 2, ly + 96, 15, PALETTE.text, 'center', '700');
-  const rest = r.sections.slice(1);
-  const tw = (gridW - (rest.length - 1) * 8) / rest.length;
-  rest.forEach((sec, i) => tallyTile(ctx, sec, gx + i * (tw + 8), y + 490, tw, 84));
+  // Under the monsters, one row of counts: the run's whole find first, then each other section.
+  const tiles = [{ title: 'found in all', found: r.found, total: r.total }, ...r.sections.slice(1)];
+  const tw = (gridW - (tiles.length - 1) * 8) / tiles.length;
+  tiles.forEach((sec, i) => tallyTile(ctx, sec, gx + i * (tw + 8), y + 490, tw, 84));
   label(ctx, `floors ${r.floors.found} of ${r.floors.total} · ${r.forgeable.total} forgeable pieces of gear, ${r.forgeable.reachable} of them from parts found`, x + 20, y + h - 18, 15, PALETTE.text, 'left', '700');
   label(ctx, 'R close', x + w - 20, y + h - 18, 13, PALETTE.textDim, 'right', '600');
 }

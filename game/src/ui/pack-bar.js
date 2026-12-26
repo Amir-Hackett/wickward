@@ -39,7 +39,7 @@ export function drawPackBar(ctx, state) {
 /** The one number that says what a carried thing does. */
 export function packCaption(item) {
   if (item.slot === 'use') return { tallow: '+30', flash: '16 all', sparewick: '+6 max' }[item.key];
-  const s = foldParts({ dmg: 0, guard: 0, draughtGuard: 0, radius: 0, kindle: 0, mothWard: 0, flareDrainMul: 1, sparkDmg: 0, knockMul: 1, shadeSear: 0, sparkCostMul: 1 }, item.parts);
+  const s = foldParts({ dmg: 0, reach: 0, swingMul: 1, guard: 0, draughtGuard: 0, radius: 0, kindle: 0, mothWard: 0, flareDrainMul: 1, sparkDmg: 0, knockMul: 1, shadeSear: 0, sparkCostMul: 1 }, item.parts);
   if (item.slot === 'wick') return `${s.dmg} dmg`;
   if (item.slot === 'coat') return `${Math.round(s.guard * 100)}% grd`;
   if (item.slot === 'chimney') return `${Math.round(Math.min(0.9, s.draughtGuard) * 100)}% dr`;
@@ -47,5 +47,7 @@ export function packCaption(item) {
   if (s.sparkDmg) return `+${s.sparkDmg} spk`;
   // Multipliers fold as products (0.75 × 0.6), so they are shown rounded, as short as a slot allows.
   if (s.flareDrainMul < 1) return `−${Math.round((1 - s.flareDrainMul) * 100)}% flr`;
+  if (s.reach) return `+${s.reach} rch`;
+  if (s.swingMul < 1) return `−${Math.round((1 - s.swingMul) * 100)}% swg`;
   return `${s.knockMul.toFixed(1)}× knk`;
 }
